@@ -2663,6 +2663,10 @@
             </button>
             <div id="deployProgressMsg" style="font-size:12.5px;font-weight:700;text-align:center;margin-bottom:10px;"></div>
 
+            <div id="ghPagesDoctorBox" style="margin-bottom:10px;padding:10px;border-radius:10px;background:var(--amber-soft);font-size:12.5px;line-height:1.5;">
+              ⏳ Checking why 404 might happen on GitHub Pages...
+            </div>
+
             <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12.5px;">
               <div style="font-weight:800;margin-bottom:4px;">🔗 Aapka @BotFather Mini App Link:</div>
               <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -2670,8 +2674,8 @@
                 <button class="btn-outline-sm" onclick="navigator.clipboard.writeText('${escapeHtml(pagesUrl)}');showToast('📋 Link Copied!');">📋 Copy</button>
               </div>
               <div style="margin-top:8px;">
-                <a href="${escapeHtml(ghPagesSettingsUrl)}" target="_blank" style="font-size:12px;font-weight:700;color:var(--primary);">
-                  ⚙️ GitHub Pages Settings Check Karein (Branch: ${escapeHtml(gh.branch || 'main')} → Save) ↗
+                <a href="${escapeHtml(ghPagesSettingsUrl)}" target="_blank" style="font-size:12.5px;font-weight:800;color:var(--primary);">
+                  ⚙️ Step 2: Yahan Click Karke GitHub Pages ON Karein (Branch: ${escapeHtml(gh.branch || 'main')} → Save) ↗
                 </a>
               </div>
             </div>
@@ -2706,6 +2710,50 @@
           <div id="ghVerifyMsg" style="margin-top:10px;font-size:12.5px;font-weight:600;"></div>
         </div>
       `;
+
+      if (gh.owner && gh.repo && gh.token) {
+        runGitHubPagesDoctor();
+      }
+    }
+
+    async function runGitHubPagesDoctor() {
+      const el = document.getElementById('ghPagesDoctorBox');
+      if (!el) return;
+      const { owner, repo, branch, token } = getGitHubConfig();
+      const br = branch || 'main';
+      try {
+        const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
+          headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
+          cache: 'no-store'
+        });
+        if (!res.ok) {
+          el.innerHTML = `⚠️ Repo check nahi ho paya (${res.status}).`;
+          return;
+        }
+        const info = await res.json();
+        const idxSha = await githubGetFileSha('index.html');
+        const issues = [];
+
+        if (info.private) {
+          issues.push(`🔴 <b>1. Aapka GitHub Repo "Private" hai!</b> Free GitHub Pages sirf Public repo par chalta hai. <a href="https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/settings" target="_blank">Repo Settings ↗</a> mein sabse neeche <b>Change visibility → Public</b> karein.`);
+        }
+        if (!idxSha) {
+          issues.push(`🔴 <b>2. GitHub Repo mein <code>index.html</code> nahi hai!</b> Upar hara button <b>"🚀 1-Click: Pura App + Tests GitHub Par Push Karein"</b> dabayein.`);
+        }
+        if (!info.has_pages) {
+          issues.push(`🔴 <b>3. GitHub Pages abhi OFF hai (Isiliye Telegram mein 404 aa raha hai)!</b><br/>👉 <a href="https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/settings/pages" target="_blank" style="font-weight:800;">Yahan Click Karke GitHub Pages Kholein ↗</a> → <b>Branch</b> mein <code>None</code> ki jagah <b><code>${escapeHtml(br)}</code></b> select karein aur <b>Save</b> daba dein!`);
+        }
+
+        if (issues.length === 0) {
+          el.style.background = 'var(--green-soft)';
+          el.innerHTML = `✅ <b>Sab Kuch Sahi Set Hai!</b> (Repo Public hai + <code>index.html</code> uploaded hai + GitHub Pages ON hai). Agar abhi Save dabaya hai toh bas <b>60 second</b> ruk kar Telegram mein dobara <b>Open</b> dabayein!`;
+        } else {
+          el.style.background = 'var(--red-soft)';
+          el.innerHTML = issues.join('<br/><br/>');
+        }
+      } catch (e) {
+        el.innerHTML = `⚠️ Check error: ${escapeHtml(e.message)}`;
+      }
     }
 
     async function saveAndVerifyGitHub() {
@@ -2797,6 +2845,7 @@
 
         msgEl.innerHTML = `<span style="color:var(--green);">✅ Pura App + Saare Tests (${batch.length} files) Ek Saath GitHub Par Live Push Ho Gaye!</span>`;
         showToast('🎉 Full App Deployed to GitHub!');
+        runGitHubPagesDoctor();
       } catch (e) {
         msgEl.innerHTML = `<span style="color:var(--red);">❌ Error: ${escapeHtml(e.message)}</span>`;
       } finally {
