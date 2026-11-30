@@ -6,7 +6,7 @@
     "telegramChannelUrl": "https://t.me/Testphile",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-11-30T22:57:08.807Z",
+  "updatedAt": "2026-11-30T22:57:10.853Z",
   "exams": [
     {
       "id": "NCERT_All_Out_Series",
@@ -489,78 +489,6 @@
               "path": "tests/NCERT_All_Out_Series/Ncert_SCIENCE_class_8/ncert_science_class8_test3.json",
               "questions": "30 Qs",
               "duration": "30 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-11-30"
-            }
-          ]
-        },
-        {
-          "id": "Ncert_SCIENCE_class_9",
-          "title": "Ncert SCIENCE class 9",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "NCERT_All_Out_Series__Ncert_SCIENCE_class_9__ncert_science_class9_test1.json",
-              "type": "smart-json",
-              "title": "Class 9 Chapter Test 1",
-              "fileName": "ncert_science_class9_test1.json",
-              "path": "tests/NCERT_All_Out_Series/Ncert_SCIENCE_class_9/ncert_science_class9_test1.json",
-              "questions": "25 Qs",
-              "duration": "25 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-11-30"
-            },
-            {
-              "id": "NCERT_All_Out_Series__Ncert_SCIENCE_class_9__ncert_science_class9_test2.json",
-              "type": "smart-json",
-              "title": "Class 9 Chapter Test 2",
-              "fileName": "ncert_science_class9_test2.json",
-              "path": "tests/NCERT_All_Out_Series/Ncert_SCIENCE_class_9/ncert_science_class9_test2.json",
-              "questions": "25 Qs",
-              "duration": "25 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-11-30"
-            },
-            {
-              "id": "NCERT_All_Out_Series__Ncert_SCIENCE_class_9__ncert_science_class9_test3.json",
-              "type": "smart-json",
-              "title": "Class 9 Chapter Test 3",
-              "fileName": "ncert_science_class9_test3.json",
-              "path": "tests/NCERT_All_Out_Series/Ncert_SCIENCE_class_9/ncert_science_class9_test3.json",
-              "questions": "25 Qs",
-              "duration": "25 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-11-30"
-            },
-            {
-              "id": "NCERT_All_Out_Series__Ncert_SCIENCE_class_9__ncert_science_class9_test4.json",
-              "type": "smart-json",
-              "title": "Class 9 Chapter Test 4",
-              "fileName": "ncert_science_class9_test4.json",
-              "path": "tests/NCERT_All_Out_Series/Ncert_SCIENCE_class_9/ncert_science_class9_test4.json",
-              "questions": "25 Qs",
-              "duration": "25 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-11-30"
-            },
-            {
-              "id": "NCERT_All_Out_Series__Ncert_SCIENCE_class_9__ncert_science_class9_test5.json",
-              "type": "smart-json",
-              "title": "Class 9 Chapter Test 5",
-              "fileName": "ncert_science_class9_test5.json",
-              "path": "tests/NCERT_All_Out_Series/Ncert_SCIENCE_class_9/ncert_science_class9_test5.json",
-              "questions": "25 Qs",
-              "duration": "25 Min",
               "marks": "",
               "language": "Hindi / Eng",
               "isNew": true,
