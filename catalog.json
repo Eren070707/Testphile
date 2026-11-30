@@ -1,0 +1,456 @@
+{
+  "appSettings": {
+    "appName": "Testphile",
+    "tagline": "Exam-Wise & Subject-Wise Smart Practice",
+    "announcement": "🔥 NCERT Economics All-Out (215 Bilingual Questions + Practice Mode) Live ho gaya hai!",
+    "telegramChannelUrl": "https://t.me/Testphile",
+    "hideAdminTab": true
+  },
+  "updatedAt": "2026-11-30T22:50:58.603Z",
+  "exams": [
+    {
+      "id": "NCERT_All_Out_Series",
+      "title": "NCERT All-Out Series",
+      "category": "NCERT Foundation",
+      "icon": "📚",
+      "color": "#2563eb",
+      "description": "NCERT All-Out Series Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "Ncert_Economics_class_9",
+          "title": "Ncert Economics — class 9",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "NCERT_All_Out_Series__Ncert_Economics_class_9__ncert_economics_class9_test1.json",
+              "type": "smart-json",
+              "title": "Class 9 Chapter Test 1",
+              "fileName": "ncert_economics_class9_test1.json",
+              "path": "tests/NCERT_All_Out_Series/Ncert_Economics_class_9/ncert_economics_class9_test1.json",
+              "questions": "20 Qs",
+              "duration": "20 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__Ncert_Economics_class_9__ncert_economics_class9_test2.json",
+              "type": "smart-json",
+              "title": "Class 9 Chapter Test 2",
+              "fileName": "ncert_economics_class9_test2.json",
+              "path": "tests/NCERT_All_Out_Series/Ncert_Economics_class_9/ncert_economics_class9_test2.json",
+              "questions": "20 Qs",
+              "duration": "20 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "id": "Ncert_Economics_class_11",
+          "title": "Ncert Economics — class 11",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "NCERT_All_Out_Series__Ncert_Economics_class_11__ncert_economics_class11_test1.json",
+              "type": "smart-json",
+              "title": "Class 11 Chapter Test 1",
+              "fileName": "ncert_economics_class11_test1.json",
+              "path": "tests/NCERT_All_Out_Series/Ncert_Economics_class_11/ncert_economics_class11_test1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__Ncert_Economics_class_11__ncert_economics_class11_test2.json",
+              "type": "smart-json",
+              "title": "Class 11 Chapter Test 2",
+              "fileName": "ncert_economics_class11_test2.json",
+              "path": "tests/NCERT_All_Out_Series/Ncert_Economics_class_11/ncert_economics_class11_test2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__Ncert_Economics_class_11__ncert_economics_class11_test3.json",
+              "type": "smart-json",
+              "title": "Class 11 Chapter Test 3",
+              "fileName": "ncert_economics_class11_test3.json",
+              "path": "tests/NCERT_All_Out_Series/Ncert_Economics_class_11/ncert_economics_class11_test3.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__Ncert_Economics_class_11__ncert_economics_class11_test4.json",
+              "type": "smart-json",
+              "title": "Class 11 Chapter Test 4",
+              "fileName": "ncert_economics_class11_test4.json",
+              "path": "tests/NCERT_All_Out_Series/Ncert_Economics_class_11/ncert_economics_class11_test4.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "id": "Ncert_Economics_class_12",
+          "title": "Ncert Economics — class 12",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "NCERT_All_Out_Series__Ncert_Economics_class_12__ncert_economics_class12_test1.json",
+              "type": "smart-json",
+              "title": "Class 12 Chapter Test 1",
+              "fileName": "ncert_economics_class12_test1.json",
+              "path": "tests/NCERT_All_Out_Series/Ncert_Economics_class_12/ncert_economics_class12_test1.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__Ncert_Economics_class_12__ncert_economics_class12_test2.json",
+              "type": "smart-json",
+              "title": "Class 12 Chapter Test 2",
+              "fileName": "ncert_economics_class12_test2.json",
+              "path": "tests/NCERT_All_Out_Series/Ncert_Economics_class_12/ncert_economics_class12_test2.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "id": "NCERT_History_Class_6",
+          "title": "NCERT History Class 6",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_6__ncert_history_class6_test1.json",
+              "type": "smart-json",
+              "title": "Class 6 Chapter Test 1",
+              "fileName": "ncert_history_class6_test1.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_6/ncert_history_class6_test1.json",
+              "questions": "27 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_6__ncert_history_class6_test2.json",
+              "type": "smart-json",
+              "title": "Class 6 Chapter Test 2",
+              "fileName": "ncert_history_class6_test2.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_6/ncert_history_class6_test2.json",
+              "questions": "27 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_6__ncert_history_class6_test3.json",
+              "type": "smart-json",
+              "title": "Class 6 Chapter Test 3",
+              "fileName": "ncert_history_class6_test3.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_6/ncert_history_class6_test3.json",
+              "questions": "26 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "id": "NCERT_History_Class_7",
+          "title": "NCERT History Class 7",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_7__ncert_history_class7_test1.json",
+              "type": "smart-json",
+              "title": "Class 7 Chapter Test 1",
+              "fileName": "ncert_history_class7_test1.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_7/ncert_history_class7_test1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_7__ncert_history_class7_test2.json",
+              "type": "smart-json",
+              "title": "Class 7 Chapter Test 2",
+              "fileName": "ncert_history_class7_test2.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_7/ncert_history_class7_test2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "id": "NCERT_History_Class_8",
+          "title": "NCERT History Class 8",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_8__ncert_history_class8_test1.json",
+              "type": "smart-json",
+              "title": "Class 8 Chapter Test 1",
+              "fileName": "ncert_history_class8_test1.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_8/ncert_history_class8_test1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_8__ncert_history_class8_test2.json",
+              "type": "smart-json",
+              "title": "Class 8 Chapter Test 2",
+              "fileName": "ncert_history_class8_test2.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_8/ncert_history_class8_test2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_8__ncert_history_class8_test3.json",
+              "type": "smart-json",
+              "title": "Class 8 Chapter Test 3",
+              "fileName": "ncert_history_class8_test3.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_8/ncert_history_class8_test3.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_8__ncert_history_class8_test4.json",
+              "type": "smart-json",
+              "title": "Class 8 Chapter Test 4",
+              "fileName": "ncert_history_class8_test4.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_8/ncert_history_class8_test4.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "id": "NCERT_History_Class_9",
+          "title": "NCERT History Class 9",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_9__ncert_history_class9_test1.json",
+              "type": "smart-json",
+              "title": "Class 9 Chapter Test 1",
+              "fileName": "ncert_history_class9_test1.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_9/ncert_history_class9_test1.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_9__ncert_history_class9_test2.json",
+              "type": "smart-json",
+              "title": "Class 9 Chapter Test 2",
+              "fileName": "ncert_history_class9_test2.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_9/ncert_history_class9_test2.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "id": "NCERT_History_Class_10",
+          "title": "NCERT History Class 10",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_10__ncert_history_class10_test1.json",
+              "type": "smart-json",
+              "title": "Class 10 Chapter Test 1",
+              "fileName": "ncert_history_class10_test1.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_10/ncert_history_class10_test1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_10__ncert_history_class10_test2.json",
+              "type": "smart-json",
+              "title": "Class 10 Chapter Test 2",
+              "fileName": "ncert_history_class10_test2.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_10/ncert_history_class10_test2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_10__ncert_history_class10_test3.json",
+              "type": "smart-json",
+              "title": "Class 10 Chapter Test 3",
+              "fileName": "ncert_history_class10_test3.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_10/ncert_history_class10_test3.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "id": "NCERT_History_Class_11",
+          "title": "NCERT History Class 11",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_11__ncert_history_class11_test1.json",
+              "type": "smart-json",
+              "title": "Class 11 Chapter Test 1",
+              "fileName": "ncert_history_class11_test1.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_11/ncert_history_class11_test1.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_11__ncert_history_class11_test2.json",
+              "type": "smart-json",
+              "title": "Class 11 Chapter Test 2",
+              "fileName": "ncert_history_class11_test2.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_11/ncert_history_class11_test2.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "id": "NCERT_History_Class_12",
+          "title": "NCERT History Class 12",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_12__ncert_history_class12_test1.json",
+              "type": "smart-json",
+              "title": "Class 12 Chapter Test 1",
+              "fileName": "ncert_history_class12_test1.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_12/ncert_history_class12_test1.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_12__ncert_history_class12_test2.json",
+              "type": "smart-json",
+              "title": "Class 12 Chapter Test 2",
+              "fileName": "ncert_history_class12_test2.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_12/ncert_history_class12_test2.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_12__ncert_history_class12_test3.json",
+              "type": "smart-json",
+              "title": "Class 12 Chapter Test 3",
+              "fileName": "ncert_history_class12_test3.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_12/ncert_history_class12_test3.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "NCERT_All_Out_Series__NCERT_History_Class_12__ncert_history_class12_test4.json",
+              "type": "smart-json",
+              "title": "Class 12 Chapter Test 4",
+              "fileName": "ncert_history_class12_test4.json",
+              "path": "tests/NCERT_All_Out_Series/NCERT_History_Class_12/ncert_history_class12_test4.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
