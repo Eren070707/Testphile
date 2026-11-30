@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Lakshya Test Series — Smart Practice Mini App</title>
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://telegram.org/js/telegram-web-app.js" async></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-3: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --nav-height: 66px;
+      --q-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #151f32;
+      --surface-2: #1e293b;
+      --surface-3: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263349;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --primary-border: rgba(59, 130, 246, 0.35);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-height) + 20px);
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    .app-shell { max-width: 720px; margin: 0 auto; }
+
+    /* Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .app-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; flex-shrink: 0; cursor: pointer; user-select: none;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+    }
+    .brand-titles { min-width: 0; }
+    .brand-titles h1 { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-titles p { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .streak-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--amber-soft); color: var(--amber);
+      font-weight: 800; font-size: 12.5px; padding: 6px 10px; border-radius: 999px;
+    }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    .page-content { padding: 14px 16px; }
+
+    .notice-banner {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: #fff; border-radius: var(--radius-md); padding: 11px 14px;
+      font-size: 13px; line-height: 1.45; margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+    }
+
+    .quick-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 14px; }
+    .qstat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 10px; text-align: center; box-shadow: var(--shadow-sm);
+    }
+    .qstat-card b { display: block; font-size: 17px; font-weight: 800; }
+    .qstat-card span { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    /* Search */
+    .search-wrap { position: relative; margin-bottom: 14px; }
+    .search-input {
+      width: 100%; background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 13px; padding: 11px 38px; font-size: 14px; color: var(--text);
+      outline: none; box-shadow: var(--shadow-sm);
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--muted); pointer-events: none; }
+    .search-clear {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: var(--surface-2); color: var(--muted);
+      width: 24px; height: 24px; border-radius: 50%; font-size: 12px; cursor: pointer;
+    }
+
+    /* Filter Chips */
+    .chips-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .section-head h2 { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .section-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Exam Grid */
+    .exam-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-bottom: 20px; }
+    @media (min-width: 520px) { .exam-grid { grid-template-columns: repeat(2, 1fr); } }
+    .exam-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 15px; cursor: pointer; transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .exam-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .exam-card-top { display: flex; align-items: flex-start; gap: 12px; }
+    .exam-icon-box {
+      width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+      font-size: 23px; flex-shrink: 0; background: var(--primary-soft);
+    }
+    .exam-info { flex: 1; min-width: 0; }
+    .exam-cat-badge {
+      display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      color: var(--primary); background: var(--primary-soft); padding: 2px 7px; border-radius: 6px; margin-bottom: 4px;
+    }
+    .exam-info h3 { font-size: 15.5px; font-weight: 800; line-height: 1.3; margin-bottom: 3px; }
+    .exam-info p { font-size: 12px; color: var(--muted); }
+
+    .progress-mini { display: flex; flex-direction: column; gap: 5px; }
+    .progress-bar-track { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #22c55e); border-radius: 999px; transition: width 0.3s; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    /* Breadcrumb */
+    .nav-crumb { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .back-pill {
+      display: inline-flex; align-items: center; gap: 5px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--text); padding: 7px 12px;
+      border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .crumb-trail { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    .folder-hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 15px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; box-shadow: var(--shadow-sm);
+    }
+
+    /* Subject Folders */
+    .subject-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .subject-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 15px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; cursor: pointer; transition: border-color 0.14s, transform 0.14s; box-shadow: var(--shadow-sm);
+    }
+    .subject-card:hover { border-color: var(--primary); transform: translateX(2px); }
+    .sub-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .sub-icon {
+      width: 42px; height: 42px; border-radius: 11px; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+    }
+    .sub-left h3 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .sub-left p { font-size: 12px; color: var(--muted); }
+    .sub-arrow { font-size: 16px; color: var(--muted); font-weight: 700; }
+
+    /* Test Cards */
+    .test-list { display: flex; flex-direction: column; gap: 11px; }
+    .test-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+      padding: 14px; box-shadow: var(--shadow-sm);
+    }
+    .test-card.completed-card { border-left: 4px solid var(--green); }
+    .test-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .test-title-wrap h4 { font-size: 15px; font-weight: 700; line-height: 1.35; display: inline; }
+    .badge-new {
+      display: inline-block; background: var(--red-soft); color: var(--red);
+      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-left: 6px; vertical-align: middle;
+    }
+    .badge-smart {
+      display: inline-block; background: var(--purple-soft); color: var(--purple);
+      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-left: 5px; vertical-align: middle;
+    }
+    .bookmark-btn {
+      border: 1px solid var(--border); background: var(--surface-2); width: 32px; height: 32px;
+      border-radius: 9px; font-size: 15px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .bookmark-btn.saved { background: var(--amber-soft); border-color: var(--amber); }
+    .test-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .meta-tag { font-size: 11.5px; color: var(--muted); background: var(--surface-2); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+    .score-tag { font-size: 11.5px; color: var(--green); background: var(--green-soft); padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+    .test-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .done-toggle {
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .done-toggle.is-done { background: var(--green-soft); border-color: transparent; color: var(--green); }
+    .start-btn {
+      border: none; background: var(--primary); color: #fff; padding: 9px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .empty-box {
+      background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius-lg);
+      padding: 28px 18px; text-align: center; color: var(--muted);
+    }
+    .empty-box .em-icon { font-size: 34px; margin-bottom: 8px; }
+    .empty-box h3 { color: var(--text); font-size: 15px; margin-bottom: 4px; }
+    .empty-box p { font-size: 13px; line-height: 1.45; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-height);
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; align-items: center; z-index: 35;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .nav-item {
+      flex: 1; max-width: 150px; border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px;
+      cursor: pointer; font-size: 11px; font-weight: 700;
+    }
+    .nav-item .nav-ic { font-size: 19px; line-height: 1; }
+    .nav-item.active { color: var(--primary); }
+
+    /* ================= FULLSCREEN IFRAME PLAYER (for raw .html files) ================= */
+    .player-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: none; flex-direction: column; }
+    .player-overlay.open { display: flex; }
+    .player-topbar {
+      height: 48px; background: #0f172a; color: #fff; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 12px; gap: 8px; flex-shrink: 0;
+    }
+    .player-back {
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1);
+      color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .player-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; text-align: center; }
+    .player-right { display: flex; gap: 6px; }
+    .player-mini-btn { border: none; background: rgba(255,255,255,0.14); color: #fff; padding: 5px 9px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .player-mini-btn.done-active { background: #16a34a; }
+    .player-iframe { flex: 1; width: 100%; border: none; background: #fff; }
+
+    /* ================= NATIVE PRO CBT ENGINE (for Smart Extracted Data!) ================= */
+    .cbt-overlay {
+      position: fixed; inset: 0; background: var(--bg); color: var(--text);
+      z-index: 110; display: none; flex-direction: column; overflow-y: auto;
+    }
+    .cbt-overlay.open { display: flex; }
+    .cbt-topbar {
+      position: sticky; top: 0; z-index: 25;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .cbt-timer {
+      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);
+      font-weight: 800; font-size: 14px; padding: 5px 11px; border-radius: 999px; font-variant-numeric: tabular-nums;
+    }
+    .cbt-timer.warn { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+    .lang-seg {
+      display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 9px; padding: 2px;
+    }
+    .lang-seg button {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+    }
+    .lang-seg button.active { background: var(--primary); color: #fff; }
+
+    .cbt-body { max-width: 780px; width: 100%; margin: 0 auto; padding: 14px; padding-bottom: 92px; flex: 1; }
+
+    .mode-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .mode-card {
+      border: 2px solid var(--border); background: var(--surface); border-radius: 14px;
+      padding: 13px; cursor: pointer; text-align: left; transition: all 0.15s;
+    }
+    .mode-card.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .mode-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .mode-card p { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+    .cbt-settings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    @media (max-width: 520px) { .cbt-settings-grid { grid-template-columns: 1fr 1fr; } }
+    .cbt-set-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; }
+    .cbt-set-box label { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    .cbt-set-box select { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px; font-size: 12.5px; font-weight: 600; }
+
+    /* Rich Question Card & Math/Tables/Diagrams */
+    .cbt-qcard {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; box-shadow: var(--shadow-sm);
+    }
+    .cbt-qmeta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .cbt-qnum {
+      background: var(--primary-soft); color: var(--primary); font-weight: 800;
+      font-size: 12.5px; padding: 4px 11px; border-radius: 999px;
+    }
+    .cbt-stem {
+      font-size: calc(16px * var(--q-scale)); line-height: 1.7; font-weight: 600;
+      margin-bottom: 16px; overflow-wrap: anywhere;
+    }
+    .bi-second {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      color: var(--text); opacity: 0.92;
+    }
+    .cbt-opt {
+      display: flex; align-items: flex-start; gap: 11px; width: 100%; text-align: left;
+      background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 12px 13px; margin-bottom: 10px; cursor: pointer; color: var(--text);
+      font-size: calc(14.5px * var(--q-scale)); line-height: 1.55; overflow-wrap: anywhere;
+    }
+    .cbt-opt .opt-let {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--surface);
+      border: 1.5px solid var(--border); font-size: 12.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .cbt-opt.sel { background: var(--primary-soft); border-color: var(--primary); font-weight: 600; }
+    .cbt-opt.sel .opt-let { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .cbt-opt.prac-right { background: var(--green-soft); border-color: var(--green); color: var(--text); font-weight: 600; }
+    .cbt-opt.prac-right .opt-let { background: var(--green); border-color: var(--green); color: #fff; }
+    .cbt-opt.prac-wrong { background: var(--red-soft); border-color: var(--red); }
+    .cbt-opt.prac-wrong .opt-let { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .cbt-exp {
+      margin-top: 14px; padding: 13px 14px; border-left: 4px solid var(--primary);
+      background: var(--surface-2); border-radius: 0 12px 12px 0;
+      font-size: calc(14px * var(--q-scale)); line-height: 1.7; overflow-wrap: anywhere;
+    }
+
+    /* Rich Markup Elements: Fractions, Roots, Tables, Diagrams */
+    .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 0.2em; line-height: 1.2; font-family: "Cambria Math", Georgia, serif; }
+    .fr > .fn { border-bottom: 1.5px solid currentColor; padding: 0 0.25em 0.08em; }
+    .fr > .fd { padding: 0.08em 0.25em 0; }
+    .math-root { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: "Cambria Math", Georgia, serif; }
+    .rad { border-top: 1.5px solid currentColor; padding: 1px 2px 0; margin-left: 1px; }
+    .nuclide { display: inline-flex; align-items: center; white-space: nowrap; }
+    .n-index { display: inline-flex; flex-direction: column; text-align: right; font-size: 0.7em; line-height: 1.05; margin-right: 0.1em; }
+    .mtw { overflow-x: auto; margin: 10px 0; max-width: 100%; }
+    .mt { border-collapse: collapse; width: 100%; font-size: 0.92em; background: var(--surface); }
+    .mt th, .mt td { border: 1.5px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+    .mt th { background: var(--primary-soft); color: var(--primary); font-weight: 800; }
+    .cbt-stem img, .cbt-exp img, .cbt-opt img, .economics-figure img {
+      max-width: 100%; height: auto; border-radius: 8px; margin: 8px 0; background: #fff; padding: 4px; border: 1px solid var(--border); cursor: zoom-in;
+    }
+
+    .cbt-bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .cbt-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 10px 13px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .cbt-btn.pri { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .cbt-btn.sub { background: var(--green); border-color: var(--green); color: #fff; }
+    .cbt-btn.rev-on { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+    /* Palette Drawer */
+    .palette-drawer {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 130;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .palette-drawer.open { display: flex; }
+    .palette-sheet {
+      background: var(--surface); width: 100%; max-width: 680px; max-height: 76vh;
+      border-radius: 20px 20px 0 0; padding: 16px; display: flex; flex-direction: column;
+    }
+    .pal-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+      overflow-y: auto; padding: 8px 2px;
+    }
+    .pal-dot {
+      height: 40px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .pal-dot.ans { background: var(--green); border-color: var(--green); color: #fff; }
+    .pal-dot.wrong { background: var(--red); border-color: var(--red); color: #fff; }
+    .pal-dot.rev { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .pal-dot.cur { outline: 3px solid var(--primary); outline-offset: 1px; }
+
+    /* Image Zoom Lightbox */
+    .zoom-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 220;
+      display: none; align-items: center; justify-content: center; overflow: auto; padding: 40px 12px;
+    }
+    .zoom-modal.open { display: flex; }
+    .zoom-modal img { max-width: 96vw; max-height: 88vh; object-fit: contain; background: #fff; border-radius: 8px; }
+    .zoom-close {
+      position: fixed; top: 14px; right: 14px; background: #ef4444; color: #fff;
+      border: none; border-radius: 9px; padding: 8px 14px; font-weight: 800; cursor: pointer;
+    }
+
+    /* ================= ADMIN PANEL ================= */
+    .mode-banner { border-radius: 13px; padding: 12px 14px; font-size: 12.5px; line-height: 1.45; margin-bottom: 14px; border: 1px solid var(--border); }
+    .mode-banner.github { background: var(--green-soft); border-color: rgba(22,163,74,0.35); }
+    .mode-banner.local { background: var(--primary-soft); border-color: var(--primary-border); }
+    .mode-banner.demo { background: var(--amber-soft); border-color: rgba(217,119,6,0.35); }
+
+    .admin-subtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--surface-2); padding: 5px; border-radius: 12px; margin-bottom: 15px; }
+    .admin-subtab { border: none; background: transparent; color: var(--muted); padding: 8px 6px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .admin-subtab.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+
+    .admin-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+    .step-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+    .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+
+    .form-row { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .form-control { width: 100%; background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--text); outline: none; }
+    .form-control:focus { border-color: var(--primary); }
+
+    .inline-create-box { background: var(--primary-soft); border: 1px dashed var(--primary-border); border-radius: 12px; padding: 12px; margin-top: 8px; }
+    .emoji-picker-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .emoji-opt { width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--surface); font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .emoji-opt.picked { border-color: var(--primary); background: var(--primary-soft); transform: scale(1.06); }
+
+    .dropzone { border: 2px dashed var(--primary-border); background: var(--primary-soft); border-radius: 14px; padding: 22px 14px; text-align: center; cursor: pointer; }
+    .dropzone:hover { border-color: var(--primary); }
+
+    .staged-pack-box {
+      background: var(--green-soft); border: 1.5px solid rgba(22, 163, 74, 0.4);
+      border-radius: 13px; padding: 13px; margin-top: 12px;
+    }
+    .staged-file-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 10px; margin-top: 8px; }
+
+    .btn-block { width: 100%; border: none; border-radius: 12px; padding: 13px 16px; font-size: 14.5px; font-weight: 800; cursor: pointer; background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28); }
+    .btn-block:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-outline-sm { border: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary); padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .danger-btn-sm { border: 1px solid rgba(220,38,38,0.3); background: var(--red-soft); color: var(--red); padding: 4px 9px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .manage-exam-block { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); }
+
+    .toast {
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      opacity: 0; pointer-events: none; transition: all 0.22s; z-index: 250; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="app-logo" id="logoTapTarget" title="Tap 5 times for Secret Admin Access">🎯</div>
+        <div class="brand-titles">
+          <h1 id="headerAppName">Lakshya Test Series</h1>
+          <p id="headerGreeting">Namaste, Aspirant 👋</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="streak-pill" title="Daily Practice Streak">🔥 <span id="streakCount">1</span>d</div>
+        <button class="icon-btn" id="themeToggleBtn" title="Dark / Light Mode" onclick="toggleTheme()">🌙</button>
+      </div>
+    </header>
+
+    <main class="page-content" id="mainView"></main>
+  </div>
+
+  <!-- Raw HTML Fallback Iframe Player -->
+  <div class="player-overlay" id="playerOverlay">
+    <div class="player-topbar">
+      <button class="player-back" onclick="closeTestPlayer()">← Exit</button>
+      <div class="player-title" id="playerTitle">Mock Test</div>
+      <div class="player-right">
+        <button class="player-mini-btn" id="playerSaveBtn" onclick="togglePlayerBookmark()">⭐</button>
+        <button class="player-mini-btn" id="playerDoneBtn" onclick="togglePlayerComplete()">✓ Mark Done</button>
+      </div>
+    </div>
+    <iframe class="player-iframe" id="playerIframe" src="about:blank"></iframe>
+  </div>
+
+  <!-- Native Pro CBT Engine Overlay (For Extracted Allout / Testphile HTML Data!) -->
+  <div class="cbt-overlay" id="cbtOverlay"></div>
+
+  <!-- Question Palette Sheet -->
+  <div class="palette-drawer" id="paletteDrawer" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="palette-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:15px;">⊞ Question Palette</strong>
+        <button class="cbt-btn" style="padding:5px 10px;" onclick="document.getElementById('paletteDrawer').classList.remove('open')">Close ✕</button>
+      </div>
+      <div style="display:flex;gap:12px;font-size:11.5px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap;">
+        <span>🟢 Answered</span><span>🟣 Review</span><span>⚪ Unvisited</span>
+      </div>
+      <div class="pal-grid" id="cbtPaletteGrid"></div>
+    </div>
+  </div>
+
+  <!-- Tap-to-Zoom Diagram Lightbox -->
+  <div class="zoom-modal" id="zoomModal" onclick="this.classList.remove('open')">
+    <button class="zoom-close">Close ✕</button>
+    <img id="zoomImg" src="" alt="Diagram" />
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+      <span class="nav-ic">🏠</span>
+      <span>Exams</span>
+    </button>
+    <button class="nav-item" data-tab="saved" onclick="switchTab('saved')">
+      <span class="nav-ic">⭐</span>
+      <span>Saved & Mistakes</span>
+    </button>
+    <button class="nav-item" data-tab="progress" onclick="switchTab('progress')">
+      <span class="nav-ic">📊</span>
+      <span>Progress</span>
+    </button>
+    <button class="nav-item" data-tab="admin" id="adminNavBtn" onclick="switchTab('admin')">
+      <span class="nav-ic">⚡</span>
+      <span>Admin Upload</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // =========================================================================
+    // STORAGE KEYS & GLOBAL STATE
+    // =========================================================================
+    const LS_PROGRESS = 'lts_student_progress_v1';
+    const LS_Q_BOOKMARKS = 'lts_saved_questions_v1';
+    const LS_STREAK = 'lts_student_streak_v1';
+    const LS_THEME = 'lts_theme_v1';
+    const LS_LANG = 'lts_cbt_lang_v1';
+    const LS_GH_CONFIG = 'lts_github_admin_v1';
+    const LS_DEMO_CATALOG = 'lts_demo_catalog_v1';
+    const LS_ADMIN_UNLOCKED = 'lts_admin_unlocked_v1';
+
+    let catalog = {
+      appSettings: {
+        appName: 'Lakshya Test Series',
+        tagline: 'Exam-Wise & Subject-Wise Smart Practice',
+        telegramChannelUrl: '',
+        announcement: '',
+        hideAdminTab: false
+      },
+      exams: []
+    };
+
+    let activeTab = 'home';
+    let selectedExamId = null;
+    let selectedSubjectId = null;
+    let activeCategory = 'ALL';
+    let testFilter = 'ALL';
+    let savedSubTab = 'questions'; // 'questions' | 'tests'
+    let searchQuery = '';
+
+    // Admin State
+    let adminSubTab = 'upload';
+    let backendMode = 'demo';
+    let hasLocalServer = false;
+    let creatingNewExam = false;
+    let creatingNewSubject = false;
+    let newExamIcon = '📚';
+    let newSubjectIcon = '📘';
+    let splitByFileSubjects = true; // Auto-create subject folders from TP_SUBJECTS when present!
+    let stagedUploads = []; // [{ kind: 'smart-json'|'html', fileName, title, subjectHint, questionsCount, durationMinutes, payloadObj, htmlBase64, blobUrl }]
+    let detectedSubjectsFromHtml = []; // e.g. ['Ncert Economics — class 9', ...]
+    let inMemoryData = {}; // testId -> payloadObj or blobUrl
+
+    let currentPlayingTest = null;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
+    // =========================================================================
+    // STUDENT PROGRESS, QUESTION MISTAKE BANK & STREAK
+    // =========================================================================
+    function getProgress() {
+      try { return JSON.parse(localStorage.getItem(LS_PROGRESS) || '{}'); } catch { return {}; }
+    }
+    function saveProgress(obj) { localStorage.setItem(LS_PROGRESS, JSON.stringify(obj)); }
+
+    function getSavedQuestions() {
+      try { return JSON.parse(localStorage.getItem(LS_Q_BOOKMARKS) || '{}'); } catch { return {}; }
+    }
+    function saveSavedQuestions(obj) { localStorage.setItem(LS_Q_BOOKMARKS, JSON.stringify(obj)); }
+
+    function updateStreak(recordActivity = false) {
+      let data = { streak: 1, lastDate: '' };
+      try { const raw = JSON.parse(localStorage.getItem(LS_STREAK) || 'null'); if (raw) data = raw; } catch {}
+      const today = new Date().toISOString().slice(0, 10);
+      if (!data.lastDate) {
+        data = { streak: 1, lastDate: today };
+        localStorage.setItem(LS_STREAK, JSON.stringify(data));
+      } else if (data.lastDate !== today && recordActivity) {
+        const diffDays = Math.round((new Date(today + 'T00:00:00Z') - new Date(data.lastDate + 'T00:00:00Z')) / 86400000);
+        data.streak = diffDays === 1 ? (data.streak + 1) : 1;
+        data.lastDate = today;
+        localStorage.setItem(LS_STREAK, JSON.stringify(data));
+      }
+      document.getElementById('streakCount').textContent = data.streak || 1;
+      return data.streak || 1;
+    }
+
+    // =========================================================================
+    // ENCODING & STRING UTILITIES
+    // =========================================================================
+    function bytesToBase64(bytes) {
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+    function utf8ToBase64(str) { return bytesToBase64(new TextEncoder().encode(str)); }
+    function base64ToUtf8(b64) {
+      const clean = String(b64 || '').replace(/\s+/g, '');
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(bytesToBase64(new Uint8Array(r.result)));
+        r.onerror = reject;
+        r.readAsArrayBuffer(file);
+      });
+    }
+
+    function makeSafeSlug(input, fallback = 'Item') {
+      let clean = String(input || '')
+        .replace(/\.(html?|json)$/i, '')
+        .replace(/&/g, ' and ')
+        .replace(/[^a-zA-Z0-9_\- ]+/g, '')
+        .trim()
+        .replace(/[\s\-]+/g, '_')
+        .replace(/_+/g, '_');
+      return clean || (fallback + '_' + Date.now().toString().slice(-5));
+    }
+
+    function humanizeLabel(str) {
+      const s = String(str || '').replace(/[\[\]]/g, '').replace(/\s+/g, ' ').trim();
+      return s === s.toLowerCase() ? s.replace(/\b\w/g, (c) => c.toUpperCase()) : s;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // =========================================================================
+    // RICH MARKUP PARSER (100% Compatible with Allout / Testphile Tables, Math & Diagrams!)
+    // =========================================================================
+    function dpSplit(s, sep) {
+      const a = [];
+      let d = 0, p = 0;
+      for (let i = 0; i < s.length; i++) {
+        if (s[i] === '⟦') d++;
+        else if (s[i] === '⟧') d--;
+        else if (s[i] === sep && d === 0) { a.push(s.slice(p, i)); p = i + 1; }
+      }
+      a.push(s.slice(p));
+      return a;
+    }
+
+    function renderRichText(t, imgs, diagramsMap) {
+      t = String(t ?? '');
+      const used = new Set();
+      const diags = diagramsMap || {};
+      const imgTag = (u) => `<img src="${u}" alt="" onclick="openZoomModal(this.src)" />`;
+
+      function parse(s) {
+        let out = '', i = 0;
+        while (i < s.length) {
+          const j = s.indexOf('⟦', i);
+          if (j < 0) { out += escapeHtml(s.slice(i)); break; }
+          out += escapeHtml(s.slice(i, j));
+          let d = 1, k = j + 1;
+          while (k < s.length && d > 0) {
+            if (s[k] === '⟦') d++;
+            else if (s[k] === '⟧') d--;
+            k++;
+          }
+          const inner = s.slice(j + 1, k - (d === 0 ? 1 : 0));
+          const typ = inner[0];
+          const body = inner.slice(2);
+
+          if (typ === 'D') {
+            const dHtml = diags[body.trim()] || '';
+            out += dHtml.replace(/<img /g, '<img onclick="openZoomModal(this.src)" ');
+          } else if (typ === 'F') {
+            let dd = 0, cut = -1;
+            for (let q = 0; q < body.length; q++) {
+              if (body[q] === '⟦') dd++;
+              else if (body[q] === '⟧') dd--;
+              else if (body[q] === '‖' && dd === 0) { cut = q; break; }
+            }
+            const nu = cut < 0 ? body : body.slice(0, cut);
+            const de = cut < 0 ? '' : body.slice(cut + 1);
+            out += `<span class="fr"><span class="fn">${parse(nu)}</span><span class="fd">${parse(de)}</span></span>`;
+          } else if (typ === 'N') {
+            const a = body.split('‖');
+            out += `<span class="nuclide"><span class="n-index"><span>${escapeHtml(a[0])}</span><span>${escapeHtml(a[1])}</span></span>${escapeHtml(a[2])}</span>`;
+          } else if (typ === 'O') {
+            out += `<span style="text-decoration:overline">${parse(body)}</span>`;
+          } else if (typ === 'U') {
+            out += `<u>${parse(body)}</u>`;
+          } else if (typ === 'S') {
+            out += `<sup>${parse(body)}</sup>`;
+          } else if (typ === 'B') {
+            out += `<sub>${parse(body)}</sub>`;
+          } else if (typ === 'T') {
+            const rows = dpSplit(body, '¶').map((r) => dpSplit(r, '‖'));
+            out += `<div class="mtw"><table class="mt">` +
+              rows.map((r, ri) => `<tr>` + r.map((c) => `<${ri ? 'td' : 'th'}>${parse(c)}</${ri ? 'td' : 'th'}>`).join('') + `</tr>`).join('') +
+              `</table></div>`;
+          } else if (typ === 'R') {
+            out += `<span class="math-root">√<span class="rad">${parse(body)}</span></span>`;
+          } else if (typ === 'V') {
+            out += `<i>${parse(body)}</i>`;
+          } else if (typ === 'W') {
+            out += `<b>${parse(body)}</b>`;
+          } else if (typ === 'I') {
+            const n = parseInt(body, 10);
+            if (imgs && imgs[n]) { used.add(n); out += imgTag(imgs[n]); }
+          } else {
+            out += escapeHtml(inner);
+          }
+          i = k;
+        }
+        return out;
+      }
+
+      return parse(t).replace(/\n/g, '<br>') +
+        (Array.isArray(imgs) ? imgs.map((u, n) => (used.has(n) ? '' : imgTag(u))).join('') : '');
+    }
+
+    function openZoomModal(src) {
+      if (!src) return;
+      document.getElementById('zoomImg').src = src;
+      document.getElementById('zoomModal').classList.add('open');
+    }
+
+    // =========================================================================
+    // SMART HTML DATA EXTRACTOR (Extracts TESTS, TP_SUBJECTS, TP_DIAGRAMS, DP_HI, DP_IMAGES!)
+    // =========================================================================
+    function extractJsJsonFromHtml(htmlText, varName, scopeVars) {
+      const re = new RegExp('(?:(?:const|let|var)\\s+|window\\.)' + varName + '\\s*=\\s*([\\[{])');
+      const m = re.exec(htmlText);
+      if (!m) return null;
+      const start = m.index + m[0].length - 1;
+      const openCh = m[1];
+      const closeCh = openCh === '[' ? ']' : '}';
+      let depth = 0, inStr = null, esc = false;
+      for (let i = start; i < htmlText.length; i++) {
+        const ch = htmlText[i];
+        if (inStr) {
+          if (esc) esc = false;
+          else if (ch === '\\') esc = true;
+          else if (ch === inStr) inStr = null;
+        } else {
+          if (ch === '"' || ch === "'" || ch === '`') inStr = ch;
+          else if (ch === '/' && htmlText[i + 1] === '/') {
+            const nl = htmlText.indexOf('\n', i + 2);
+            if (nl < 0) break;
+            i = nl;
+          } else if (ch === '/' && htmlText[i + 1] === '*') {
+            const endC = htmlText.indexOf('*/', i + 2);
+            if (endC < 0) break;
+            i = endC + 1;
+          } else if (ch === openCh) depth++;
+          else if (ch === closeCh) {
+            depth--;
+            if (depth === 0) {
+              const rawExpr = htmlText.slice(start, i + 1);
+              try {
+                return JSON.parse(rawExpr);
+              } catch {
+                try {
+                  const sc = scopeVars || {};
+                  const fn = new Function('DP_IMAGES', 'DP_HI', 'TP_DIAGRAMS', '"use strict"; return (' + rawExpr + ');');
+                  return fn(sc.DP_IMAGES || {}, sc.DP_HI || {}, sc.TP_DIAGRAMS || {});
+                } catch {
+                  return null;
+                }
+              }
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    function resolveImgList(arr, dpImages) {
+      if (!Array.isArray(arr)) return undefined;
+      return arr.map((u) => (typeof u === 'string' && dpImages && dpImages[u] && typeof dpImages[u] === 'string') ? dpImages[u] : u);
+    }
+
+    function parseAlloutHtmlData(htmlText, rawFileName) {
+      const dpHi = extractJsJsonFromHtml(htmlText, 'DP_HI') || {};
+      const dpImages = extractJsJsonFromHtml(htmlText, 'DP_IMAGES') || {};
+      const tpDiagrams = extractJsJsonFromHtml(htmlText, 'TP_DIAGRAMS') || {};
+      const scope = { DP_IMAGES: dpImages, DP_HI: dpHi, TP_DIAGRAMS: tpDiagrams };
+
+      let tests = extractJsJsonFromHtml(htmlText, 'TESTS', scope);
+
+      // Also support single-test HTML files using TEST_CONFIG or QUESTIONS
+      if (!tests || !Array.isArray(tests) || tests.length === 0) {
+        const singleCfg = extractJsJsonFromHtml(htmlText, 'TEST_CONFIG', scope);
+        if (singleCfg && Array.isArray(singleCfg.questions) && singleCfg.questions.length > 0) {
+          tests = [{
+            id: makeSafeSlug(singleCfg.title || rawFileName, 'Test'),
+            label: singleCfg.title || humanizeLabel(rawFileName.replace(/\.html?$/i, '')),
+            questions: singleCfg.questions.map((sq, idx) => ({
+              id: `q-${idx + 1}`,
+              q: sq.q || '',
+              qh: sq.qh || sq.q || '',
+              o: sq.o || sq.options || [],
+              oh: sq.oh || sq.o || sq.options || [],
+              a: typeof sq.a === 'number' ? sq.a : sq.answer,
+              e: sq.e || sq.explanation || '',
+              eh: sq.eh || sq.e || sq.explanation || ''
+            }))
+          }];
+        } else {
+          const singleQs = extractJsJsonFromHtml(htmlText, 'QUESTIONS', scope) || extractJsJsonFromHtml(htmlText, 'quizData', scope);
+          if (Array.isArray(singleQs) && singleQs.length > 0 && (singleQs[0].q || singleQs[0].question)) {
+            tests = [{
+              id: makeSafeSlug(rawFileName, 'Test'),
+              label: humanizeLabel(rawFileName.replace(/\.html?$/i, '')),
+              questions: singleQs.map((sq, idx) => ({
+                id: sq.id || `q-${idx + 1}`,
+                q: sq.q || sq.question || '',
+                qh: sq.qh || sq.q || sq.question || '',
+                o: sq.o || sq.options || [],
+                oh: sq.oh || sq.o || sq.options || [],
+                a: typeof sq.a === 'number' ? sq.a : sq.answer,
+                e: sq.e || sq.explanation || '',
+                eh: sq.eh || sq.e || sq.explanation || ''
+              }))
+            }];
+          }
+        }
+      }
+
+      if (!tests || !Array.isArray(tests) || tests.length === 0) return null;
+
+      const tpSubjects = extractJsJsonFromHtml(htmlText, 'TP_SUBJECTS', scope) || [];
+      const dpNotes = extractJsJsonFromHtml(htmlText, 'DP_NOTES', scope) || [];
+      const dpOneLiners = extractJsJsonFromHtml(htmlText, 'DP_ONE_LINERS', scope) || [];
+
+      const subKeyMap = {};
+      tpSubjects.forEach((g) => {
+        if (g && g.key && g.label) subKeyMap[g.key] = g.label.replace(/-/g, ' — ').trim();
+      });
+
+      const items = tests.map((t, idx) => {
+        const questions = (t.questions || []).map((q) => {
+          const copy = { ...q };
+          if (copy.id && dpHi[copy.id]) {
+            const h = dpHi[copy.id];
+            if (!copy.qh && h.q) copy.qh = h.q;
+            if (!copy.oh && h.o) copy.oh = h.o;
+            if (!copy.eh && h.e) copy.eh = h.e;
+          }
+          if (copy.id && dpImages[copy.id]) {
+            const im = dpImages[copy.id];
+            if (Array.isArray(im) && !copy.qi) copy.qi = im;
+            else if (im && typeof im === 'object') {
+              if (!copy.qi && (im.qi || im.q)) copy.qi = im.qi || im.q;
+              if (!copy.ei && (im.ei || im.e)) copy.ei = im.ei || im.e;
+              if (!copy.oi && (im.oi || im.o)) copy.oi = im.oi || im.o;
+            }
+          }
+          if (copy.qi) copy.qi = resolveImgList(copy.qi, dpImages);
+          if (copy.ei) copy.ei = resolveImgList(copy.ei, dpImages);
+          return copy;
+        });
+
+        const qJson = JSON.stringify(questions);
+        const usedDiags = {};
+        const diagRe = /⟦D ([^⟧]+)⟧/g;
+        let dm;
+        while ((dm = diagRe.exec(qJson)) !== null) {
+          const k = dm[1].trim();
+          if (tpDiagrams[k]) usedDiags[k] = tpDiagrams[k];
+        }
+
+        const subHint = (t.subject && subKeyMap[t.subject])
+          ? subKeyMap[t.subject]
+          : (t.subject ? humanizeLabel(t.subject) : humanizeLabel(rawFileName.replace(/\.html?$/i, '').split('|')[0]));
+
+        const title = humanizeLabel(t.label || t.chapterLabel || `Part ${idx + 1}`);
+        const estMins = Math.max(15, Math.round(questions.length / 5) * 5);
+
+        return {
+          kind: 'smart-json',
+          fileName: makeSafeSlug(t.id || title, `Test_${idx + 1}`) + '.json',
+          title,
+          subjectHint: subHint,
+          questionsCount: questions.length,
+          durationMinutes: estMins,
+          payloadObj: {
+            format: 'smart-cbt-v1',
+            id: t.id || `test-${idx + 1}`,
+            title,
+            subjectTitle: subHint,
+            durationMinutes: estMins,
+            positiveMarks: 1,
+            negativeMarks: 0.33,
+            questions,
+            diagrams: usedDiags,
+            notes: idx === 0 ? dpNotes : [],
+            oneLiners: idx === 0 ? dpOneLiners : []
+          }
+        };
+      });
+
+      return {
+        items,
+        subjectNames: Array.from(new Set(items.map((it) => it.subjectHint).filter(Boolean)))
+      };
+    }
+
+    // =========================================================================
+    // THEME & TELEGRAM MINI APP SETUP
+    // =========================================================================
+    function initThemeAndTelegram() {
+      const savedTheme = localStorage.getItem(LS_THEME);
+      let theme = savedTheme || 'light';
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          if (!savedTheme && tg.colorScheme === 'dark') theme = 'dark';
+          const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+          if (u && u.first_name) document.getElementById('headerGreeting').textContent = `Namaste, ${u.first_name} 👋`;
+          tg.BackButton.onClick(() => {
+            if (document.getElementById('cbtOverlay').classList.contains('open')) closeCbtEngine();
+            else if (document.getElementById('playerOverlay').classList.contains('open')) closeTestPlayer();
+            else if (selectedSubjectId) { selectedSubjectId = null; render(); }
+            else if (selectedExamId) { selectedExamId = null; render(); }
+          });
+        } catch {}
+      }
+      applyTheme(theme);
+
+      if (new URLSearchParams(location.search).get('admin') === '1') {
+        localStorage.setItem(LS_ADMIN_UNLOCKED, '1');
+      }
+      document.getElementById('logoTapTarget').addEventListener('click', () => {
+        logoTapCount++;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          localStorage.setItem(LS_ADMIN_UNLOCKED, '1');
+          syncAdminTabVisibility();
+          switchTab('admin');
+          showToast('🔐 Admin Upload Panel Unlocked!');
+        }
+      });
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeToggleBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      const curr = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(LS_THEME, curr);
+      applyTheme(curr);
+    }
+
+    function syncTelegramBackButton() {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (!tg || !tg.BackButton) return;
+      try {
+        const openAny = document.getElementById('playerOverlay').classList.contains('open') ||
+                        document.getElementById('cbtOverlay').classList.contains('open');
+        if (openAny || (activeTab === 'home' && (selectedExamId || selectedSubjectId))) tg.BackButton.show();
+        else tg.BackButton.hide();
+      } catch {}
+    }
+
+    function syncAdminTabVisibility() {
+      const hide = catalog.appSettings && catalog.appSettings.hideAdminTab;
+      const unlocked = localStorage.getItem(LS_ADMIN_UNLOCKED) === '1' || !!getGitHubConfig().token;
+      document.getElementById('adminNavBtn').style.display = (hide && !unlocked) ? 'none' : 'flex';
+    }
+
+    // =========================================================================
+    // BACKEND DETECTION & CATALOG LOAD
+    // =========================================================================
+    function getGitHubConfig() {
+      try { return JSON.parse(localStorage.getItem(LS_GH_CONFIG) || '{}'); } catch { return {}; }
+    }
+
+    async function detectBackendMode() {
+      hasLocalServer = false;
+      try {
+        const res = await fetch('./api/ping', { cache: 'no-store' });
+        if (res.ok) { const d = await res.json(); if (d && d.ok) hasLocalServer = true; }
+      } catch {}
+
+      const gh = getGitHubConfig();
+      if (gh.owner && gh.repo && gh.token) { backendMode = 'github'; return; }
+      if (hasLocalServer) { backendMode = 'local'; return; }
+      backendMode = 'demo';
+    }
+
+    function mergeCatalogs(primaryCat, secondaryCat) {
+      if (!secondaryCat || !Array.isArray(secondaryCat.exams)) return primaryCat;
+      if (!primaryCat || !Array.isArray(primaryCat.exams)) return secondaryCat;
+
+      const merged = JSON.parse(JSON.stringify(primaryCat));
+      secondaryCat.exams.forEach((secExam) => {
+        let ex = merged.exams.find((e) => e.id === secExam.id);
+        if (!ex) {
+          merged.exams.push(JSON.parse(JSON.stringify(secExam)));
+          return;
+        }
+        (secExam.subjects || []).forEach((secSub) => {
+          let sb = (ex.subjects || []).find((s) => s.id === secSub.id);
+          if (!sb) {
+            ex.subjects = ex.subjects || [];
+            ex.subjects.push(JSON.parse(JSON.stringify(secSub)));
+            return;
+          }
+          (secSub.tests || []).forEach((secTest) => {
+            if (!(sb.tests || []).some((t) => t.fileName === secTest.fileName || t.id === secTest.id)) {
+              sb.tests = sb.tests || [];
+              sb.tests.push(JSON.parse(JSON.stringify(secTest)));
+            }
+          });
+        });
+      });
+      return merged;
+    }
+
+    async function loadCatalog() {
+      await detectBackendMode();
+      let localCat = null;
+      let ghCat = null;
+
+      try {
+        const res = await fetch(`./catalog.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) localCat = await res.json();
+      } catch {}
+
+      if (backendMode === 'github') {
+        try {
+          const rawGhCat = await githubFetchFileText('catalog.json');
+          if (rawGhCat) ghCat = JSON.parse(rawGhCat);
+        } catch {}
+      }
+
+      if (ghCat && localCat) {
+        catalog = mergeCatalogs(ghCat, localCat);
+      } else if (ghCat) {
+        catalog = ghCat;
+      } else if (localCat) {
+        catalog = localCat;
+      }
+
+      if (backendMode === 'demo') {
+        try {
+          const saved = JSON.parse(localStorage.getItem(LS_DEMO_CATALOG) || 'null');
+          if (saved && Array.isArray(saved.exams)) catalog = saved;
+        } catch {}
+      }
+      applyCatalogBranding();
+      render();
+    }
+
+    function applyCatalogBranding() {
+      const appName = (catalog.appSettings && catalog.appSettings.appName) || 'Lakshya Test Series';
+      document.getElementById('headerAppName').textContent = appName;
+      document.title = appName;
+      syncAdminTabVisibility();
+    }
+
+    function getAllTestsFlat() {
+      const list = [];
+      (catalog.exams || []).forEach((exam) => {
+        (exam.subjects || []).forEach((sub) => {
+          (sub.tests || []).forEach((test) => list.push({ exam, subject: sub, test }));
+        });
+      });
+      return list;
+    }
+
+    function getExamStats(exam, progress) {
+      let total = 0, done = 0;
+      (exam.subjects || []).forEach((s) => {
+        (s.tests || []).forEach((t) => {
+          total++;
+          if (progress[t.id] && progress[t.id].completed) done++;
+        });
+      });
+      return { total, done, pct: total > 0 ? Math.round((done / total) * 100) : 0, subjectCount: (exam.subjects || []).length };
+    }
+
+    // =========================================================================
+    // MAIN VIEW ROUTER
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openExamFolder(examId) { selectedExamId = examId; selectedSubjectId = null; testFilter = 'ALL'; render(); window.scrollTo(0, 0); }
+    function openSubjectFolder(subId) { selectedSubjectId = subId; testFilter = 'ALL'; render(); window.scrollTo(0, 0); }
+
+    function render() {
+      syncTelegramBackButton();
+      const view = document.getElementById('mainView');
+      if (activeTab === 'home') renderHomeTab(view);
+      else if (activeTab === 'saved') renderSavedTab(view);
+      else if (activeTab === 'progress') renderProgressTab(view);
+      else if (activeTab === 'admin') renderAdminTab(view);
+    }
+
+    // =========================================================================
+    // 1. HOME TAB (EXAM -> SUBJECT -> CHAPTER TESTS)
+    // =========================================================================
+    function renderHomeTab(container) {
+      const progress = getProgress();
+      const allFlat = getAllTestsFlat();
+
+      if (selectedExamId && selectedSubjectId) {
+        const exam = (catalog.exams || []).find((e) => e.id === selectedExamId);
+        if (!exam) { selectedExamId = null; selectedSubjectId = null; return renderHomeTab(container); }
+
+        let testsToShow = [], folderTitle = '', folderIcon = '📘';
+        if (selectedSubjectId === '_ALL_') {
+          folderTitle = 'All Subjects — Combined Tests';
+          folderIcon = '📚';
+          (exam.subjects || []).forEach((s) => (s.tests || []).forEach((t) => testsToShow.push({ exam, subject: s, test: t })));
+        } else {
+          const sub = (exam.subjects || []).find((s) => s.id === selectedSubjectId);
+          if (!sub) { selectedSubjectId = null; return renderHomeTab(container); }
+          folderTitle = sub.title;
+          folderIcon = sub.icon || '📘';
+          testsToShow = (sub.tests || []).map((t) => ({ exam, subject: sub, test: t }));
+        }
+
+        const filtered = testsToShow.filter(({ test }) => {
+          const st = progress[test.id] || {};
+          if (testFilter === 'PENDING') return !st.completed;
+          if (testFilter === 'DONE') return !!st.completed;
+          if (testFilter === 'SAVED') return !!st.bookmarked;
+          return true;
+        });
+
+        container.innerHTML = `
+          <div class="nav-crumb">
+            <button class="back-pill" onclick="selectedSubjectId=null;render();">← ${escapeHtml(exam.title)}</button>
+            <span class="crumb-trail">/ ${escapeHtml(folderTitle)}</span>
+          </div>
+          <div class="folder-hero">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="exam-icon-box">${folderIcon}</div>
+              <div>
+                <h2 style="font-size:16px;font-weight:800;">${escapeHtml(folderTitle)}</h2>
+                <p style="font-size:12px;color:var(--muted);">${escapeHtml(exam.title)} • ${testsToShow.length} Chapter Test${testsToShow.length !== 1 ? 's' : ''}</p>
+              </div>
+            </div>
+          </div>
+          <div class="chips-row">
+            <button class="chip ${testFilter === 'ALL' ? 'active' : ''}" onclick="testFilter='ALL';render();">All (${testsToShow.length})</button>
+            <button class="chip ${testFilter === 'PENDING' ? 'active' : ''}" onclick="testFilter='PENDING';render();">Pending</button>
+            <button class="chip ${testFilter === 'DONE' ? 'active' : ''}" onclick="testFilter='DONE';render();">Completed ✅</button>
+            <button class="chip ${testFilter === 'SAVED' ? 'active' : ''}" onclick="testFilter='SAVED';render();">Saved ⭐</button>
+          </div>
+          <div class="test-list">
+            ${filtered.length > 0
+              ? filtered.map((r) => renderTestCardHTML(r.exam, r.subject, r.test, progress, selectedSubjectId === '_ALL_')).join('')
+              : `<div class="empty-box"><div class="em-icon">📭</div><h3>Koi Test Nahi Mila</h3><p>Is filter mein abhi koi test nahi hai.</p></div>`
+            }
+          </div>
+        `;
+        return;
+      }
+
+      if (selectedExamId) {
+        const exam = (catalog.exams || []).find((e) => e.id === selectedExamId);
+        if (!exam) { selectedExamId = null; return renderHomeTab(container); }
+        const st = getExamStats(exam, progress);
+
+        container.innerHTML = `
+          <div class="nav-crumb">
+            <button class="back-pill" onclick="selectedExamId=null;render();">← All Exams</button>
+            <span class="crumb-trail">/ ${escapeHtml(exam.title)}</span>
+          </div>
+          <div class="folder-hero" style="flex-direction:column;align-items:stretch;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="exam-icon-box" style="font-size:25px;">${exam.icon || '📚'}</div>
+                <div>
+                  <span class="exam-cat-badge">${escapeHtml(exam.category || 'Exam')}</span>
+                  <h2 style="font-size:17px;font-weight:800;">${escapeHtml(exam.title)}</h2>
+                  <p style="font-size:12px;color:var(--muted);">${st.subjectCount} Subject Folders • ${st.total} Total Tests</p>
+                </div>
+              </div>
+              ${st.total > 0 ? `<button class="btn-outline-sm" onclick="openSubjectFolder('_ALL_')">View All (${st.total})</button>` : ''}
+            </div>
+            <div class="progress-mini" style="margin-top:8px;">
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${st.pct}%"></div></div>
+              <div class="progress-meta"><span>Your Progress: ${st.done}/${st.total} Tests Done</span><span>${st.pct}%</span></div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>📂 Select Subject Folder</h2>
+            <span>${st.subjectCount} Subjects</span>
+          </div>
+          <div class="subject-list">
+            ${(exam.subjects || []).map((sub) => {
+              const subTotal = (sub.tests || []).length;
+              const subDone = (sub.tests || []).filter((t) => progress[t.id] && progress[t.id].completed).length;
+              return `
+                <div class="subject-card" onclick="openSubjectFolder('${escapeHtml(sub.id)}')">
+                  <div class="sub-left">
+                    <div class="sub-icon">${sub.icon || '📘'}</div>
+                    <div>
+                      <h3>${escapeHtml(sub.title)}</h3>
+                      <p>${subTotal} Test${subTotal !== 1 ? 's' : ''} • ${subDone}/${subTotal} Completed</p>
+                    </div>
+                  </div>
+                  <div class="sub-arrow">→</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      // Root Home Dashboard
+      const totalDone = allFlat.filter(({ test }) => progress[test.id] && progress[test.id].completed).length;
+      const savedQsCount = Object.keys(getSavedQuestions()).length;
+      const categories = ['ALL', ...Array.from(new Set((catalog.exams || []).map((e) => e.category).filter(Boolean)))];
+      const filteredExams = (catalog.exams || []).filter((e) => activeCategory === 'ALL' || e.category === activeCategory);
+
+      const q = searchQuery.trim().toLowerCase();
+      const searchMatches = q
+        ? allFlat.filter(({ exam, subject, test }) =>
+            test.title.toLowerCase().includes(q) || subject.title.toLowerCase().includes(q) || exam.title.toLowerCase().includes(q)
+          )
+        : [];
+      const announcement = catalog.appSettings && catalog.appSettings.announcement;
+
+      container.innerHTML = `
+        ${announcement ? `<div class="notice-banner">${escapeHtml(announcement)}</div>` : ''}
+
+        <div class="quick-stats">
+          <div class="qstat-card">
+            <b style="color:var(--primary)">${allFlat.length}</b>
+            <span>Available Tests</span>
+          </div>
+          <div class="qstat-card">
+            <b style="color:var(--green)">${totalDone}</b>
+            <span>Completed ✅</span>
+          </div>
+          <div class="qstat-card" style="cursor:pointer;" onclick="switchTab('saved')">
+            <b style="color:var(--amber)">${savedQsCount}</b>
+            <span>Saved Qs 🔖</span>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="globalSearchInput"
+            placeholder="Search Exam, Subject ya Chapter (e.g. Economics, Class 11, Bihar)..."
+            value="${escapeHtml(searchQuery)}" oninput="handleSearchInput(this.value)" />
+          <button class="search-clear" style="display:${q ? 'block' : 'none'}" onclick="handleSearchInput('')">✕</button>
+        </div>
+
+        ${q ? `
+          <div class="section-head"><h2>🔎 Search Results</h2><span>${searchMatches.length} found</span></div>
+          <div class="test-list">
+            ${searchMatches.length > 0
+              ? searchMatches.map((r) => renderTestCardHTML(r.exam, r.subject, r.test, progress, true)).join('')
+              : `<div class="empty-box"><div class="em-icon">🧐</div><h3>Koi Test Nahi Mila</h3></div>`
+            }
+          </div>
+        ` : `
+          ${categories.length > 2 ? `
+            <div class="chips-row">
+              ${categories.map((c) => `
+                <button class="chip ${activeCategory === c ? 'active' : ''}" onclick="activeCategory='${escapeHtml(c)}';render();">
+                  ${c === 'ALL' ? 'All Exams' : escapeHtml(c)}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="section-head">
+            <h2>🎯 Select Special Exam Folder</h2>
+            <span>${filteredExams.length} Exams</span>
+          </div>
+          <div class="exam-grid">
+            ${filteredExams.map((exam) => {
+              const st = getExamStats(exam, progress);
+              return `
+                <div class="exam-card" onclick="openExamFolder('${escapeHtml(exam.id)}')">
+                  <div class="exam-card-top">
+                    <div class="exam-icon-box">${exam.icon || '📚'}</div>
+                    <div class="exam-info">
+                      <span class="exam-cat-badge">${escapeHtml(exam.category || 'Exam')}</span>
+                      <h3>${escapeHtml(exam.title)}</h3>
+                      <p>${st.subjectCount} Subjects • ${st.total} Tests</p>
+                    </div>
+                  </div>
+                  <div class="progress-mini">
+                    <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${st.pct}%"></div></div>
+                    <div class="progress-meta"><span>${st.done}/${st.total} Completed</span><span>Open Folder →</span></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val;
+      render();
+      const input = document.getElementById('globalSearchInput');
+      if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+    }
+
+    function renderTestCardHTML(exam, subject, test, progress, showBreadcrumb = false) {
+      const st = progress[test.id] || {};
+      const isDone = !!st.completed;
+      const isSaved = !!st.bookmarked;
+      const hasScore = typeof st.bestScore === 'number' && typeof st.maxScore === 'number';
+      const isSmart = test.type === 'smart-json' || (test.fileName && test.fileName.endsWith('.json'));
+
+      return `
+        <div class="test-card ${isDone ? 'completed-card' : ''}">
+          <div class="test-top">
+            <div class="test-title-wrap">
+              ${showBreadcrumb ? `<div style="font-size:11px;font-weight:700;color:var(--primary);margin-bottom:3px;">${escapeHtml(exam.icon || '🎯')} ${escapeHtml(exam.title)} • ${escapeHtml(subject.title)}</div>` : ''}
+              <h4>${escapeHtml(test.title)}</h4>
+              ${test.isNew ? '<span class="badge-new">NEW 🔥</span>' : ''}
+              ${isSmart ? '<span class="badge-smart">⚡ Exam + Practice</span>' : ''}
+            </div>
+            <button class="bookmark-btn ${isSaved ? 'saved' : ''}" title="Save Test" onclick="toggleBookmark('${escapeHtml(test.id)}')">
+              ${isSaved ? '⭐' : '☆'}
+            </button>
+          </div>
+          <div class="test-tags">
+            ${test.questions ? `<span class="meta-tag">📝 ${escapeHtml(test.questions)}</span>` : ''}
+            ${test.duration ? `<span class="meta-tag">⏱️ ${escapeHtml(test.duration)}</span>` : ''}
+            ${test.language ? `<span class="meta-tag">🌐 ${escapeHtml(test.language)}</span>` : ''}
+            ${hasScore ? `<span class="score-tag">🏆 Best: ${st.bestScore}/${st.maxScore} (${st.accuracy || 0}%)</span>` : ''}
+          </div>
+          <div class="test-actions">
+            <button class="done-toggle ${isDone ? 'is-done' : ''}" onclick="toggleComplete('${escapeHtml(test.id)}')">
+              ${isDone ? '✅ Completed' : '○ Mark Done'}
+            </button>
+            <button class="start-btn" onclick="launchTest('${escapeHtml(test.id)}')">
+              ${isDone ? 'Re-attempt ↻' : 'Start Test ▶'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. SAVED QUESTIONS (MISTAKE NOTEBOOK) & SAVED TESTS TAB
+    // =========================================================================
+    function renderSavedTab(container) {
+      const savedQsMap = getSavedQuestions();
+      const savedQsList = Object.values(savedQsMap).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+      const progress = getProgress();
+      const savedTests = getAllTestsFlat().filter(({ test }) => progress[test.id] && progress[test.id].bookmarked);
+
+      container.innerHTML = `
+        <div class="admin-subtabs" style="grid-template-columns:1fr 1fr;">
+          <button class="admin-subtab ${savedSubTab === 'questions' ? 'active' : ''}" onclick="savedSubTab='questions';render();">
+            🔖 Saved Questions (${savedQsList.length})
+          </button>
+          <button class="admin-subtab ${savedSubTab === 'tests' ? 'active' : ''}" onclick="savedSubTab='tests';render();">
+            ⭐ Saved Tests (${savedTests.length})
+          </button>
+        </div>
+
+        ${savedSubTab === 'questions' ? `
+          ${savedQsList.length > 0 ? savedQsList.map((sq) => `
+            <div class="admin-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-size:11.5px;font-weight:700;color:var(--primary);">${escapeHtml(sq.testTitle || 'Saved Question')}</span>
+                <button class="danger-btn-sm" onclick="removeSavedQuestion('${escapeHtml(sq.uid)}')">Remove ✕</button>
+              </div>
+              <div style="font-size:14.5px;font-weight:600;line-height:1.65;margin-bottom:10px;">${renderRichText(sq.qh || sq.q, sq.qi, sq.diagrams)}</div>
+              <div style="background:var(--green-soft);color:var(--green);padding:8px 11px;border-radius:9px;font-size:13.5px;font-weight:700;margin-bottom:8px;">
+                ✓ Correct Answer: ${renderRichText((sq.oh && sq.oh[sq.a]) || (sq.o && sq.o[sq.a]) || '', null, sq.diagrams)}
+              </div>
+              ${(sq.eh || sq.e) ? `<div class="cbt-exp" style="margin-top:6px;">${renderRichText(sq.eh || sq.e, sq.ei, sq.diagrams)}</div>` : ''}
+            </div>
+          `).join('') : `
+            <div class="empty-box">
+              <div class="em-icon">🔖</div>
+              <h3>Mistake / Revision Notebook Khali Hai</h3>
+              <p>Test dete waqt kisi bhi important ya galat hue sawal par <b>🔖 Save Q</b> dabayein — wo sawal answer aur explanation ke saath yahan save ho jayega!</p>
+            </div>
+          `}
+        ` : `
+          <div class="test-list">
+            ${savedTests.length > 0
+              ? savedTests.map((r) => renderTestCardHTML(r.exam, r.subject, r.test, progress, true)).join('')
+              : `<div class="empty-box"><div class="em-icon">⭐</div><h3>Koi Test Save Nahi Hai</h3><p>Test card par ☆ dabakar favorite tests yahan save karein.</p></div>`
+            }
+          </div>
+        `}
+      `;
+    }
+
+    function removeSavedQuestion(uid) {
+      const m = getSavedQuestions();
+      delete m[uid];
+      saveSavedQuestions(m);
+      render();
+    }
+
+    // =========================================================================
+    // 3. STUDENT PROGRESS TAB
+    // =========================================================================
+    function renderProgressTab(container) {
+      const progress = getProgress();
+      const allFlat = getAllTestsFlat();
+      const completedTests = allFlat.filter(({ test }) => progress[test.id] && progress[test.id].completed);
+      const scoredTests = allFlat.filter(({ test }) => progress[test.id] && typeof progress[test.id].accuracy === 'number');
+      const avgAcc = scoredTests.length > 0
+        ? Math.round(scoredTests.reduce((acc, r) => acc + (progress[r.test.id].accuracy || 0), 0) / scoredTests.length)
+        : null;
+      const overallPct = allFlat.length > 0 ? Math.round((completedTests.length / allFlat.length) * 100) : 0;
+      const streak = updateStreak(false);
+
+      container.innerHTML = `
+        <div class="admin-card" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border:none;">
+          <div style="font-size:12px;opacity:0.9;font-weight:700;">YOUR STUDY REPORT 📈</div>
+          <div style="font-size:28px;font-weight:800;margin:6px 0;">${completedTests.length} / ${allFlat.length} Tests Completed</div>
+          <div style="font-size:13px;opacity:0.95;">
+            Overall: <b>${overallPct}%</b> • Streak: <b>🔥 ${streak}d</b>
+            ${avgAcc !== null ? ` • Avg Accuracy: <b>${avgAcc}%</b>` : ''}
+          </div>
+        </div>
+        <div class="section-head"><h2>📚 Exam-Wise Progress</h2></div>
+        ${(catalog.exams || []).map((exam) => {
+          const st = getExamStats(exam, progress);
+          return `
+            <div class="admin-card" style="cursor:pointer;" onclick="selectedExamId='${escapeHtml(exam.id)}';selectedSubjectId=null;switchTab('home');">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:14.5px;">${exam.icon || '📚'} ${escapeHtml(exam.title)}</strong>
+                <span style="font-size:12.5px;font-weight:800;color:var(--primary);">${st.done}/${st.total} (${st.pct}%)</span>
+              </div>
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${st.pct}%"></div></div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    // =========================================================================
+    // LAUNCH TEST: ROUTES TO NATIVE PRO CBT ENGINE OR RAW HTML IFRAME
+    // =========================================================================
+    function toggleBookmark(testId) {
+      const p = getProgress();
+      p[testId] = p[testId] || {};
+      p[testId].bookmarked = !p[testId].bookmarked;
+      saveProgress(p);
+      showToast(p[testId].bookmarked ? '⭐ Saved for Revision!' : 'Removed from Saved');
+      render();
+    }
+
+    function toggleComplete(testId) {
+      const p = getProgress();
+      p[testId] = p[testId] || {};
+      p[testId].completed = !p[testId].completed;
+      p[testId].lastAttemptedAt = Date.now();
+      saveProgress(p);
+      if (p[testId].completed) updateStreak(true);
+      render();
+    }
+
+    async function fetchTestContentWithFallback(relPath) {
+      // Layer 1: Local server / GitHub Pages static path
+      try {
+        const res = await fetch(`./${relPath}?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) return await res.text();
+      } catch {}
+
+      // Layer 2: Direct GitHub Blob API (supports up to 100 MB, 0s CDN delay when Admin Token is connected!)
+      const gh = getGitHubConfig();
+      if (gh.owner && gh.repo && gh.token) {
+        const ghText = await githubFetchFileText(relPath);
+        if (ghText) return ghText;
+      }
+
+      // Layer 3: Public raw.githubusercontent.com fallback (if opened on *.github.io right after upload before Pages CDN builds!)
+      let pubOwner = gh.owner || '';
+      let pubRepo = gh.repo || '';
+      const pubBranch = gh.branch || 'main';
+      if (!pubOwner && location.hostname.endsWith('.github.io')) {
+        pubOwner = location.hostname.replace(/\.github\.io$/i, '');
+        const segs = location.pathname.split('/').filter(Boolean);
+        if (segs.length > 0) pubRepo = segs[0];
+      }
+      if (pubOwner && pubRepo) {
+        const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(pubOwner)}/${encodeURIComponent(pubRepo)}/${encodeURIComponent(pubBranch)}/${relPath}?t=${Date.now()}`;
+        const r = await fetch(rawUrl, { cache: 'no-store' });
+        if (r.ok) return await r.text();
+      }
+
+      throw new Error('Test file load nahi ho payi. Ek baar GitHub Setup mein 1-Click Push ya re-upload karein.');
+    }
+
+    async function launchTest(testId) {
+      const found = getAllTestsFlat().find((r) => r.test.id === testId);
+      if (!found) return;
+      currentPlayingTest = found.test;
+
+      const p = getProgress();
+      p[testId] = p[testId] || {};
+      p[testId].lastAttemptedAt = Date.now();
+      saveProgress(p);
+      updateStreak(true);
+
+      const isSmartJson = found.test.type === 'smart-json' || (found.test.path && found.test.path.endsWith('.json'));
+      if (isSmartJson) {
+        try {
+          let payload = inMemoryData[testId];
+          if (!payload) {
+            showToast('⏳ Loading Test...');
+            const rawText = await fetchTestContentWithFallback(found.test.path);
+            payload = JSON.parse(rawText);
+            inMemoryData[testId] = payload;
+          }
+          openNativeCbtEngine(found.exam, found.subject, found.test, payload);
+        } catch (err) {
+          showToast('❌ ' + err.message);
+        }
+        return;
+      }
+
+      // Fallback for standalone raw .html test files
+      document.getElementById('playerTitle').textContent = found.test.title;
+      syncPlayerTopButtons();
+      const iframe = document.getElementById('playerIframe');
+      if (inMemoryData[testId]) {
+        iframe.src = inMemoryData[testId];
+      } else {
+        try {
+          const check = await fetch(`./${found.test.path}?t=${Date.now()}`, { method: 'HEAD', cache: 'no-store' });
+          if (check.ok) {
+            iframe.src = `./${found.test.path}?t=${Date.now()}`;
+          } else {
+            showToast('⏳ Loading HTML Test from GitHub...');
+            const htmlTxt = await fetchTestContentWithFallback(found.test.path);
+            const blobUrl = URL.createObjectURL(new Blob([htmlTxt], { type: 'text/html' }));
+            inMemoryData[testId] = blobUrl;
+            iframe.src = blobUrl;
+          }
+        } catch (err) {
+          showToast('❌ ' + err.message);
+          return;
+        }
+      }
+      document.getElementById('playerOverlay').classList.add('open');
+      syncTelegramBackButton();
+    }
+
+    function syncPlayerTopButtons() {
+      if (!currentPlayingTest) return;
+      const st = getProgress()[currentPlayingTest.id] || {};
+      document.getElementById('playerSaveBtn').textContent = st.bookmarked ? '⭐' : '☆';
+      const doneBtn = document.getElementById('playerDoneBtn');
+      doneBtn.textContent = st.completed ? '✅ Done' : '✓ Mark Done';
+      doneBtn.classList.toggle('done-active', !!st.completed);
+    }
+    function togglePlayerBookmark() { if (currentPlayingTest) { toggleBookmark(currentPlayingTest.id); syncPlayerTopButtons(); } }
+    function togglePlayerComplete() { if (currentPlayingTest) { toggleComplete(currentPlayingTest.id); syncPlayerTopButtons(); } }
+    function closeTestPlayer() {
+      document.getElementById('playerOverlay').classList.remove('open');
+      document.getElementById('playerIframe').src = 'about:blank';
+      currentPlayingTest = null;
+      render();
+    }
+
+    window.addEventListener('message', (event) => {
+      const d = event.data;
+      if (d && d.type === 'TEST_COMPLETED' && currentPlayingTest) {
+        recordCompletedScore(currentPlayingTest.id, d.score, d.maxScore, d.accuracy);
+        syncPlayerTopButtons();
+      }
+    });
+
+    function recordCompletedScore(testId, score, maxScore, accuracy) {
+      const p = getProgress();
+      p[testId] = p[testId] || {};
+      p[testId].completed = true;
+      p[testId].lastAttemptedAt = Date.now();
+      if (typeof score === 'number') {
+        if (typeof p[testId].bestScore !== 'number' || score >= p[testId].bestScore) {
+          p[testId].bestScore = score;
+          p[testId].maxScore = maxScore;
+          p[testId].accuracy = accuracy;
+        }
+      }
+      saveProgress(p);
+      updateStreak(true);
+    }
+
+    // =========================================================================
+    // NATIVE PRO CBT ENGINE (Exam Mode + Practice Mode + Bilingual + Rich Markup!)
+    // =========================================================================
+    let CBT = null;
+
+    function openNativeCbtEngine(exam, subject, testMeta, payload) {
+      const savedLang = localStorage.getItem(LS_LANG) || 'hi';
+      CBT = {
+        exam,
+        subject,
+        testMeta,
+        payload,
+        stage: 'setup',           // 'setup' | 'running' | 'result'
+        mode: 'exam',             // 'exam' | 'practice'
+        lang: savedLang,          // 'hi' | 'en' | 'both'
+        durationMins: payload.durationMinutes || 25,
+        posMarks: payload.positiveMarks || 1,
+        negMarks: payload.negativeMarks ?? 0.33,
+        shuffleMode: 0,           // 0=normal, 1=questions, 2=options, 3=both
+        qOrder: [],
+        optOrders: [],
+        ans: {},                  // origQIdx -> origOptIdx
+        review: {},               // origQIdx -> bool
+        curPos: 0,
+        secondsLeft: 0,
+        totalSeconds: 0,
+        timerId: null,
+        solFilter: 'all',
+        qScale: 1
+      };
+      document.getElementById('cbtOverlay').classList.add('open');
+      syncTelegramBackButton();
+      renderCbtOverlay();
+    }
+
+    function closeCbtEngine() {
+      if (CBT && CBT.stage === 'running') {
+        if (!confirm('Test chal raha hai. Kya aap bahar nikalna chahte hain?')) return;
+      }
+      if (CBT && CBT.timerId) clearInterval(CBT.timerId);
+      CBT = null;
+      document.getElementById('cbtOverlay').classList.remove('open');
+      document.getElementById('paletteDrawer').classList.remove('open');
+      currentPlayingTest = null;
+      render();
+    }
+
+    function setCbtLang(lang) {
+      if (!CBT) return;
+      CBT.lang = lang;
+      localStorage.setItem(LS_LANG, lang);
+      renderCbtOverlay();
+    }
+
+    function changeCbtFont(delta) {
+      if (!CBT) return;
+      CBT.qScale = Math.min(1.3, Math.max(0.85, Math.round((CBT.qScale + delta) * 100) / 100));
+      document.documentElement.style.setProperty('--q-scale', String(CBT.qScale));
+    }
+
+    function seededShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startCbtSession() {
+      const qs = CBT.payload.questions || [];
+      const indices = qs.map((_, i) => i);
+      CBT.qOrder = (CBT.shuffleMode === 1 || CBT.shuffleMode === 3) ? seededShuffle(indices) : indices;
+      CBT.optOrders = qs.map((q) => {
+        const base = (q.o || []).map((_, k) => k);
+        return (CBT.shuffleMode === 2 || CBT.shuffleMode === 3) ? seededShuffle(base) : base;
+      });
+      CBT.ans = {};
+      CBT.review = {};
+      CBT.curPos = 0;
+      CBT.stage = 'running';
+
+      if (CBT.timerId) clearInterval(CBT.timerId);
+      if (CBT.mode === 'exam' && CBT.durationMins > 0) {
+        CBT.secondsLeft = CBT.durationMins * 60;
+        CBT.totalSeconds = CBT.secondsLeft;
+        CBT.timerId = setInterval(() => {
+          CBT.secondsLeft--;
+          const tEl = document.getElementById('cbtTimerPill');
+          if (tEl) {
+            tEl.textContent = '⏱ ' + formatTime(CBT.secondsLeft);
+            if (CBT.secondsLeft <= 120) tEl.classList.add('warn');
+          }
+          if (CBT.secondsLeft <= 0) {
+            clearInterval(CBT.timerId);
+            finishCbtSession();
+          }
+        }, 1000);
+      } else {
+        CBT.secondsLeft = 0;
+        CBT.totalSeconds = 0;
+      }
+      renderCbtOverlay();
+      document.getElementById('cbtOverlay').scrollTo(0, 0);
+    }
+
+    function formatTime(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return (h > 0 ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function renderBilingualStem(q, diagrams) {
+      const en = q.q || '';
+      const hi = q.qh || en;
+      if (CBT.lang === 'hi') return renderRichText(hi, q.qi, diagrams);
+      if (CBT.lang === 'en') return renderRichText(en, q.qi, diagrams);
+      return `<div>${renderRichText(en, q.qi, diagrams)}</div>` +
+             (q.qh && q.qh !== q.q ? `<div class="bi-second">${renderRichText(q.qh, null, diagrams)}</div>` : '');
+    }
+
+    function renderBilingualOpt(q, optIdx, diagrams) {
+      const en = (q.o && q.o[optIdx]) ?? '';
+      const hi = (q.oh && q.oh[optIdx]) ?? en;
+      const imgs = q.oi && q.oi[optIdx];
+      if (CBT.lang === 'hi') return renderRichText(hi, imgs, diagrams);
+      if (CBT.lang === 'en') return renderRichText(en, imgs, diagrams);
+      return `<div>${renderRichText(en, imgs, diagrams)}</div>` +
+             (q.oh && q.oh[optIdx] && q.oh[optIdx] !== en ? `<div style="margin-top:4px;opacity:0.9;">${renderRichText(q.oh[optIdx], null, diagrams)}</div>` : '');
+    }
+
+    function renderBilingualExp(q, diagrams) {
+      const en = q.e || '';
+      const hi = q.eh || en;
+      if (!en && !hi) return '';
+      if (CBT.lang === 'hi') return renderRichText(hi, q.ei, diagrams);
+      if (CBT.lang === 'en') return renderRichText(en, q.ei, diagrams);
+      return `<div>${renderRichText(en, q.ei, diagrams)}</div>` +
+             (q.eh && q.eh !== en ? `<div class="bi-second">${renderRichText(q.eh, null, diagrams)}</div>` : '');
+    }
+
+    function renderCbtOverlay() {
+      const box = document.getElementById('cbtOverlay');
+      if (!CBT) return;
+      const qs = CBT.payload.questions || [];
+      const diagrams = CBT.payload.diagrams || {};
+
+      // ----------------- STAGE 1: PRE-TEST SETUP -----------------
+      if (CBT.stage === 'setup') {
+        box.innerHTML = `
+          <div class="cbt-topbar">
+            <button class="cbt-btn" onclick="closeCbtEngine()">← Back</button>
+            <strong style="font-size:13.5px;">${escapeHtml(CBT.testMeta.title)}</strong>
+            <div class="lang-seg">
+              <button class="${CBT.lang === 'hi' ? 'active' : ''}" onclick="setCbtLang('hi')">हिंदी</button>
+              <button class="${CBT.lang === 'en' ? 'active' : ''}" onclick="setCbtLang('en')">EN</button>
+              <button class="${CBT.lang === 'both' ? 'active' : ''}" onclick="setCbtLang('both')">Both</button>
+            </div>
+          </div>
+
+          <div class="cbt-body">
+            <div class="admin-card" style="text-align:center;">
+              <span class="exam-cat-badge">${escapeHtml(CBT.exam.title)} • ${escapeHtml(CBT.subject.title)}</span>
+              <h2 style="font-size:20px;font-weight:800;margin:8px 0 4px;">${escapeHtml(CBT.testMeta.title)}</h2>
+              <p style="font-size:13px;color:var(--muted);">Total <b>${qs.length} Bilingual Questions</b> • Detailed Explanations Included</p>
+
+              <div class="mode-select-grid">
+                <div class="mode-card ${CBT.mode === 'exam' ? 'selected' : ''}" onclick="CBT.mode='exam';renderCbtOverlay();">
+                  <h4>⏱️ Exam Mode</h4>
+                  <p>Real CBT Timer + Negative Marking + Final Scorecard</p>
+                </div>
+                <div class="mode-card ${CBT.mode === 'practice' ? 'selected' : ''}" onclick="CBT.mode='practice';renderCbtOverlay();">
+                  <h4>⚡ Practice Mode</h4>
+                  <p>Har click par turant Sahi/Galat + Full Explanation dekhein!</p>
+                </div>
+              </div>
+
+              <div class="cbt-settings-grid" style="text-align:left;">
+                <div class="cbt-set-box">
+                  <label>⏱ Duration</label>
+                  <select onchange="CBT.durationMins=Number(this.value)">
+                    ${[0, 15, 20, 25, 30, 45, 60, 90, 120].map((m) => `
+                      <option value="${m}" ${CBT.durationMins === m ? 'selected' : ''}>${m === 0 ? 'No Time Limit' : m + ' Minutes'}</option>
+                    `).join('')}
+                  </select>
+                </div>
+                <div class="cbt-set-box">
+                  <label>✓ Correct Marks</label>
+                  <select onchange="CBT.posMarks=Number(this.value)">
+                    ${[1, 1.5, 2, 4].map((v) => `<option value="${v}" ${CBT.posMarks === v ? 'selected' : ''}>+${v}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="cbt-set-box">
+                  <label>✗ Negative Marks</label>
+                  <select onchange="CBT.negMarks=Number(this.value)">
+                    ${[0, 0.25, 0.33, 0.5, 1].map((v) => `<option value="${v}" ${CBT.negMarks === v ? 'selected' : ''}>${v === 0 ? '0 (No Negative)' : '-' + v}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="cbt-set-box">
+                  <label>🔀 Shuffle</label>
+                  <select onchange="CBT.shuffleMode=Number(this.value)">
+                    <option value="0" ${CBT.shuffleMode === 0 ? 'selected' : ''}>Normal Order</option>
+                    <option value="1" ${CBT.shuffleMode === 1 ? 'selected' : ''}>Shuffle Questions</option>
+                    <option value="2" ${CBT.shuffleMode === 2 ? 'selected' : ''}>Shuffle Options</option>
+                    <option value="3" ${CBT.shuffleMode === 3 ? 'selected' : ''}>Shuffle Both</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="btn-block" style="margin-top:8px;font-size:16px;" onclick="startCbtSession()">
+                🚀 Start ${CBT.mode === 'practice' ? 'Practice' : 'Mock Test'} Now
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // ----------------- STAGE 2: LIVE QUESTION RUNNER -----------------
+      if (CBT.stage === 'running') {
+        const origIdx = CBT.qOrder[CBT.curPos];
+        const q = qs[origIdx];
+        const optOrder = CBT.optOrders[origIdx];
+        const pickedOrigOpt = CBT.ans[origIdx];
+        const isReviewed = !!CBT.review[origIdx];
+        const answeredCount = Object.keys(CBT.ans).length;
+        const pct = Math.round((answeredCount / qs.length) * 100);
+
+        const qUid = `${CBT.testMeta.id}__${q.id || origIdx}`;
+        const isQBookmarked = !!getSavedQuestions()[qUid];
+
+        box.innerHTML = `
+          <div class="cbt-topbar">
+            <button class="cbt-btn" style="padding:6px 10px;" onclick="closeCbtEngine()">← Exit</button>
+            ${CBT.mode === 'exam' && CBT.durationMins > 0
+              ? `<div class="cbt-timer ${CBT.secondsLeft <= 120 ? 'warn' : ''}" id="cbtTimerPill">⏱ ${formatTime(CBT.secondsLeft)}</div>`
+              : `<span style="font-size:12px;font-weight:800;color:var(--purple);">⚡ Practice Mode</span>`
+            }
+            <div class="lang-seg">
+              <button class="${CBT.lang === 'hi' ? 'active' : ''}" onclick="setCbtLang('hi')">हिं</button>
+              <button class="${CBT.lang === 'en' ? 'active' : ''}" onclick="setCbtLang('en')">EN</button>
+              <button class="${CBT.lang === 'both' ? 'active' : ''}" onclick="setCbtLang('both')">Both</button>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button class="cbt-btn" style="padding:6px 8px;" onclick="changeCbtFont(0.1)" title="Font Size">A+</button>
+              <button class="cbt-btn" style="padding:6px 9px;" onclick="openCbtPalette()">⊞ ${answeredCount}/${qs.length}</button>
+              <button class="cbt-btn sub" style="padding:6px 11px;" onclick="confirmFinishCbt()">Submit</button>
+            </div>
+          </div>
+
+          <div class="cbt-body">
+            <div class="progress-bar-track" style="margin-bottom:12px;"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+
+            <div class="cbt-qcard">
+              <div class="cbt-qmeta">
+                <div>
+                  <span class="cbt-qnum">Question ${CBT.curPos + 1} / ${qs.length}</span>
+                  ${q.section ? `<span class="meta-tag" style="margin-left:6px;">${escapeHtml(q.section)}</span>` : ''}
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:11.5px;font-weight:700;color:var(--green);">+${CBT.posMarks}</span>
+                  <span style="font-size:11.5px;font-weight:700;color:var(--red);">-${CBT.negMarks}</span>
+                  <button class="cbt-btn" style="padding:4px 9px;font-size:12px;${isQBookmarked ? 'background:var(--amber-soft);border-color:var(--amber);color:var(--amber);' : ''}" onclick="toggleSaveSingleQuestion(${origIdx})">
+                    ${isQBookmarked ? '🔖 Saved' : '🔖 Save Q'}
+                  </button>
+                </div>
+              </div>
+
+              <div class="cbt-stem">${renderBilingualStem(q, diagrams)}</div>
+
+              <div>
+                ${optOrder.map((origOptIdx, dispPos) => {
+                  const letter = 'ABCDE'[dispPos] || (dispPos + 1);
+                  let cls = 'cbt-opt';
+                  if (CBT.mode === 'practice' && pickedOrigOpt !== undefined) {
+                    if (origOptIdx === q.a) cls += ' prac-right';
+                    else if (origOptIdx === pickedOrigOpt && pickedOrigOpt !== q.a) cls += ' prac-wrong';
+                  } else if (pickedOrigOpt === origOptIdx) {
+                    cls += ' sel';
+                  }
+                  return `
+                    <button class="${cls}" onclick="pickCbtOption(${origIdx}, ${origOptIdx})">
+                      <span class="opt-let">${letter}</span>
+                      <span style="flex:1;min-width:0;">${renderBilingualOpt(q, origOptIdx, diagrams)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${(CBT.mode === 'practice' && pickedOrigOpt !== undefined) ? `
+                <div class="cbt-exp">
+                  <div style="font-weight:800;margin-bottom:6px;color:${pickedOrigOpt === q.a ? 'var(--green)' : 'var(--red)'};">
+                    ${pickedOrigOpt === q.a ? '✅ Bilkul Sahi Jawab!' : `❌ Galat Jawab! Sahi Option: ${'ABCDE'[optOrder.indexOf(q.a)]}`}
+                  </div>
+                  ${renderBilingualExp(q, diagrams)}
+                </div>
+              ` : ''}
+            </div>
+
+            <div style="display:flex;justify-content:space-between;margin-top:10px;gap:8px;">
+              <button class="cbt-btn" onclick="delete CBT.ans[${origIdx}];renderCbtOverlay();">Clear Option</button>
+              <button class="cbt-btn ${isReviewed ? 'rev-on' : ''}" onclick="CBT.review[${origIdx}]=!CBT.review[${origIdx}];renderCbtOverlay();">
+                ${isReviewed ? '⚑ Marked for Review' : '⚑ Mark Review'}
+              </button>
+            </div>
+          </div>
+
+          <div class="cbt-bottom-bar">
+            <button class="cbt-btn" ${CBT.curPos === 0 ? 'disabled style="opacity:0.45"' : ''} onclick="CBT.curPos--;renderCbtOverlay();document.getElementById('cbtOverlay').scrollTo(0,0);">← Prev</button>
+            <span style="font-size:12px;color:var(--muted);font-weight:700;">${CBT.curPos + 1} of ${qs.length}</span>
+            ${CBT.curPos < qs.length - 1
+              ? `<button class="cbt-btn pri" onclick="CBT.curPos++;renderCbtOverlay();document.getElementById('cbtOverlay').scrollTo(0,0);">Save & Next →</button>`
+              : `<button class="cbt-btn sub" onclick="confirmFinishCbt()">Finish & Submit ✓</button>`
+            }
+          </div>
+        `;
+        return;
+      }
+
+      // ----------------- STAGE 3: RESULT & SOLUTIONS -----------------
+      if (CBT.stage === 'result') {
+        let correct = 0, wrong = 0, skipped = 0;
+        const statuses = {};
+        qs.forEach((q, idx) => {
+          const a = CBT.ans[idx];
+          if (q.a === null || q.a === undefined) { statuses[idx] = 'x'; }
+          else if (a === undefined) { skipped++; statuses[idx] = 'u'; }
+          else if (a === q.a) { correct++; statuses[idx] = 'c'; }
+          else { wrong++; statuses[idx] = 'w'; }
+        });
+
+        const score = Math.round(((correct * CBT.posMarks) - (wrong * CBT.negMarks)) * 100) / 100;
+        const maxScore = qs.filter((q) => q.a !== null && q.a !== undefined).length * CBT.posMarks;
+        const attempted = correct + wrong;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        const savedMap = getSavedQuestions();
+
+        box.innerHTML = `
+          <div class="cbt-topbar">
+            <button class="cbt-btn" onclick="CBT.stage='done';closeCbtEngine()">← Back to App</button>
+            <strong style="font-size:13.5px;">Result & Solutions</strong>
+            <div class="lang-seg">
+              <button class="${CBT.lang === 'hi' ? 'active' : ''}" onclick="setCbtLang('hi')">हिंदी</button>
+              <button class="${CBT.lang === 'en' ? 'active' : ''}" onclick="setCbtLang('en')">EN</button>
+              <button class="${CBT.lang === 'both' ? 'active' : ''}" onclick="setCbtLang('both')">Both</button>
+            </div>
+          </div>
+
+          <div class="cbt-body">
+            <div class="admin-card" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border:none;text-align:center;">
+              <div style="font-size:12px;opacity:0.9;font-weight:700;">TEST COMPLETED 🎉</div>
+              <div style="font-size:36px;font-weight:900;margin:6px 0;">${score} <span style="font-size:18px;opacity:0.8;">/ ${maxScore}</span></div>
+              <div style="font-size:13px;">Accuracy: <b>${accuracy}%</b> • Correct: <b>${correct}</b> • Wrong: <b>${wrong}</b> • Skipped: <b>${skipped}</b></div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-bottom:14px;">
+              <button class="btn-block" onclick="CBT.stage='setup';renderCbtOverlay();">🔄 Re-attempt / Practice Mode</button>
+            </div>
+
+            <div class="chips-row">
+              <button class="chip ${CBT.solFilter === 'all' ? 'active' : ''}" onclick="CBT.solFilter='all';renderCbtOverlay();">All (${qs.length})</button>
+              <button class="chip ${CBT.solFilter === 'w' ? 'active' : ''}" onclick="CBT.solFilter='w';renderCbtOverlay();">✗ Wrong (${wrong})</button>
+              <button class="chip ${CBT.solFilter === 'u' ? 'active' : ''}" onclick="CBT.solFilter='u';renderCbtOverlay();">— Skipped (${skipped})</button>
+              <button class="chip ${CBT.solFilter === 'c' ? 'active' : ''}" onclick="CBT.solFilter='c';renderCbtOverlay();">✓ Correct (${correct})</button>
+            </div>
+
+            <div>
+              ${CBT.qOrder.map((origIdx, dispNum) => {
+                const st = statuses[origIdx];
+                if (CBT.solFilter !== 'all' && CBT.solFilter !== st) return '';
+                const q = qs[origIdx];
+                const userAns = CBT.ans[origIdx];
+                const optOrder = CBT.optOrders[origIdx];
+                const qUid = `${CBT.testMeta.id}__${q.id || origIdx}`;
+                const isSavedQ = !!savedMap[qUid];
+
+                const badge = st === 'c'
+                  ? '<span style="color:var(--green);font-weight:800;font-size:12px;">✅ Correct</span>'
+                  : (st === 'w'
+                      ? '<span style="color:var(--red);font-weight:800;font-size:12px;">❌ Wrong</span>'
+                      : '<span style="color:var(--muted);font-weight:700;font-size:12px;">⚪ Skipped</span>');
+
+                return `
+                  <div class="admin-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                      <div><b>Q.${dispNum + 1}</b> &nbsp; ${badge}</div>
+                      <button class="cbt-btn" style="padding:4px 9px;font-size:11.5px;" onclick="toggleSaveSingleQuestion(${origIdx})">
+                        ${isSavedQ ? '🔖 Saved' : '🔖 Save Q'}
+                      </button>
+                    </div>
+                    <div class="cbt-stem" style="font-size:15px;">${renderBilingualStem(q, diagrams)}</div>
+                    ${optOrder.map((origOptIdx, p) => {
+                      let bg = 'var(--surface-2)', bd = 'var(--border)';
+                      if (origOptIdx === q.a) { bg = 'var(--green-soft)'; bd = 'var(--green)'; }
+                      else if (origOptIdx === userAns && userAns !== q.a) { bg = 'var(--red-soft)'; bd = 'var(--red)'; }
+                      return `
+                        <div style="padding:9px 12px;border-radius:9px;border:1.5px solid ${bd};background:${bg};margin-bottom:6px;font-size:14px;">
+                          <b>${'ABCDE'[p]}.</b> ${renderBilingualOpt(q, origOptIdx, diagrams)}
+                        </div>
+                      `;
+                    }).join('')}
+                    <div class="cbt-exp">${renderBilingualExp(q, diagrams)}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function pickCbtOption(origIdx, origOptIdx) {
+      if (!CBT) return;
+      CBT.ans[origIdx] = origOptIdx;
+      renderCbtOverlay();
+    }
+
+    function toggleSaveSingleQuestion(origIdx) {
+      if (!CBT) return;
+      const q = CBT.payload.questions[origIdx];
+      const uid = `${CBT.testMeta.id}__${q.id || origIdx}`;
+      const map = getSavedQuestions();
+      if (map[uid]) {
+        delete map[uid];
+        showToast('Removed from Saved Questions');
+      } else {
+        // Keep only diagrams referenced by this question so localStorage stays tiny!
+        const qBlob = JSON.stringify(q);
+        const miniDiags = {};
+        const allDiags = CBT.payload.diagrams || {};
+        Object.keys(allDiags).forEach((k) => { if (qBlob.includes(k)) miniDiags[k] = allDiags[k]; });
+        map[uid] = {
+          uid,
+          testTitle: `${CBT.exam.title} • ${CBT.testMeta.title}`,
+          q: q.q, qh: q.qh, o: q.o, oh: q.oh, a: q.a, e: q.e, eh: q.eh,
+          qi: q.qi, ei: q.ei,
+          diagrams: miniDiags,
+          savedAt: Date.now()
+        };
+        showToast('🔖 Saved to Mistake / Revision Notebook!');
+      }
+      saveSavedQuestions(map);
+      renderCbtOverlay();
+    }
+
+    function openCbtPalette() {
+      if (!CBT) return;
+      const grid = document.getElementById('cbtPaletteGrid');
+      grid.innerHTML = CBT.qOrder.map((origIdx, pos) => {
+        let cls = 'pal-dot';
+        if (pos === CBT.curPos) cls += ' cur';
+        if (CBT.review[origIdx]) cls += ' rev';
+        else if (CBT.ans[origIdx] !== undefined) {
+          if (CBT.mode === 'practice' && CBT.ans[origIdx] !== CBT.payload.questions[origIdx].a) cls += ' wrong';
+          else cls += ' ans';
+        }
+        return `<button class="${cls}" onclick="CBT.curPos=${pos};document.getElementById('paletteDrawer').classList.remove('open');renderCbtOverlay();">${pos + 1}</button>`;
+      }).join('');
+      document.getElementById('paletteDrawer').classList.add('open');
+    }
+
+    function confirmFinishCbt() {
+      if (!CBT) return;
+      const total = CBT.payload.questions.length;
+      const ansCount = Object.keys(CBT.ans).length;
+      if (confirm(`Aapne ${total} mein se ${ansCount} sawal attempt kiye hain.\nTest Submit karein?`)) {
+        finishCbtSession();
+      }
+    }
+
+    function finishCbtSession() {
+      if (!CBT) return;
+      if (CBT.timerId) clearInterval(CBT.timerId);
+      const qs = CBT.payload.questions || [];
+      let correct = 0, wrong = 0;
+      qs.forEach((q, idx) => {
+        if (q.a === null || q.a === undefined) return;
+        if (CBT.ans[idx] === q.a) correct++;
+        else if (CBT.ans[idx] !== undefined) wrong++;
+      });
+      const score = Math.round(((correct * CBT.posMarks) - (wrong * CBT.negMarks)) * 100) / 100;
+      const maxScore = qs.filter((q) => q.a !== null && q.a !== undefined).length * CBT.posMarks;
+      const acc = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+      recordCompletedScore(CBT.testMeta.id, score, maxScore, acc);
+      CBT.stage = 'result';
+      renderCbtOverlay();
+      document.getElementById('cbtOverlay').scrollTo(0, 0);
+    }
+
+    // =========================================================================
+    // 4. SMART ADMIN UPLOADER (Extracts Allout HTML Data Automatically!)
+    // =========================================================================
+    const EXAM_EMOJI_CHOICES = ['📚', '🏛️', '🚂', '🎯', '🛡️', '🎓', '⚡', '🏆', '🇮🇳', '🔬'];
+    const SUB_EMOJI_CHOICES = ['📈', '🌍', '📐', '🔬', '🧩', '⚖️', '🏺', '🇮🇳', '🔤', '💻', '📘'];
+
+    function renderAdminTab(container) {
+      const gh = getGitHubConfig();
+      const bannerHtml = backendMode === 'github'
+        ? `<div class="mode-banner github">🟢 <b>Live GitHub Connected (${escapeHtml(gh.owner)}/${escapeHtml(gh.repo)})</b> — Yahan se HTML file select karte hi uska clean data saare students ke phone par live ho jayega!</div>`
+        : (backendMode === 'local'
+            ? `<div class="mode-banner local">🔵 <b>Live Preview Active!</b> Aapki bheji hui <b>NCERT Economics-Allout.html (215 Qs)</b> pehle hi import kar di gayi hai! Nayi Allout <code>.html</code> file bhi neeche se upload karke check karein.</div>`
+            : `<div class="mode-banner demo">🟡 <b>Demo Mode</b> — Live Telegram Mini App ke liye <b>🔗 GitHub Setup</b> tab mein repo connect karein.</div>`);
+
+      container.innerHTML = `
+        ${bannerHtml}
+        <div class="admin-subtabs">
+          <button class="admin-subtab ${adminSubTab === 'upload' ? 'active' : ''}" onclick="adminSubTab='upload';render();">📤 Upload HTML Data</button>
+          <button class="admin-subtab ${adminSubTab === 'manage' ? 'active' : ''}" onclick="adminSubTab='manage';render();">🗂️ Manage (${(catalog.exams || []).length})</button>
+          <button class="admin-subtab ${adminSubTab === 'github' ? 'active' : ''}" onclick="adminSubTab='github';render();">🔗 GitHub Setup</button>
+        </div>
+        <div id="adminSubContent"></div>
+      `;
+
+      const subBox = document.getElementById('adminSubContent');
+      if (adminSubTab === 'upload') renderAdminUploadForm(subBox);
+      else if (adminSubTab === 'manage') renderAdminManage(subBox);
+      else renderAdminGitHubSetup(subBox);
+    }
+
+    function renderAdminUploadForm(box) {
+      const exams = catalog.exams || [];
+      if (exams.length === 0) creatingNewExam = true;
+
+      const currentExamId = (!creatingNewExam && exams[0])
+        ? (exams.some((e) => e.id === window._admSelectedExam) ? window._admSelectedExam : exams[0].id)
+        : '';
+      window._admSelectedExam = currentExamId;
+      const selectedExamObj = exams.find((e) => e.id === currentExamId);
+      const subjects = selectedExamObj ? (selectedExamObj.subjects || []) : [];
+
+      if (!creatingNewExam && subjects.length === 0) creatingNewSubject = true;
+      const currentSubId = (!creatingNewExam && !creatingNewSubject && subjects[0])
+        ? (subjects.some((s) => s.id === window._admSelectedSub) ? window._admSelectedSub : subjects[0].id)
+        : '';
+      window._admSelectedSub = currentSubId;
+
+      const hasMultiSubjectsInHtml = detectedSubjectsFromHtml.length > 1;
+      const totalQsStaged = stagedUploads.reduce((a, b) => a + (b.questionsCount || 0), 0);
+
+      box.innerHTML = `
+        <!-- STEP 1: EXAM FOLDER -->
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div class="step-badge" style="margin-bottom:0;"><span class="step-num">1</span> Special Exam Folder Chunein</div>
+            ${exams.length > 0 ? `
+              <button class="btn-outline-sm" onclick="creatingNewExam=!creatingNewExam;if(creatingNewExam)creatingNewSubject=true;render();">
+                ${creatingNewExam ? '← Existing Exam' : '+ Naya Exam Banayein'}
+              </button>
+            ` : ''}
+          </div>
+          ${!creatingNewExam ? `
+            <select class="form-control" onchange="window._admSelectedExam=this.value;creatingNewSubject=false;render();">
+              ${exams.map((e) => `<option value="${escapeHtml(e.id)}" ${e.id === currentExamId ? 'selected' : ''}>${e.icon || '📚'} ${escapeHtml(e.title)} (${(e.subjects || []).length} Subjects)</option>`).join('')}
+            </select>
+          ` : `
+            <div class="inline-create-box">
+              <div class="form-row">
+                <label class="form-label">Naye Exam Folder Ka Naam *</label>
+                <input type="text" class="form-control" placeholder="e.g. BPSC TRE 4.0, NCERT Series, Bihar SSC" value="${escapeHtml(window._draftExamTitle || '')}" oninput="window._draftExamTitle=this.value" />
+              </div>
+              <div class="form-row" style="margin-bottom:6px;">
+                <label class="form-label">Category Badge</label>
+                <input type="text" class="form-control" placeholder="e.g. NCERT Foundation, State Exam" value="${escapeHtml(window._draftExamCat || 'Competitive Exam')}" oninput="window._draftExamCat=this.value" />
+              </div>
+              <div class="emoji-picker-row">
+                ${EXAM_EMOJI_CHOICES.map((em) => `<button type="button" class="emoji-opt ${newExamIcon === em ? 'picked' : ''}" onclick="newExamIcon='${em}';render();">${em}</button>`).join('')}
+              </div>
+            </div>
+          `}
+        </div>
+
+        <!-- STEP 2: HTML FILE PICKER (AUTO-EXTRACTS ALLOUT DATA!) -->
+        <div class="admin-card">
+          <div class="step-badge"><span class="step-num">2</span> Apni Allout / Mock Test <code>.html</code> File Select Karein</div>
+          <input type="file" id="htmlFileInput" accept=".html,.htm" multiple style="display:none" onchange="handleHtmlFilesPicked(this.files)" />
+          <div class="dropzone" onclick="document.getElementById('htmlFileInput').click()">
+            <div style="font-size:28px;margin-bottom:6px;">⚡📄</div>
+            <div style="font-size:14px;font-weight:800;color:var(--primary);">Click Karke <code>.html</code> File Chunein</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+              App automatic <b>Questions, Hindi/English, Explanations, Tables & Diagrams</b> nikal lega aur third-party watermark hata dega!
+            </div>
+          </div>
+
+          ${stagedUploads.length > 0 ? `
+            <div class="staged-pack-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13.5px;color:var(--green);">
+                  ✅ Extracted: ${stagedUploads.length} Chapter Test${stagedUploads.length > 1 ? 's' : ''} ${totalQsStaged ? `(${totalQsStaged} Questions)` : ''}
+                </strong>
+                <button class="danger-btn-sm" onclick="stagedUploads=[];detectedSubjectsFromHtml=[];render();">Clear All</button>
+              </div>
+
+              ${hasMultiSubjectsInHtml ? `
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px;font-size:12.5px;">
+                  <div style="font-weight:800;margin-bottom:6px;">🗂️ Is File Mein ${detectedSubjectsFromHtml.length} Subjects Mile Hain (${escapeHtml(detectedSubjectsFromHtml.join(', '))}):</div>
+                  <label style="display:flex;align-items:center;gap:7px;margin-bottom:5px;cursor:pointer;">
+                    <input type="radio" name="splitMode" ${splitByFileSubjects ? 'checked' : ''} onchange="splitByFileSubjects=true;render();" />
+                    <span><b>Auto-Create Subject Folders</b> (Har class/subject ka alag folder banayein)</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:7px;cursor:pointer;">
+                    <input type="radio" name="splitMode" ${!splitByFileSubjects ? 'checked' : ''} onchange="splitByFileSubjects=false;render();" />
+                    <span><b>Ek Single Subject Folder Mein Rakhein</b> (Neeche Step 3 mein chunein)</span>
+                  </label>
+                </div>
+              ` : ''}
+
+              <div style="max-height:240px;overflow-y:auto;padding-right:2px;">
+                ${stagedUploads.map((item, idx) => `
+                  <div class="staged-file-card">
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:4px;">
+                      <span>📁 ${escapeHtml(splitByFileSubjects && hasMultiSubjectsInHtml ? item.subjectHint : 'Selected Subject')} • ${item.questionsCount ? item.questionsCount + ' Qs' : 'HTML'}</span>
+                      <button class="danger-btn-sm" style="padding:1px 6px;" onclick="stagedUploads.splice(${idx},1);render();">✕</button>
+                    </div>
+                    <input type="text" class="form-control" style="padding:7px 10px;font-size:13px;" value="${escapeHtml(item.title)}" oninput="stagedUploads[${idx}].title=this.value" />
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- STEP 3: SUBJECT FOLDER (Only needed if not auto-splitting multiple file subjects) -->
+        ${!(hasMultiSubjectsInHtml && splitByFileSubjects) ? `
+          <div class="admin-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div class="step-badge" style="margin-bottom:0;"><span class="step-num">3</span> Subject Folder Chunein</div>
+              ${(!creatingNewExam && subjects.length > 0) ? `
+                <button class="btn-outline-sm" onclick="creatingNewSubject=!creatingNewSubject;render();">
+                  ${creatingNewSubject ? '← Existing Subject' : '+ Naya Subject Banayein'}
+                </button>
+              ` : ''}
+            </div>
+            ${(!creatingNewExam && !creatingNewSubject && subjects.length > 0) ? `
+              <select class="form-control" onchange="window._admSelectedSub=this.value;render();">
+                ${subjects.map((s) => `<option value="${escapeHtml(s.id)}" ${s.id === currentSubId ? 'selected' : ''}>${s.icon || '📘'} ${escapeHtml(s.title)} (${(s.tests || []).length} Tests)</option>`).join('')}
+              </select>
+            ` : `
+              <div class="inline-create-box">
+                <div class="form-row" style="margin-bottom:6px;">
+                  <label class="form-label">Naye Subject Folder Ka Naam *</label>
+                  <input type="text" class="form-control" placeholder="e.g. Economics, Polity, Science" value="${escapeHtml(window._draftSubTitle || '')}" oninput="window._draftSubTitle=this.value" />
+                </div>
+                <div class="emoji-picker-row">
+                  ${SUB_EMOJI_CHOICES.map((em) => `<button type="button" class="emoji-opt ${newSubjectIcon === em ? 'picked' : ''}" onclick="newSubjectIcon='${em}';render();">${em}</button>`).join('')}
+                </div>
+              </div>
+            `}
+          </div>
+        ` : ''}
+
+        <button class="btn-block" id="publishUploadBtn" ${stagedUploads.length === 0 ? 'disabled' : ''} onclick="publishStagedUploads()">
+          🚀 Upload & Publish ${stagedUploads.length > 0 ? `(${stagedUploads.length} Tests)` : ''} Live
+        </button>
+        <div id="uploadStatusMsg" style="margin-top:10px;font-size:13px;font-weight:600;text-align:center;"></div>
+      `;
+    }
+
+    async function handleHtmlFilesPicked(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      showToast('⏳ Extracting data from HTML file...');
+
+      for (const file of Array.from(fileList)) {
+        const text = await file.text();
+        const parsedAllout = parseAlloutHtmlData(text, file.name);
+
+        if (parsedAllout && parsedAllout.items.length > 0) {
+          stagedUploads.push(...parsedAllout.items);
+          detectedSubjectsFromHtml = Array.from(new Set([...detectedSubjectsFromHtml, ...parsedAllout.subjectNames]));
+          if (detectedSubjectsFromHtml.length === 1 && !window._draftSubTitle) {
+            window._draftSubTitle = detectedSubjectsFromHtml[0];
+          }
+          showToast(`✅ ${parsedAllout.items.length} Chapter Tests (${parsedAllout.items.reduce((a, b) => a + b.questionsCount, 0)} Qs) Extracted!`);
+        } else {
+          // Fallback: treat as standalone raw HTML file
+          const b64 = await fileToBase64(file);
+          let title = humanizeLabel(file.name.replace(/\.html?$/i, ''));
+          const mT = text.match(/<title>(.*?)<\/title>/is);
+          if (mT && mT[1].trim()) title = mT[1].split('|')[0].trim();
+
+          stagedUploads.push({
+            kind: 'html',
+            fileName: makeSafeSlug(file.name, 'Mock_Test') + '.html',
+            title,
+            subjectHint: '',
+            questionsCount: 0,
+            durationMinutes: 0,
+            htmlBase64: b64,
+            blobUrl: URL.createObjectURL(new Blob([text], { type: 'text/html' }))
+          });
+          showToast('📄 Standalone HTML Test Ready!');
+        }
+      }
+      render();
+    }
+
+    async function publishStagedUploads() {
+      const btn = document.getElementById('publishUploadBtn');
+      const statusEl = document.getElementById('uploadStatusMsg');
+      if (stagedUploads.length === 0) return;
+
+      // 1. Resolve Exam Folder
+      let examObj = null;
+      if (creatingNewExam || (catalog.exams || []).length === 0) {
+        const title = (window._draftExamTitle || '').trim();
+        if (!title) { showToast('⚠️ Kripya Exam Folder ka naam likhein!'); return; }
+        const examId = makeSafeSlug(title, 'Exam');
+        examObj = (catalog.exams || []).find((e) => e.id === examId);
+        if (!examObj) {
+          examObj = {
+            id: examId,
+            title,
+            category: (window._draftExamCat || 'Competitive Exam').trim() || 'Competitive Exam',
+            icon: newExamIcon || '📚',
+            color: '#2563eb',
+            description: `${title} Subject-wise & Chapter Tests`,
+            subjects: []
+          };
+          catalog.exams.unshift(examObj);
+        }
+      } else {
+        examObj = (catalog.exams || []).find((e) => e.id === window._admSelectedExam);
+      }
+      if (!examObj) { showToast('⚠️ Exam select karein!'); return; }
+
+      const useAutoSplit = detectedSubjectsFromHtml.length > 1 && splitByFileSubjects;
+
+      // Validate manual subject if not auto-splitting
+      let manualSubObj = null;
+      if (!useAutoSplit) {
+        if (creatingNewExam || creatingNewSubject || (examObj.subjects || []).length === 0) {
+          const subTitle = (window._draftSubTitle || '').trim();
+          if (!subTitle) { showToast('⚠️ Kripya Subject Folder ka naam likhein!'); return; }
+          const subId = makeSafeSlug(subTitle, 'Subject');
+          manualSubObj = (examObj.subjects || []).find((s) => s.id === subId);
+          if (!manualSubObj) {
+            manualSubObj = { id: subId, title: subTitle, icon: newSubjectIcon || '📘', tests: [] };
+            examObj.subjects.push(manualSubObj);
+          }
+        } else {
+          manualSubObj = (examObj.subjects || []).find((s) => s.id === window._admSelectedSub);
+        }
+        if (!manualSubObj) { showToast('⚠️ Subject select karein!'); return; }
+      }
+
+      btn.disabled = true;
+      const today = new Date().toISOString().slice(0, 10);
+      const batchToUpload = [];
+
+      try {
+        for (let i = 0; i < stagedUploads.length; i++) {
+          const item = stagedUploads[i];
+          let targetSub = manualSubObj;
+
+          if (useAutoSplit) {
+            const sTitle = item.subjectHint || 'General';
+            const sId = makeSafeSlug(sTitle, 'Subject');
+            targetSub = (examObj.subjects || []).find((s) => s.id === sId);
+            if (!targetSub) {
+              const lowS = sTitle.toLowerCase();
+              const subIc = lowS.includes('sci') ? '🔬' : (lowS.includes('hist') ? '🏺' : (lowS.includes('math') ? '📐' : '📈'));
+              targetSub = { id: sId, title: sTitle, icon: subIc, tests: [] };
+              examObj.subjects.push(targetSub);
+            }
+          }
+
+          const relPath = `tests/${examObj.id}/${targetSub.id}/${item.fileName}`;
+          const testId = `${examObj.id}__${targetSub.id}__${item.fileName}`;
+          let fileB64 = '';
+
+          if (item.kind === 'smart-json') {
+            item.payloadObj.title = item.title;
+            item.payloadObj.subjectTitle = targetSub.title;
+            item.payloadObj.examTitle = examObj.title;
+            const jsonStr = JSON.stringify(item.payloadObj);
+            fileB64 = utf8ToBase64(jsonStr);
+            // Always cache in memory immediately so Start Test opens in 0ms!
+            inMemoryData[testId] = item.payloadObj;
+          } else {
+            fileB64 = item.htmlBase64;
+            inMemoryData[testId] = item.blobUrl;
+          }
+
+          batchToUpload.push({ path: relPath, contentBase64: fileB64, label: item.title });
+
+          // Also mirror to local preview server if running on Sandbox/PC!
+          if (hasLocalServer) {
+            statusEl.textContent = `⏳ Saving locally (${i + 1}/${stagedUploads.length}): ${item.title}...`;
+            await fetch('./api/upload-file', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ relPath, contentBase64: fileB64 })
+            }).catch(() => {});
+          }
+
+          const entry = {
+            id: testId,
+            type: item.kind === 'smart-json' ? 'smart-json' : 'html',
+            title: item.title.trim(),
+            fileName: item.fileName,
+            path: relPath,
+            questions: item.questionsCount ? `${item.questionsCount} Qs` : '',
+            duration: item.durationMinutes ? `${item.durationMinutes} Min` : '',
+            marks: '',
+            language: 'Hindi / Eng',
+            isNew: true,
+            addedAt: today
+          };
+
+          const exIdx = targetSub.tests.findIndex((t) => t.fileName === item.fileName);
+          if (exIdx >= 0) targetSub.tests[exIdx] = entry;
+          else targetSub.tests.push(entry);
+        }
+
+        catalog.updatedAt = new Date().toISOString();
+        const catalogJsonStr = JSON.stringify(catalog, null, 2) + '\n';
+
+        if (hasLocalServer) {
+          await fetch('./api/save-catalog', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ catalog })
+          }).catch(() => {});
+        }
+
+        if (backendMode === 'github') {
+          batchToUpload.push({ path: '.nojekyll', contentBase64: '', label: '.nojekyll' });
+          batchToUpload.push({ path: 'catalog.json', contentBase64: utf8ToBase64(catalogJsonStr), label: 'catalog.json' });
+          await githubCommitBatch(
+            batchToUpload,
+            `Upload ${stagedUploads.length} test(s) into ${examObj.title}`,
+            (curr, tot, lbl) => { statusEl.textContent = `⏳ GitHub Upload (${curr}/${tot}): ${lbl}...`; }
+          );
+        } else if (!hasLocalServer) {
+          localStorage.setItem(LS_DEMO_CATALOG, JSON.stringify(catalog));
+        }
+
+        const targetExamId = examObj.id;
+        stagedUploads = [];
+        detectedSubjectsFromHtml = [];
+        creatingNewExam = false;
+        creatingNewSubject = false;
+        window._draftExamTitle = '';
+        window._draftSubTitle = '';
+        window._admSelectedExam = targetExamId;
+
+        showToast('🎉 Saara Data Clean Upload Ho Gaya! Ab Test Kholein!');
+        selectedExamId = targetExamId;
+        selectedSubjectId = useAutoSplit ? null : (manualSubObj ? manualSubObj.id : null);
+        switchTab('home');
+      } catch (err) {
+        btn.disabled = false;
+        statusEl.innerHTML = `<span style="color:var(--red);">❌ Error: ${escapeHtml(err.message)}</span>`;
+      }
+    }
+
+    // =========================================================================
+    // MANAGE FOLDERS & GITHUB SETTINGS
+    // =========================================================================
+    function renderAdminManage(box) {
+      const s = catalog.appSettings || {};
+      box.innerHTML = `
+        <div class="admin-card">
+          <h3 style="font-size:14.5px;margin-bottom:10px;">⚙️ App Branding & Settings</h3>
+          <div class="form-row">
+            <label class="form-label">Mini App Ka Naam</label>
+            <input type="text" class="form-control" id="setAppName" value="${escapeHtml(s.appName || '')}" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">Top Announcement Notice</label>
+            <input type="text" class="form-control" id="setAnnouncement" value="${escapeHtml(s.announcement || '')}" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">Telegram Channel Link (Optional)</label>
+            <input type="text" class="form-control" id="setTgUrl" placeholder="https://t.me/yourchannel" value="${escapeHtml(s.telegramChannelUrl || '')}" />
+          </div>
+          <div class="form-row" style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="setHideAdmin" ${s.hideAdminTab ? 'checked' : ''} style="width:18px;height:18px;" />
+            <label for="setHideAdmin" style="font-size:12.5px;line-height:1.35;">
+              <b>Students se Admin Tab chhupayein</b> (Aap top-left 🎯 Logo par 5 baar tap karke kabhi bhi khol payenge)
+            </label>
+          </div>
+          <button class="btn-block" onclick="saveAppSettings()">💾 Save Branding Settings</button>
+        </div>
+
+        <div class="admin-card">
+          <h3 style="font-size:14.5px;margin-bottom:10px;">🗂️ Existing Exams, Subjects & Tests</h3>
+          ${(catalog.exams || []).map((exam) => `
+            <div class="manage-exam-block">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:14px;">${exam.icon || '📚'} ${escapeHtml(exam.title)}</strong>
+                <button class="danger-btn-sm" onclick="deleteExamFolder('${escapeHtml(exam.id)}')">Delete Exam</button>
+              </div>
+              ${(exam.subjects || []).map((sub) => `
+                <div style="padding-left:10px;border-left:2px solid var(--border);margin-top:8px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <span style="font-size:13px;font-weight:700;">${sub.icon || '📘'} ${escapeHtml(sub.title)}</span>
+                    <button class="danger-btn-sm" onclick="deleteSubjectFolder('${escapeHtml(exam.id)}','${escapeHtml(sub.id)}')">Delete Subject</button>
+                  </div>
+                  ${(sub.tests || []).map((t) => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:12px;color:var(--muted);">
+                      <span>📄 ${escapeHtml(t.title)} (${escapeHtml(t.questions || 'HTML')})</span>
+                      <button class="danger-btn-sm" onclick="deleteSingleTest('${escapeHtml(exam.id)}','${escapeHtml(sub.id)}','${escapeHtml(t.id)}')">🗑️</button>
+                    </div>
+                  `).join('')}
+                </div>
+              `).join('')}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    async function saveAppSettings() {
+      catalog.appSettings = {
+        appName: document.getElementById('setAppName').value.trim() || 'Lakshya Test Series',
+        tagline: 'Exam-Wise & Subject-Wise Smart Practice',
+        announcement: document.getElementById('setAnnouncement').value.trim(),
+        telegramChannelUrl: document.getElementById('setTgUrl').value.trim(),
+        hideAdminTab: document.getElementById('setHideAdmin').checked
+      };
+      if (catalog.appSettings.hideAdminTab) localStorage.setItem(LS_ADMIN_UNLOCKED, '1');
+      await persistCatalog('Update app settings');
+      applyCatalogBranding();
+      showToast('✅ Settings Saved!');
+      render();
+    }
+
+    async function deleteSingleTest(examId, subId, testId) {
+      if (!confirm('Is test ko delete karein?')) return;
+      const exam = (catalog.exams || []).find((e) => e.id === examId);
+      const sub = exam && (exam.subjects || []).find((s) => s.id === subId);
+      const test = sub && (sub.tests || []).find((t) => t.id === testId);
+      if (!test) return;
+
+      try {
+        if (backendMode === 'github') await githubDeleteFile(test.path, `Delete ${test.fileName}`);
+        else if (backendMode === 'local') {
+          await fetch('./api/delete-file', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ relPath: test.path })
+          });
+        }
+        sub.tests = sub.tests.filter((t) => t.id !== testId);
+        await persistCatalog(`Delete ${test.title}`);
+        showToast('🗑️ Test Deleted');
+        render();
+      } catch (e) { showToast('Error: ' + e.message); }
+    }
+
+    async function deleteSubjectFolder(examId, subId) {
+      if (!confirm('Subject folder delete karein?')) return;
+      const exam = (catalog.exams || []).find((e) => e.id === examId);
+      if (!exam) return;
+      exam.subjects = (exam.subjects || []).filter((s) => s.id !== subId);
+      await persistCatalog(`Delete subject ${subId}`);
+      render();
+    }
+
+    async function deleteExamFolder(examId) {
+      if (!confirm('Poora Exam folder delete karein?')) return;
+      catalog.exams = (catalog.exams || []).filter((e) => e.id !== examId);
+      await persistCatalog(`Delete exam ${examId}`);
+      render();
+    }
+
+    function renderAdminGitHubSetup(box) {
+      const gh = getGitHubConfig();
+      const pagesUrl = (gh.owner && gh.repo) ? `https://${gh.owner.toLowerCase()}.github.io/${gh.repo}/` : '';
+      const ghPagesSettingsUrl = (gh.owner && gh.repo) ? `https://github.com/${gh.owner}/${gh.repo}/settings/pages` : '';
+
+      box.innerHTML = `
+        ${(gh.owner && gh.repo && gh.token) ? `
+          <div class="admin-card" style="border:1.5px solid var(--green);">
+            <h3 style="font-size:15px;color:var(--green);margin-bottom:6px;">🟢 GitHub Repo Connected: ${escapeHtml(gh.owner)}/${escapeHtml(gh.repo)}</h3>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:12px;">
+              Agar aapka GitHub repo abhi khali hai ya aap latest App files (<code>index.html</code> + NCERT Economics ke saare tests) seedha GitHub par bhejna chahte hain, toh neeche <b>1-Click Deploy</b> dabayein:
+            </p>
+            <button class="btn-block" id="fullDeployBtn" style="background:var(--green);margin-bottom:10px;" onclick="deployFullAppToGitHub()">
+              🚀 1-Click: Pura App + Tests GitHub Par Push Karein
+            </button>
+            <div id="deployProgressMsg" style="font-size:12.5px;font-weight:700;text-align:center;margin-bottom:10px;"></div>
+
+            <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12.5px;">
+              <div style="font-weight:800;margin-bottom:4px;">🔗 Aapka @BotFather Mini App Link:</div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <code style="flex:1;word-break:break-all;background:var(--surface);padding:6px 8px;border-radius:7px;border:1px solid var(--border);">${escapeHtml(pagesUrl)}</code>
+                <button class="btn-outline-sm" onclick="navigator.clipboard.writeText('${escapeHtml(pagesUrl)}');showToast('📋 Link Copied!');">📋 Copy</button>
+              </div>
+              <div style="margin-top:8px;">
+                <a href="${escapeHtml(ghPagesSettingsUrl)}" target="_blank" style="font-size:12px;font-weight:700;color:var(--primary);">
+                  ⚙️ GitHub Pages Settings Check Karein (Branch: ${escapeHtml(gh.branch || 'main')} → Save) ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="admin-card">
+          <h3 style="font-size:15px;margin-bottom:6px;">🔗 One-Time GitHub Connection</h3>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:14px;">
+            Apna GitHub details sirf <b>apne phone mein 1 baar</b> dalein. Token sirf aapke phone mein rehta hai.
+          </p>
+          <div class="form-row">
+            <label class="form-label">GitHub Username *</label>
+            <input type="text" class="form-control" id="ghOwner" placeholder="e.g. rahulkumar" value="${escapeHtml(gh.owner || '')}" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">Repository Name *</label>
+            <input type="text" class="form-control" id="ghRepo" placeholder="e.g. telegram-test-series" value="${escapeHtml(gh.repo || '')}" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">Branch Name</label>
+            <input type="text" class="form-control" id="ghBranch" placeholder="main" value="${escapeHtml(gh.branch || 'main')}" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">GitHub Personal Access Token (Contents Read & Write) *</label>
+            <input type="password" class="form-control" id="ghToken" placeholder="ghp_xxx ya github_pat_xxx" value="${escapeHtml(gh.token || '')}" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-block" onclick="saveAndVerifyGitHub()">✅ Verify & Connect GitHub</button>
+            ${gh.token ? `<button class="danger-btn-sm" style="padding:0 14px;" onclick="disconnectGitHub()">Disconnect</button>` : ''}
+          </div>
+          <div id="ghVerifyMsg" style="margin-top:10px;font-size:12.5px;font-weight:600;"></div>
+        </div>
+      `;
+    }
+
+    async function saveAndVerifyGitHub() {
+      const owner = document.getElementById('ghOwner').value.trim();
+      const repo = document.getElementById('ghRepo').value.trim();
+      let branch = document.getElementById('ghBranch').value.trim() || 'main';
+      const token = document.getElementById('ghToken').value.trim();
+      const msgEl = document.getElementById('ghVerifyMsg');
+      if (!owner || !repo || !token) { msgEl.innerHTML = '<span style="color:var(--red);">⚠️ Sabhi fields bharein.</span>'; return; }
+
+      msgEl.textContent = '⏳ Checking GitHub Repository...';
+      try {
+        const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
+          headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error(`GitHub returned ${res.status}. Details check karein.`);
+        const repoData = await res.json();
+        if (repoData.size > 0 && repoData.default_branch && !document.getElementById('ghBranch').value.trim()) {
+          branch = repoData.default_branch;
+        }
+        localStorage.setItem(LS_GH_CONFIG, JSON.stringify({ owner, repo, branch, token }));
+        localStorage.setItem(LS_ADMIN_UNLOCKED, '1');
+        backendMode = 'github';
+        showToast('🟢 GitHub Connected!');
+        await loadCatalog();
+      } catch (e) {
+        msgEl.innerHTML = `<span style="color:var(--red);">❌ ${escapeHtml(e.message)}</span>`;
+      }
+    }
+
+    async function deployFullAppToGitHub() {
+      const btn = document.getElementById('fullDeployBtn');
+      const msgEl = document.getElementById('deployProgressMsg');
+      const { owner, repo, branch, token } = getGitHubConfig();
+      if (!owner || !repo || !token) return;
+
+      btn.disabled = true;
+      try {
+        const coreFiles = ['index.html', 'manifest.json', 'sw.js'];
+        const testPaths = [];
+        getAllTestsFlat().forEach(({ test }) => {
+          if (test.path && !testPaths.includes(test.path)) testPaths.push(test.path);
+        });
+
+        const batch = [{ path: '.nojekyll', contentBase64: '', label: '.nojekyll' }];
+
+        for (const cf of coreFiles) {
+          msgEl.textContent = `⏳ Preparing ${cf}...`;
+          const r = await fetch(`./${cf}?t=${Date.now()}`, { cache: 'no-store' });
+          if (r.ok) {
+            const buf = await r.arrayBuffer();
+            batch.push({ path: cf, contentBase64: bytesToBase64(new Uint8Array(buf)), label: cf });
+          }
+        }
+
+        for (const tp of testPaths) {
+          const shortName = tp.split('/').pop();
+          msgEl.textContent = `⏳ Preparing ${shortName}...`;
+          try {
+            const r = await fetch(`./${tp}?t=${Date.now()}`, { cache: 'no-store' });
+            if (r.ok) {
+              const buf = await r.arrayBuffer();
+              batch.push({ path: tp, contentBase64: bytesToBase64(new Uint8Array(buf)), label: shortName });
+            }
+          } catch {}
+        }
+
+        const catStr = JSON.stringify(catalog, null, 2) + '\n';
+        batch.push({ path: 'catalog.json', contentBase64: utf8ToBase64(catStr), label: 'catalog.json' });
+
+        await githubCommitBatch(
+          batch,
+          'Deploy full Test Series Mini App + All Tests',
+          (curr, tot, lbl) => { msgEl.textContent = `⏳ Pushing to GitHub (${curr}/${tot}): ${lbl}...`; }
+        );
+
+        // Try auto-enabling GitHub Pages if not enabled yet
+        try {
+          await fetch(`https://api.github.com/repos/${owner}/${repo}/pages`, {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/vnd.github+json',
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ source: { branch: branch || 'main', path: '/' } })
+          });
+        } catch {}
+
+        msgEl.innerHTML = `<span style="color:var(--green);">✅ Pura App + Saare Tests (${batch.length} files) Ek Saath GitHub Par Live Push Ho Gaye!</span>`;
+        showToast('🎉 Full App Deployed to GitHub!');
+      } catch (e) {
+        msgEl.innerHTML = `<span style="color:var(--red);">❌ Error: ${escapeHtml(e.message)}</span>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function disconnectGitHub() {
+      localStorage.removeItem(LS_GH_CONFIG);
+      detectBackendMode().then(() => { showToast('Disconnected'); render(); });
+    }
+
+    async function githubEnsureBranchHead() {
+      const { owner, repo, branch, token } = getGitHubConfig();
+      const br = branch || 'main';
+      const refUrl = `https://api.github.com/repos/${owner}/${repo}/git/ref/heads/${encodeURIComponent(br)}`;
+      let res = await fetch(refUrl, {
+        headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
+        cache: 'no-store'
+      });
+      if (res.status === 404 || res.status === 409) {
+        // Initialize empty repository with .nojekyll so Git Data API works cleanly
+        const initRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/.nojekyll`, {
+          method: 'PUT',
+          headers: {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ message: 'Initialize repository', content: '', branch: br })
+        });
+        if (!initRes.ok) {
+          const e = await initRes.json().catch(() => ({}));
+          throw new Error(e.message || `Cannot initialize branch ${br} (${initRes.status})`);
+        }
+        res = await fetch(refUrl, {
+          headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
+          cache: 'no-store'
+        });
+      }
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.message || `GitHub branch '${br}' read failed (${res.status})`);
+      }
+      const data = await res.json();
+      return data.object.sha;
+    }
+
+    // Uploads up to 100MB per file via Git Blobs & commits all files in ONE atomic commit!
+    async function githubCommitBatch(filesList, commitMessage, onProgress) {
+      const { owner, repo, branch, token } = getGitHubConfig();
+      const br = branch || 'main';
+      const headers = {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+
+      await githubEnsureBranchHead();
+
+      const treeItems = [];
+      for (let i = 0; i < filesList.length; i++) {
+        const f = filesList[i];
+        if (onProgress) onProgress(i + 1, filesList.length, f.label || f.path);
+        const blobRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/blobs`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ content: f.contentBase64, encoding: 'base64' })
+        });
+        if (!blobRes.ok) {
+          const err = await blobRes.json().catch(() => ({}));
+          throw new Error(err.message || `GitHub blob upload failed (${blobRes.status}) on ${f.path}`);
+        }
+        const blobData = await blobRes.json();
+        treeItems.push({ path: f.path, mode: '100644', type: 'blob', sha: blobData.sha });
+      }
+
+      // Fetch freshest head SHA right before creating tree & commit to avoid any 409 race
+      const latestHeadSha = await githubEnsureBranchHead();
+      const commitInfoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/commits/${latestHeadSha}`, {
+        headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
+        cache: 'no-store'
+      });
+      if (!commitInfoRes.ok) throw new Error('Could not read GitHub commit tree');
+      const commitInfo = await commitInfoRes.json();
+
+      const treeRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ base_tree: commitInfo.tree.sha, tree: treeItems })
+      });
+      if (!treeRes.ok) {
+        const err = await treeRes.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub tree creation failed (${treeRes.status})`);
+      }
+      const newTree = await treeRes.json();
+
+      const newCommitRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/commits`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ message: commitMessage, tree: newTree.sha, parents: [latestHeadSha] })
+      });
+      if (!newCommitRes.ok) {
+        const err = await newCommitRes.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub commit failed (${newCommitRes.status})`);
+      }
+      const newCommit = await newCommitRes.json();
+
+      const refPatchRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/${encodeURIComponent(br)}`, {
+        method: 'PATCH',
+        headers,
+        body: JSON.stringify({ sha: newCommit.sha, force: true })
+      });
+      if (!refPatchRes.ok) {
+        const err = await refPatchRes.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub branch update failed (${refPatchRes.status})`);
+      }
+      return newCommit;
+    }
+
+    async function githubFetchFileText(path) {
+      const { owner, repo, branch, token } = getGitHubConfig();
+      if (!owner || !repo || !token) return null;
+      const sha = await githubGetFileSha(path);
+      if (!sha) return null;
+      const blobRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/blobs/${sha}`, {
+        headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
+        cache: 'no-store'
+      });
+      if (!blobRes.ok) return null;
+      const blobData = await blobRes.json();
+      if (blobData && blobData.content) {
+        return base64ToUtf8(blobData.content);
+      }
+      return null;
+    }
+
+    async function githubGetFileSha(path) {
+      const { owner, repo, branch, token } = getGitHubConfig();
+      const dir = path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '';
+      const name = path.includes('/') ? path.slice(path.lastIndexOf('/') + 1) : path;
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${dir}?ref=${encodeURIComponent(branch || 'main')}`;
+      const res = await fetch(url, {
+        headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
+        cache: 'no-store'
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) return null;
+      const list = await res.json();
+      if (Array.isArray(list)) {
+        const match = list.find((f) => f.name === name);
+        return match ? match.sha : null;
+      }
+      return list.sha || null;
+    }
+
+    async function githubPutFile(path, contentBase64, message) {
+      return githubCommitBatch([{ path, contentBase64, label: path }], message || `Update ${path}`);
+    }
+
+    async function githubDeleteFile(path, message) {
+      const { owner, repo, branch, token } = getGitHubConfig();
+      const sha = await githubGetFileSha(path);
+      if (!sha) return;
+      await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+        method: 'DELETE',
+        headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, sha, branch: branch || 'main' })
+      });
+    }
+
+    async function persistCatalog(commitMessage) {
+      catalog.updatedAt = new Date().toISOString();
+      if (hasLocalServer) {
+        await fetch('./api/save-catalog', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ catalog })
+        }).catch(() => {});
+      }
+      if (backendMode === 'github') {
+        const jsonStr = JSON.stringify(catalog, null, 2) + '\n';
+        await githubPutFile('catalog.json', utf8ToBase64(jsonStr), commitMessage || 'Update catalog.json');
+      } else if (!hasLocalServer) {
+        localStorage.setItem(LS_DEMO_CATALOG, JSON.stringify(catalog));
+      }
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    initThemeAndTelegram();
+    updateStreak(false);
+    loadCatalog();
+  </script>
+</body>
+</html>
