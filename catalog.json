@@ -6,8 +6,162 @@
     "telegramChannelUrl": "https://t.me/Testphile",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-11-30T22:59:09.310Z",
+  "updatedAt": "2026-11-30T23:24:18.586Z",
   "exams": [
+    {
+      "id": "CTET",
+      "title": "CTET",
+      "category": "Competitive Exam",
+      "icon": "📚",
+      "color": "#2563eb",
+      "description": "CTET Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "EVS",
+          "title": "EVS",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "CTET__EVS__ctet_evs_chapter_1.json",
+              "type": "smart-json",
+              "title": "Chapter 1",
+              "fileName": "ctet_evs_chapter_1.json",
+              "path": "tests/CTET/EVS/ctet_evs_chapter_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "CTET__EVS__ctet_evs_chapter_2.json",
+              "type": "smart-json",
+              "title": "Chapter 2",
+              "fileName": "ctet_evs_chapter_2.json",
+              "path": "tests/CTET/EVS/ctet_evs_chapter_2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "CTET__EVS__ctet_evs_chapter_3.json",
+              "type": "smart-json",
+              "title": "Chapter 3",
+              "fileName": "ctet_evs_chapter_3.json",
+              "path": "tests/CTET/EVS/ctet_evs_chapter_3.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "CTET__EVS__ctet_evs_chapter_4.json",
+              "type": "smart-json",
+              "title": "Chapter 4",
+              "fileName": "ctet_evs_chapter_4.json",
+              "path": "tests/CTET/EVS/ctet_evs_chapter_4.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "CTET__EVS__ctet_evs_chapter_5.json",
+              "type": "smart-json",
+              "title": "Chapter 5",
+              "fileName": "ctet_evs_chapter_5.json",
+              "path": "tests/CTET/EVS/ctet_evs_chapter_5.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "id": "EVS_Pedagogy",
+          "title": "EVS Pedagogy",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "CTET__EVS_Pedagogy__ctet_evspedagogy_chapter_1.json",
+              "type": "smart-json",
+              "title": "Chapter 1",
+              "fileName": "ctet_evspedagogy_chapter_1.json",
+              "path": "tests/CTET/EVS_Pedagogy/ctet_evspedagogy_chapter_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "CTET__EVS_Pedagogy__ctet_evspedagogy_chapter_2.json",
+              "type": "smart-json",
+              "title": "Chapter 2",
+              "fileName": "ctet_evspedagogy_chapter_2.json",
+              "path": "tests/CTET/EVS_Pedagogy/ctet_evspedagogy_chapter_2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "CTET__EVS_Pedagogy__ctet_evspedagogy_chapter_3.json",
+              "type": "smart-json",
+              "title": "Chapter 3",
+              "fileName": "ctet_evspedagogy_chapter_3.json",
+              "path": "tests/CTET/EVS_Pedagogy/ctet_evspedagogy_chapter_3.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "CTET__EVS_Pedagogy__ctet_evspedagogy_chapter_4.json",
+              "type": "smart-json",
+              "title": "Chapter 4",
+              "fileName": "ctet_evspedagogy_chapter_4.json",
+              "path": "tests/CTET/EVS_Pedagogy/ctet_evspedagogy_chapter_4.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            },
+            {
+              "id": "CTET__EVS_Pedagogy__ctet_evspedagogy_chapter_5.json",
+              "type": "smart-json",
+              "title": "Chapter 5",
+              "fileName": "ctet_evspedagogy_chapter_5.json",
+              "path": "tests/CTET/EVS_Pedagogy/ctet_evspedagogy_chapter_5.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-11-30"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "NCERT_All_Out_Series",
       "title": "NCERT All-Out Series",
