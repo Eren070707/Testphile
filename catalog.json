@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:03:06.527Z",
+  "updatedAt": "2026-12-01T13:03:12.211Z",
   "exams": [
     {
       "id": "CTET",
@@ -542,26 +542,6 @@
               "path": "tests/CTET/Subject_51828/yearly2_persons_chapter_1.json",
               "questions": "30 Qs",
               "duration": "30 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_52563",
-          "title": "चर्चित व्यक्ति",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_52563__yearly2_persons_chapter_2.json",
-              "type": "smart-json",
-              "title": "अध्याय-2",
-              "fileName": "yearly2_persons_chapter_2.json",
-              "path": "tests/CTET/Subject_52563/yearly2_persons_chapter_2.json",
-              "questions": "35 Qs",
-              "duration": "35 Min",
               "marks": "",
               "language": "Hindi / Eng",
               "isNew": true,
