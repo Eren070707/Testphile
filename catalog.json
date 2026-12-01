@@ -11,6 +11,231 @@
   },
   "exams": [
     {
+      "id": "Edutera_Ca_yearly_2200",
+      "title": "Edutera Ca yearly 2200",
+      "category": "Current affairs",
+      "icon": "🎯",
+      "color": "#2563eb",
+      "description": "Edutera Ca yearly 2200 Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "Eduteria_yearly_current_affairs",
+          "title": "Eduteria yearly current affairs",
+          "icon": "📘",
+          "tests": [
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__national_appointments_part_1.json",
+              "type": "smart-json",
+              "title": "राष्ट्रीय नियुक्ति Part 1",
+              "fileName": "national_appointments_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/national_appointments_part_1.json",
+              "questions": "29 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__national_appointments_part_2.json",
+              "type": "smart-json",
+              "title": "राष्ट्रीय नियुक्ति Part 2",
+              "fileName": "national_appointments_part_2.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/national_appointments_part_2.json",
+              "questions": "28 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__international_appointments_part_1.json",
+              "type": "smart-json",
+              "title": "अंतरराष्ट्रीय नियुक्तियाँ Part 1",
+              "fileName": "international_appointments_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/international_appointments_part_1.json",
+              "questions": "38 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__major_schemes_part_1.json",
+              "type": "smart-json",
+              "title": "प्रमुख योजनाएं Part 1",
+              "fileName": "major_schemes_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/major_schemes_part_1.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__major_schemes_part_2.json",
+              "type": "smart-json",
+              "title": "प्रमुख योजनाएं Part 2",
+              "fileName": "major_schemes_part_2.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/major_schemes_part_2.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__portals_apps_initiatives_part_1.json",
+              "type": "smart-json",
+              "title": "प्रमुख पोर्टल, मोबाइल ऐप, पहल और अभियान Part 1",
+              "fileName": "portals_apps_initiatives_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/portals_apps_initiatives_part_1.json",
+              "questions": "50 Qs",
+              "duration": "50 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__portals_apps_initiatives_part_2.json",
+              "type": "smart-json",
+              "title": "प्रमुख पोर्टल, मोबाइल ऐप, पहल और अभियान Part 2",
+              "fileName": "portals_apps_initiatives_part_2.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/portals_apps_initiatives_part_2.json",
+              "questions": "50 Qs",
+              "duration": "50 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__national_festivals_part_1.json",
+              "type": "smart-json",
+              "title": "राष्ट्रीय महोत्सव/उत्सव/मेला/त्योहार Part 1",
+              "fileName": "national_festivals_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/national_festivals_part_1.json",
+              "questions": "23 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__major_agreements_part_1.json",
+              "type": "smart-json",
+              "title": "प्रमुख समझौते Part 1",
+              "fileName": "major_agreements_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/major_agreements_part_1.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__major_agreements_part_2.json",
+              "type": "smart-json",
+              "title": "प्रमुख समझौते Part 2",
+              "fileName": "major_agreements_part_2.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/major_agreements_part_2.json",
+              "questions": "26 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__important_days_part_1.json",
+              "type": "smart-json",
+              "title": "महत्वपूर्ण दिवस एवं उनके थीम",
+              "fileName": "important_days_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/important_days_part_1.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__famous_books_part_1.json",
+              "type": "smart-json",
+              "title": "प्रसिद्ध पुस्तकें एवं लेखक",
+              "fileName": "famous_books_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/famous_books_part_1.json",
+              "questions": "28 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__sports_events_part_1.json",
+              "type": "smart-json",
+              "title": "खेल घटनाक्रम Part 1",
+              "fileName": "sports_events_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/sports_events_part_1.json",
+              "questions": "50 Qs",
+              "duration": "50 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__sports_events_part_2.json",
+              "type": "smart-json",
+              "title": "खेल घटनाक्रम Part 2",
+              "fileName": "sports_events_part_2.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/sports_events_part_2.json",
+              "questions": "51 Qs",
+              "duration": "50 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__commonwealth_asian_games_part_1.json",
+              "type": "smart-json",
+              "title": "राष्ट्रमंडल खेल और एशियाई खेल 2026 Part 1",
+              "fileName": "commonwealth_asian_games_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/commonwealth_asian_games_part_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__commonwealth_asian_games_part_2.json",
+              "type": "smart-json",
+              "title": "राष्ट्रमंडल खेल और एशियाई खेल 2026 Part 2",
+              "fileName": "commonwealth_asian_games_part_2.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/commonwealth_asian_games_part_2.json",
+              "questions": "31 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "SuperTET_Testseries",
       "title": "SuperTET Testseries",
       "category": "Teaching exams",
@@ -1555,5 +1780,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T21:03:12.660Z"
+  "updatedAt": "2026-12-01T21:04:37.253Z"
 }
