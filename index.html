@@ -2366,6 +2366,27 @@
       try { submitLeaderboardScore(); } catch (e) {}
     }
 
+    async function submitTestLeaderboardScore(testId, testTitle, score, accuracy) {
+      try {
+        if (!testId) return;
+        const name = (currentTgUser && (currentTgUser.first_name || currentTgUser.username)) || 'Student';
+        const payload = {
+          testId: String(testId),
+          testTitle: String(testTitle || 'Test').slice(0, 80),
+          userId: currentUserScope,
+          name: String(name).slice(0, 40),
+          score: Number(score) || 0,
+          accuracy: Number(accuracy) || 0,
+          updatedAt: Date.now()
+        };
+        await fetch(getApiBase() + '/api/leaderboard', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
     // =========================================================================
     // LEADERBOARD (cross-student ranks) + CHANNEL MEMBERSHIP GATING
     // =========================================================================
@@ -3055,7 +3076,8 @@
       submitTestLeaderboardScore(CBT.testMeta.id, CBT.testMeta.title, score, acc);
       CBT.stage = 'result';
       renderCbtOverlay();
-      document.getElementById('cbtOverlay').scrollTo(0, 0);
+      const ov = document.getElementById('cbtOverlay');
+      if (ov && typeof ov.scrollTo === 'function') ov.scrollTo(0, 0);
       loadCbtLeaderboard();
     }
 
