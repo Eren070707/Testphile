@@ -724,7 +724,7 @@
       <h2>Access Denied</h2>
       <p>Testphile mini app kholne ke liye pehle humare official Telegram channel join karna zaroori hai.<br><br>Join karein: <a id="gateChannelLink" href="https://t.me/Testphile" target="_blank" style="color:var(--primary);font-weight:800;">https://t.me/Testphile</a></p>
       <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">Channel join karne ke baad wapas aaye — app auto verify karke khul jayegi.</p>
-      <a id="gateJoinBtn" href="https://t.me/Testphile" target="_blank" class="btn-block" style="text-decoration:none;display:inline-block;margin-bottom:10px;" onclick="if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink)Telegram.WebApp.openLink(this.href);return false;">🚀 Join Our Channel</a>
+      <a id="gateJoinBtn" href="https://t.me/Testphile" target="_blank" rel="noopener" class="btn-block" style="text-decoration:none;display:inline-block;margin-bottom:10px;" onclick="if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink){event.preventDefault();Telegram.WebApp.openLink(this.href);}">🚀 Join Our Channel</a>
       <button class="btn-outline-sm" style="width:100%;padding:11px;" onclick="recheckChannelMembership()">✅ Join Kar Liya — Verify Karein</button>
     </div>
   </div>
@@ -3992,19 +3992,41 @@
         const res = await fetch(getApiBase() + `/api/channel-member?user_id=${encodeURIComponent(currentTgUser.id)}&channel=${encodeURIComponent(ch)}`, { cache: 'no-store' });
         if (!res.ok) {
           // Server unreachable — fail-secure: block access rather than allow
-          channelGateBlocked = true; showChannelGate(ch); return;
+          channelGateBlocked = true; showChannelGate(ch); showToast('⚠️ Server se connect nahi ho pa raha. Pehle channel join karein, phir verify karein.'); return;
         }
         const data = await res.json();
 
         // Bot token not configured on worker — fail-secure: block (don't bypass)
-        if (data.configured === false) { channelGateBlocked = true; showChannelGate(ch); return; }
+        if (data.configured === false) {
+          channelGateBlocked = true; showChannelGate(ch);
+          showToast('⚠️ Server pe bot token set nahi hai. Admin ko TELEGRAM_BOT_TOKEN set karna hai.');
+          return;
+        }
 
-        if (data.isMember) { channelGateBlocked = false; hideChannelGate(); }
-        else { channelGateBlocked = true; showChannelGate(ch); }
+        if (data.isMember) {
+          channelGateBlocked = false; hideChannelGate();
+          showToast('✅ Channel membership verified! App unlock ho gayi.');
+        } else {
+          channelGateBlocked = true; showChannelGate(ch);
+          // Show the actual Telegram reason so user/admin knows why verification failed
+          if (data.reason || data.error) {
+            const r = String(data.reason || data.error);
+            if (/admin/i.test(r)) {
+              showToast('⚠️ Bot channel admin nahi hai. Bot ko @Testphile channel ka admin banana hai.');
+            } else if (/forbidden|not.?member|not a member|chat/i.test(r)) {
+              showToast('❌ Channel membership verify nahi hui. Channel join karke verify karein.');
+            } else {
+              showToast('❌ Verification failed: ' + r);
+            }
+          } else {
+            showToast('❌ Channel membership verify nahi hui. Channel join karke verify karein.');
+          }
+        }
       } catch (e) {
         // Network error / server down — fail-secure: block access
         channelGateBlocked = true;
         showChannelGate();
+        showToast('⚠️ Network error — app unlock nahi ho pa rahi. Pehle channel join karein, phir verify karein.');
       }
     }
 

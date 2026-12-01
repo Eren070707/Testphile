@@ -137,13 +137,14 @@ async function handleChannelMember(env, url) {
     const r = await fetch(botUrl, { headers: { 'User-Agent': 'testphile' } });
     const data = await r.json();
     if (!data.ok) {
-      return json(200, { ok: true, isMember: false, reason: data.description || 'not_member' });
+      const desc = data.description || 'not_member';
+      return json(200, { ok: true, isMember: false, reason: desc, error: desc });
     }
     const status = (data.result || {}).status;
     const isMember = ['creator', 'administrator', 'member', 'restricted'].includes(status);
-    return json(200, { ok: true, isMember });
+    return json(200, { ok: true, isMember, status });
   } catch (e) {
-    return json(200, { ok: false, error: String(e) });
+    return json(200, { ok: false, isMember: false, error: String(e), reason: String(e) });
   }
 }
 
