@@ -11,6 +11,36 @@
   },
   "exams": [
     {
+      "id": "SuperTET_Testseries",
+      "title": "SuperTET Testseries",
+      "category": "Teaching exams",
+      "icon": "🎓",
+      "color": "#2563eb",
+      "description": "SuperTET Testseries Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "Super_TET_full_mock",
+          "title": "Super TET full mock",
+          "icon": "📘",
+          "tests": [
+            {
+              "id": "SuperTET_Testseries__Super_TET_full_mock__super_tet_mock_10.json",
+              "type": "smart-json",
+              "title": "Super TET Mock -10",
+              "fileName": "super_tet_mock_10.json",
+              "path": "tests/SuperTET_Testseries/Super_TET_full_mock/super_tet_mock_10.json",
+              "questions": "120 Qs",
+              "duration": "120 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "CTET",
       "title": "CTET",
       "category": "Competitive Exam",
@@ -1525,5 +1555,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T20:49:44.109Z"
+  "updatedAt": "2026-12-01T20:55:03.581Z"
 }
