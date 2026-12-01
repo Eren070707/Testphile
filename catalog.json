@@ -161,6 +161,124 @@
               "addedAt": "2026-11-30"
             }
           ]
+        },
+        {
+          "id": "SST",
+          "title": "SST",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "CTET__SST__ctet_sst_test_01.json",
+              "type": "smart-json",
+              "title": "SST · Chapter Test 01",
+              "fileName": "ctet_sst_test_01.json",
+              "path": "tests/CTET/SST/ctet_sst_test_01.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "CTET__SST__ctet_sst_test_02.json",
+              "type": "smart-json",
+              "title": "SST · Chapter Test 02",
+              "fileName": "ctet_sst_test_02.json",
+              "path": "tests/CTET/SST/ctet_sst_test_02.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "CTET__SST__ctet_sst_test_03.json",
+              "type": "smart-json",
+              "title": "SST · Chapter Test 03",
+              "fileName": "ctet_sst_test_03.json",
+              "path": "tests/CTET/SST/ctet_sst_test_03.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "CTET__SST__ctet_sst_test_04.json",
+              "type": "smart-json",
+              "title": "SST · Chapter Test 04",
+              "fileName": "ctet_sst_test_04.json",
+              "path": "tests/CTET/SST/ctet_sst_test_04.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "CTET__SST__ctet_sst_test_05.json",
+              "type": "smart-json",
+              "title": "SST · Chapter Test 05",
+              "fileName": "ctet_sst_test_05.json",
+              "path": "tests/CTET/SST/ctet_sst_test_05.json",
+              "questions": "39 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "SST_Pedagogy",
+          "title": "SST Pedagogy",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "CTET__SST_Pedagogy__ctet_sst_pedagogy_test_01.json",
+              "type": "smart-json",
+              "title": "SST Pedagogy · Chapter Test 01",
+              "fileName": "ctet_sst_pedagogy_test_01.json",
+              "path": "tests/CTET/SST_Pedagogy/ctet_sst_pedagogy_test_01.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "CTET__SST_Pedagogy__ctet_sst_pedagogy_test_02.json",
+              "type": "smart-json",
+              "title": "SST Pedagogy · Chapter Test 02",
+              "fileName": "ctet_sst_pedagogy_test_02.json",
+              "path": "tests/CTET/SST_Pedagogy/ctet_sst_pedagogy_test_02.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "CTET__SST_Pedagogy__ctet_sst_pedagogy_test_03.json",
+              "type": "smart-json",
+              "title": "SST Pedagogy · Chapter Test 03",
+              "fileName": "ctet_sst_pedagogy_test_03.json",
+              "path": "tests/CTET/SST_Pedagogy/ctet_sst_pedagogy_test_03.json",
+              "questions": "36 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
         }
       ]
     },
@@ -1407,5 +1525,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T14:02:17.708Z"
+  "updatedAt": "2026-12-01T14:23:05.402Z"
 }
