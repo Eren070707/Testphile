@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:19:12.659Z",
+  "updatedAt": "2026-12-01T13:19:20.227Z",
   "exams": [
     {
       "id": "CTET",
@@ -302,12 +302,6 @@
               "addedAt": "2026-12-01"
             }
           ]
-        },
-        {
-          "id": "Subject_48257",
-          "title": "वैज्ञानिक परिदृश्य 🔬",
-          "icon": "📈",
-          "tests": []
         }
       ]
     },
