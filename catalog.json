@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T12:49:22.359Z",
+  "updatedAt": "2026-12-01T13:02:11.545Z",
   "exams": [
     {
       "id": "CTET",
@@ -160,26 +160,6 @@
               "language": "Hindi / Eng",
               "isNew": true,
               "addedAt": "2026-11-30"
-            }
-          ]
-        },
-        {
-          "id": "Subject_35547",
-          "title": "उत्तर प्रदेश परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_35547__yearly_up_2026_chapter_3.json",
-              "type": "smart-json",
-              "title": "अध्याय-3",
-              "fileName": "yearly_up_2026_chapter_3.json",
-              "path": "tests/CTET/Subject_35547/yearly_up_2026_chapter_3.json",
-              "questions": "35 Qs",
-              "duration": "35 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
             }
           ]
         },
