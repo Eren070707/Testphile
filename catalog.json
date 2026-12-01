@@ -9,8 +9,358 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T11:24:27.426Z",
+  "updatedAt": "2026-12-01T12:39:50.173Z",
   "exams": [
+    {
+      "id": "Ghatna_chakra_yearly_current_affairs",
+      "title": "Ghatna chakra yearly current affairs",
+      "category": "Current affairs",
+      "icon": "📚",
+      "color": "#2563eb",
+      "description": "Ghatna chakra yearly current affairs Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "Subject_73827",
+          "title": "उत्तर प्रदेश परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_73827__yearly_up_2026_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly_up_2026_chapter_1.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_73827/yearly_up_2026_chapter_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_75306",
+          "title": "उत्तर प्रदेश परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_75306__yearly_up_2026_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly_up_2026_chapter_2.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_75306/yearly_up_2026_chapter_2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_76055",
+          "title": "उत्तर प्रदेश परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_76055__yearly_up_2026_chapter_3.json",
+              "type": "smart-json",
+              "title": "अध्याय-3",
+              "fileName": "yearly_up_2026_chapter_3.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_76055/yearly_up_2026_chapter_3.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_76957",
+          "title": "उत्तर प्रदेश परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_76957__yearly_up_2026_chapter_4.json",
+              "type": "smart-json",
+              "title": "अध्याय-4",
+              "fileName": "yearly_up_2026_chapter_4.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_76957/yearly_up_2026_chapter_4.json",
+              "questions": "36 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_78077",
+          "title": "राष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_78077__yearly_national_2026_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly_national_2026_chapter_1.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_78077/yearly_national_2026_chapter_1.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_78663",
+          "title": "राष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_78663__yearly_national_2026_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly_national_2026_chapter_2.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_78663/yearly_national_2026_chapter_2.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_79624",
+          "title": "राष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_79624__yearly_national_2026_chapter_3.json",
+              "type": "smart-json",
+              "title": "अध्याय-3",
+              "fileName": "yearly_national_2026_chapter_3.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_79624/yearly_national_2026_chapter_3.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_81460",
+          "title": "राष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_81460__yearly_national_2026_chapter_4.json",
+              "type": "smart-json",
+              "title": "अध्याय-4",
+              "fileName": "yearly_national_2026_chapter_4.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_81460/yearly_national_2026_chapter_4.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_82265",
+          "title": "राष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_82265__yearly_national_2026_chapter_5.json",
+              "type": "smart-json",
+              "title": "अध्याय-5",
+              "fileName": "yearly_national_2026_chapter_5.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_82265/yearly_national_2026_chapter_5.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_82881",
+          "title": "राष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_82881__yearly_national_2026_chapter_6.json",
+              "type": "smart-json",
+              "title": "अध्याय-6",
+              "fileName": "yearly_national_2026_chapter_6.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_82881/yearly_national_2026_chapter_6.json",
+              "questions": "47 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_83509",
+          "title": "अंतरराष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_83509__yearly_international_2026_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly_international_2026_chapter_1.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_83509/yearly_international_2026_chapter_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_84259",
+          "title": "अंतरराष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_84259__yearly_international_2026_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly_international_2026_chapter_2.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_84259/yearly_international_2026_chapter_2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_85139",
+          "title": "अंतरराष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_85139__yearly_international_2026_chapter_3.json",
+              "type": "smart-json",
+              "title": "अध्याय-3",
+              "fileName": "yearly_international_2026_chapter_3.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_85139/yearly_international_2026_chapter_3.json",
+              "questions": "31 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_86162",
+          "title": "अंतरराष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_86162__yearly_international_2026_chapter_4.json",
+              "type": "smart-json",
+              "title": "अध्याय-4",
+              "fileName": "yearly_international_2026_chapter_4.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_86162/yearly_international_2026_chapter_4.json",
+              "questions": "31 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_86858",
+          "title": "अंतरराष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_86858__yearly_international_2026_chapter_5.json",
+              "type": "smart-json",
+              "title": "अध्याय-5",
+              "fileName": "yearly_international_2026_chapter_5.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_86858/yearly_international_2026_chapter_5.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_87708",
+          "title": "आर्थिक परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_87708__yearly_economic_2026_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly_economic_2026_chapter_1.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_87708/yearly_economic_2026_chapter_1.json",
+              "questions": "39 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_88928",
+          "title": "आर्थिक परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Ghatna_chakra_yearly_current_affairs__Subject_88928__yearly_economic_2026_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly_economic_2026_chapter_2.json",
+              "path": "tests/Ghatna_chakra_yearly_current_affairs/Subject_88928/yearly_economic_2026_chapter_2.json",
+              "questions": "39 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "CTET",
       "title": "CTET",
