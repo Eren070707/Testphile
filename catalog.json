@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:18:57.731Z",
+  "updatedAt": "2026-12-01T13:19:09.199Z",
   "exams": [
     {
       "id": "CTET",
@@ -164,46 +164,6 @@
           ]
         },
         {
-          "id": "Subject_40788",
-          "title": "राष्ट्रीय परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_40788__yearly_national_2026_chapter_5.json",
-              "type": "smart-json",
-              "title": "अध्याय-5",
-              "fileName": "yearly_national_2026_chapter_5.json",
-              "path": "tests/CTET/Subject_40788/yearly_national_2026_chapter_5.json",
-              "questions": "40 Qs",
-              "duration": "40 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_41692",
-          "title": "राष्ट्रीय परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_41692__yearly_national_2026_chapter_6.json",
-              "type": "smart-json",
-              "title": "अध्याय-6",
-              "fileName": "yearly_national_2026_chapter_6.json",
-              "path": "tests/CTET/Subject_41692/yearly_national_2026_chapter_6.json",
-              "questions": "47 Qs",
-              "duration": "45 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
           "id": "Subject_42223",
           "title": "अंतरराष्ट्रीय परिदृश्य",
           "icon": "📈",
@@ -347,21 +307,7 @@
           "id": "Subject_48257",
           "title": "वैज्ञानिक परिदृश्य 🔬",
           "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_48257__yearly2_science_chapter_2.json",
-              "type": "smart-json",
-              "title": "अध्याय-2",
-              "fileName": "yearly2_science_chapter_2.json",
-              "path": "tests/CTET/Subject_48257/yearly2_science_chapter_2.json",
-              "questions": "40 Qs",
-              "duration": "40 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
+          "tests": []
         },
         {
           "id": "Subject_49589",
