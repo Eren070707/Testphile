@@ -910,6 +910,7 @@
         telegramChannelUrl: '',
         channelUsername: 'Testphile',
         requireChannelJoin: false,
+        leaderboardApiBase: '',
         announcement: '',
         hideAdminTab: true
       },
@@ -941,6 +942,17 @@
     let logoTapCount = 0;
     let logoTapTimer = null;
     let channelGateBlocked = false;  // true => non-members cannot attempt tests
+
+    // Resolve the base URL for leaderboard + channel-member APIs.
+    // Empty => relative ./api (local preview server). Set a full URL (e.g.
+    // Cloudflare Workers https://x.workers.dev) in Admin Panel to use a remote server.
+    function getApiBase() {
+      try {
+        const b = (catalog.appSettings && catalog.appSettings.leaderboardApiBase) || '';
+        if (b && /^https?:\/\//i.test(b)) return b.replace(/\/+$/, '');
+      } catch {}
+      return '';
+    }
 
     // =========================================================================
     // STUDENT PROGRESS, QUESTION MISTAKE BANK & STREAK (100% PER-STUDENT!)
@@ -2366,7 +2378,7 @@
           testsDone: stats.testsDone,
           updatedAt: Date.now()
         };
-        await fetch('./api/leaderboard', {
+        await fetch(getApiBase() + '/api/leaderboard', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -2378,7 +2390,7 @@
       const view = document.getElementById('mainView');
       if (!view) return;
       try {
-        const res = await fetch('./api/leaderboard?t=' + Date.now(), { cache: 'no-store' });
+        const res = await fetch(getApiBase() + '/api/leaderboard?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('no-server');
         const data = await res.json();
         const entries = (data.entries || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0) || (b.accuracy || 0) - (a.accuracy || 0));
@@ -2420,7 +2432,7 @@
           <div class="lb-list">${rest || '<div class="empty-box"><div class="em-icon">🎯</div><h3>Top 3 ke baad abhi koi nahi</h3><p>Aur test attempt karke aage badhein!</p></div>'}</div>
         `;
       } catch (e) {
-        view.innerHTML = '<div class="empty-box"><div class="em-icon">🏆</div><h3>Leaderboard Backend Chahiye</h3><p>Rank dikhane ke liye chhota sa server (ya serverless) chahiye jo <code>/api/leaderboard</code> serve kare. Local preview mein ye kaam karta hai. GitHub Pages par deploy karne ke liye ek chhota backend jodna hoga.</p></div>';
+        view.innerHTML = '<div class="empty-box"><div class="em-icon">🏆</div><h3>Leaderboard Server Set Karein</h3><p>Rank dikhane ke liye ek chhota server chahiye jo <code>/api/leaderboard</code> serve kare. <b>Free option:</b> Cloudflare Workers pe <code>cloudflare-worker.js</code> deploy karein (bilkul free, no credit card), phir Admin Panel se 💛 Leaderboard API Base field mein worker URL dalein. Local preview mein auto kaam karta hai.</p></div>';
       }
     }
 
@@ -2435,7 +2447,7 @@
         if (!s.requireChannelJoin) { channelGateBlocked = false; hideChannelGate(); return; }
         if (!currentTgUser || !currentTgUser.id) { channelGateBlocked = false; hideChannelGate(); return; }
         const ch = (s.channelUsername || 'Testphile').replace(/^@/, '');
-        const res = await fetch(`./api/channel-member?user_id=${encodeURIComponent(currentTgUser.id)}&channel=${encodeURIComponent(ch)}`, { cache: 'no-store' });
+        const res = await fetch(getApiBase() + `/api/channel-member?user_id=${encodeURIComponent(currentTgUser.id)}&channel=${encodeURIComponent(ch)}`, { cache: 'no-store' });
         if (!res.ok) throw new Error('no-server');
         const data = await res.json();
         if (data.configured === false) { channelGateBlocked = false; hideChannelGate(); return; }
@@ -3365,6 +3377,10 @@
             <label class="form-label">Channel Username (gating ke liye, bina @)</label>
             <input type="text" class="form-control" id="setChannelUsername" placeholder="Testphile" value="${escapeHtml(s.channelUsername || '')}" />
           </div>
+          <div class="form-row">
+            <label class="form-label">Leaderboard API Base (free server URL, bina trailing slash)</label>
+            <input type="text" class="form-control" id="setApiBase" placeholder="e.g. https://testphile-leaderboard.x.workers.dev" value="${escapeHtml(s.leaderboardApiBase || '')}" />
+          </div>
           <label style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin:4px 0 12px;cursor:pointer;">
             <input type="checkbox" id="setRequireChannel" ${s.requireChannelJoin ? 'checked' : ''} style="width:18px;height:18px;" />
             🔒 Sirf channel join karne wale hi test attempt karein (Membership Gating)
@@ -3411,6 +3427,7 @@
         telegramChannelUrl: document.getElementById('setTgUrl').value.trim(),
         channelUsername: (document.getElementById('setChannelUsername').value.trim() || 'Testphile').replace(/^@/, ''),
         requireChannelJoin: !!document.getElementById('setRequireChannel').checked,
+        leaderboardApiBase: (document.getElementById('setApiBase').value.trim() || '').replace(/\/+$/, ''),
         hideAdminTab: true
       };
       await persistCatalog('Update app settings');
