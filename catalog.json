@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:19:20.227Z",
+  "updatedAt": "2026-12-01T13:57:42.195Z",
   "exams": [
     {
       "id": "CTET",
@@ -160,146 +160,6 @@
               "language": "Hindi / Eng",
               "isNew": true,
               "addedAt": "2026-11-30"
-            }
-          ]
-        },
-        {
-          "id": "Subject_42223",
-          "title": "अंतरराष्ट्रीय परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_42223__yearly_international_2026_chapter_1.json",
-              "type": "smart-json",
-              "title": "अध्याय-1",
-              "fileName": "yearly_international_2026_chapter_1.json",
-              "path": "tests/CTET/Subject_42223/yearly_international_2026_chapter_1.json",
-              "questions": "30 Qs",
-              "duration": "30 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_42657",
-          "title": "अंतरराष्ट्रीय परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_42657__yearly_international_2026_chapter_2.json",
-              "type": "smart-json",
-              "title": "अध्याय-2",
-              "fileName": "yearly_international_2026_chapter_2.json",
-              "path": "tests/CTET/Subject_42657/yearly_international_2026_chapter_2.json",
-              "questions": "30 Qs",
-              "duration": "30 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_44051",
-          "title": "अंतरराष्ट्रीय परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_44051__yearly_international_2026_chapter_4.json",
-              "type": "smart-json",
-              "title": "अध्याय-4",
-              "fileName": "yearly_international_2026_chapter_4.json",
-              "path": "tests/CTET/Subject_44051/yearly_international_2026_chapter_4.json",
-              "questions": "31 Qs",
-              "duration": "30 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_44669",
-          "title": "अंतरराष्ट्रीय परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_44669__yearly_international_2026_chapter_5.json",
-              "type": "smart-json",
-              "title": "अध्याय-5",
-              "fileName": "yearly_international_2026_chapter_5.json",
-              "path": "tests/CTET/Subject_44669/yearly_international_2026_chapter_5.json",
-              "questions": "30 Qs",
-              "duration": "30 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_45589",
-          "title": "आर्थिक परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_45589__yearly_economic_2026_chapter_1.json",
-              "type": "smart-json",
-              "title": "अध्याय-1",
-              "fileName": "yearly_economic_2026_chapter_1.json",
-              "path": "tests/CTET/Subject_45589/yearly_economic_2026_chapter_1.json",
-              "questions": "39 Qs",
-              "duration": "40 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_46424",
-          "title": "आर्थिक परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_46424__yearly_economic_2026_chapter_2.json",
-              "type": "smart-json",
-              "title": "अध्याय-2",
-              "fileName": "yearly_economic_2026_chapter_2.json",
-              "path": "tests/CTET/Subject_46424/yearly_economic_2026_chapter_2.json",
-              "questions": "39 Qs",
-              "duration": "40 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_47432",
-          "title": "वैज्ञानिक परिदृश्य 🔬",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_47432__yearly2_science_chapter_1.json",
-              "type": "smart-json",
-              "title": "अध्याय-1",
-              "fileName": "yearly2_science_chapter_1.json",
-              "path": "tests/CTET/Subject_47432/yearly2_science_chapter_1.json",
-              "questions": "40 Qs",
-              "duration": "40 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
             }
           ]
         }
@@ -1092,6 +952,456 @@
               "language": "Hindi / Eng",
               "isNew": true,
               "addedAt": "2026-11-30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Yearly_Ghatna",
+      "title": "Yearly Ghatna",
+      "category": "Current Affairs",
+      "icon": "📅",
+      "color": "#dc2626",
+      "description": "Yearly Ghatna (Current Affairs) — Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "science",
+          "title": "वैज्ञानिक परिदृश्य 🔬",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Yearly_Ghatna__science__yearly2_science_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly2_science_chapter_1.json",
+              "path": "tests/Yearly_Ghatna/science/yearly2_science_chapter_1.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__science__yearly2_science_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly2_science_chapter_2.json",
+              "path": "tests/Yearly_Ghatna/science/yearly2_science_chapter_2.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__science__yearly2_science_chapter_3.json",
+              "type": "smart-json",
+              "title": "अध्याय-3",
+              "fileName": "yearly2_science_chapter_3.json",
+              "path": "tests/Yearly_Ghatna/science/yearly2_science_chapter_3.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__science__yearly2_science_chapter_4.json",
+              "type": "smart-json",
+              "title": "अध्याय-4",
+              "fileName": "yearly2_science_chapter_4.json",
+              "path": "tests/Yearly_Ghatna/science/yearly2_science_chapter_4.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__science__yearly2_science_chapter_5.json",
+              "type": "smart-json",
+              "title": "अध्याय-5",
+              "fileName": "yearly2_science_chapter_5.json",
+              "path": "tests/Yearly_Ghatna/science/yearly2_science_chapter_5.json",
+              "questions": "47 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "persons",
+          "title": "चर्चित व्यक्ति",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Yearly_Ghatna__persons__yearly2_persons_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly2_persons_chapter_1.json",
+              "path": "tests/Yearly_Ghatna/persons/yearly2_persons_chapter_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__persons__yearly2_persons_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly2_persons_chapter_2.json",
+              "path": "tests/Yearly_Ghatna/persons/yearly2_persons_chapter_2.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "awards",
+          "title": "🏆 पुरस्कार",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Yearly_Ghatna__awards__yearly2_awards_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly2_awards_chapter_1.json",
+              "path": "tests/Yearly_Ghatna/awards/yearly2_awards_chapter_1.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__awards__yearly2_awards_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly2_awards_chapter_2.json",
+              "path": "tests/Yearly_Ghatna/awards/yearly2_awards_chapter_2.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "days",
+          "title": "वर्ष, दिवस एवं सप्ताह",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Yearly_Ghatna__days__yearly2_days_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly2_days_chapter_1.json",
+              "path": "tests/Yearly_Ghatna/days/yearly2_days_chapter_1.json",
+              "questions": "26 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__days__yearly2_days_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly2_days_chapter_2.json",
+              "path": "tests/Yearly_Ghatna/days/yearly2_days_chapter_2.json",
+              "questions": "26 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "sports",
+          "title": "🏆 खेल परिदृश्य 🎯",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Yearly_Ghatna__sports__yearly2_sports_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly2_sports_chapter_1.json",
+              "path": "tests/Yearly_Ghatna/sports/yearly2_sports_chapter_1.json",
+              "questions": "43 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "up",
+          "title": "उत्तर प्रदेश परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Yearly_Ghatna__up__yearly_up_2026_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly_up_2026_chapter_1.json",
+              "path": "tests/Yearly_Ghatna/up/yearly_up_2026_chapter_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__up__yearly_up_2026_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly_up_2026_chapter_2.json",
+              "path": "tests/Yearly_Ghatna/up/yearly_up_2026_chapter_2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__up__yearly_up_2026_chapter_3.json",
+              "type": "smart-json",
+              "title": "अध्याय-3",
+              "fileName": "yearly_up_2026_chapter_3.json",
+              "path": "tests/Yearly_Ghatna/up/yearly_up_2026_chapter_3.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__up__yearly_up_2026_chapter_4.json",
+              "type": "smart-json",
+              "title": "अध्याय-4",
+              "fileName": "yearly_up_2026_chapter_4.json",
+              "path": "tests/Yearly_Ghatna/up/yearly_up_2026_chapter_4.json",
+              "questions": "36 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "national",
+          "title": "राष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Yearly_Ghatna__national__yearly_national_2026_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly_national_2026_chapter_1.json",
+              "path": "tests/Yearly_Ghatna/national/yearly_national_2026_chapter_1.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__national__yearly_national_2026_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly_national_2026_chapter_2.json",
+              "path": "tests/Yearly_Ghatna/national/yearly_national_2026_chapter_2.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__national__yearly_national_2026_chapter_3.json",
+              "type": "smart-json",
+              "title": "अध्याय-3",
+              "fileName": "yearly_national_2026_chapter_3.json",
+              "path": "tests/Yearly_Ghatna/national/yearly_national_2026_chapter_3.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__national__yearly_national_2026_chapter_4.json",
+              "type": "smart-json",
+              "title": "अध्याय-4",
+              "fileName": "yearly_national_2026_chapter_4.json",
+              "path": "tests/Yearly_Ghatna/national/yearly_national_2026_chapter_4.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__national__yearly_national_2026_chapter_5.json",
+              "type": "smart-json",
+              "title": "अध्याय-5",
+              "fileName": "yearly_national_2026_chapter_5.json",
+              "path": "tests/Yearly_Ghatna/national/yearly_national_2026_chapter_5.json",
+              "questions": "40 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__national__yearly_national_2026_chapter_6.json",
+              "type": "smart-json",
+              "title": "अध्याय-6",
+              "fileName": "yearly_national_2026_chapter_6.json",
+              "path": "tests/Yearly_Ghatna/national/yearly_national_2026_chapter_6.json",
+              "questions": "47 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "international",
+          "title": "अंतरराष्ट्रीय परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Yearly_Ghatna__international__yearly_international_2026_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly_international_2026_chapter_1.json",
+              "path": "tests/Yearly_Ghatna/international/yearly_international_2026_chapter_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__international__yearly_international_2026_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly_international_2026_chapter_2.json",
+              "path": "tests/Yearly_Ghatna/international/yearly_international_2026_chapter_2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__international__yearly_international_2026_chapter_3.json",
+              "type": "smart-json",
+              "title": "अध्याय-3",
+              "fileName": "yearly_international_2026_chapter_3.json",
+              "path": "tests/Yearly_Ghatna/international/yearly_international_2026_chapter_3.json",
+              "questions": "31 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__international__yearly_international_2026_chapter_4.json",
+              "type": "smart-json",
+              "title": "अध्याय-4",
+              "fileName": "yearly_international_2026_chapter_4.json",
+              "path": "tests/Yearly_Ghatna/international/yearly_international_2026_chapter_4.json",
+              "questions": "31 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__international__yearly_international_2026_chapter_5.json",
+              "type": "smart-json",
+              "title": "अध्याय-5",
+              "fileName": "yearly_international_2026_chapter_5.json",
+              "path": "tests/Yearly_Ghatna/international/yearly_international_2026_chapter_5.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "economic",
+          "title": "आर्थिक परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Yearly_Ghatna__economic__yearly_economic_2026_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly_economic_2026_chapter_1.json",
+              "path": "tests/Yearly_Ghatna/economic/yearly_economic_2026_chapter_1.json",
+              "questions": "39 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Yearly_Ghatna__economic__yearly_economic_2026_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly_economic_2026_chapter_2.json",
+              "path": "tests/Yearly_Ghatna/economic/yearly_economic_2026_chapter_2.json",
+              "questions": "39 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
             }
           ]
         }
