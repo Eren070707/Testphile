@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T12:47:34.677Z",
+  "updatedAt": "2026-12-01T12:47:52.877Z",
   "exams": [
     {
       "id": "CTET",
@@ -716,26 +716,6 @@
               "path": "tests/CTET/Subject_55827/yearly2_days_chapter_2.json",
               "questions": "26 Qs",
               "duration": "25 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_56436",
-          "title": "🏆 खेल परिदृश्य 🎯",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_56436__yearly2_sports_chapter_1.json",
-              "type": "smart-json",
-              "title": "अध्याय-1",
-              "fileName": "yearly2_sports_chapter_1.json",
-              "path": "tests/CTET/Subject_56436/yearly2_sports_chapter_1.json",
-              "questions": "43 Qs",
-              "duration": "45 Min",
               "marks": "",
               "language": "Hindi / Eng",
               "isNew": true,
