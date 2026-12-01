@@ -1,4 +1,4 @@
-const CACHE_NAME = 'testphile-miniapp-v7';
+const CACHE_NAME = 'testphile-miniapp-v8';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -18,10 +18,11 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes('/api/')) return;
 
-  // Always fetch index.html fresh (never cache app code) so users always get the latest version
+  // Always fetch index.html & catalog.json fresh (never cache app code, bypass HTTP cache)
+  // so users always get the latest version — no stale admin/branding content
   const pathname = url.pathname;
   if (pathname === '/' || pathname.endsWith('/index.html') || pathname.endsWith('catalog.json')) {
-    return fetch(event.request).catch(() => caches.match(event.request));
+    return fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request));
   }
 
   // Network-first with fast 3.5s fallback to cache so slow Indian mobile DNS/CDN never hangs first open

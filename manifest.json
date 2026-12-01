@@ -1,7 +1,7 @@
 {
-  "name": "Testphile — Smart Mock & NCERT Arena",
-  "short_name": "Testphile",
-  "description": "Exam-wise & Subject-wise Bilingual Smart Test Series by Testphile",
+  "name": "Testphile Hub",
+  "short_name": "Testphile Hub",
+  "description": "Exam-wise & Subject-wise Bilingual Smart Test Series by Testphile Hub",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#080c18",
