@@ -5,10 +5,10 @@
     "announcement": "How are you",
     "telegramChannelUrl": "https://t.me/Testphile",
     "channelUsername": "Testphile",
-    "requireChannelJoin": false,
+    "requireChannelJoin": true,
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T09:43:55.716Z",
+  "updatedAt": "2026-12-01T10:28:52.662Z",
   "exams": [
     {
       "id": "CTET",
