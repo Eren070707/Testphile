@@ -1008,7 +1008,9 @@
     }
 
     function resetMyStudentData() {
-      if (!confirm('Kya aap apna attempted tests aur saved questions record 0 se reset karna chahte hain?')) return;
+      if (!customConfirm('Kya aap apna attempted tests aur saved questions record 0 se reset karna chahte hain?', 'Data Reset Karein?', () => { doResetStudentData(); }, '🗑️')) return;
+    }
+    function doResetStudentData() {
       uRemove(LS_PROGRESS);
       uRemove(LS_Q_BOOKMARKS);
       uRemove(LS_STREAK);
@@ -2482,13 +2484,11 @@
             <div class="lb-score">${e.score}</div>
             <div style="font-size:10.5px;color:var(--muted);">${e.accuracy || 0}% accuracy</div>
           </div>`).join('');
-        const rest = entries.slice(3).map((e, i) => {
-          const rank = i + 4;
+        const rest = entries.slice(3).map((e) => {
           const me = (e.userId === currentUserScope);
           const initial = (e.name || 'S').trim().charAt(0).toUpperCase();
           return `
           <div class="lb-row ${me ? 'me' : ''}">
-            <div class="lb-rank">${rank}</div>
             <div class="lb-avatar">${escapeHtml(initial)}</div>
             <div class="lb-info">
               <div class="lb-n">${escapeHtml(e.name || 'Student')}${me ? ' (You)' : ''}</div>
@@ -2497,12 +2497,11 @@
             <div class="lb-marks"><b>${e.score}</b><span>marks</span></div>
           </div>`;
         }).join('');
-        const myRankIdx = entries.findIndex((e) => e.userId === currentUserScope);
-        const myRank = myRankIdx >= 0 ? myRankIdx + 1 : null;
+        const myEntry = entries.find((e) => e.userId === currentUserScope);
         view.innerHTML = `
           <button class="back-pill" style="margin-bottom:12px;" onclick="closeTestLeaderboard()">← Sab Chapter Leaderboards</button>
-          <div class="section-head"><h2>🏆 ${escapeHtml(testTitle || data.testTitle || 'Test')}</h2><span>${entries.length} aspirants</span></div>
-          ${myRank ? `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">⭐ Aapka Rank: <b>#${myRank}</b> • ${entries[myRankIdx].score} marks • ${entries[myRankIdx].accuracy || 0}% accuracy</div>` : `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">Is chapter mein apna rank dekhne ke liye test attempt karein! 🚀</div>`}
+          <div class="section-head"><h2>🏆 ${escapeHtml(testTitle || data.testTitle || 'Test')}</h2><span>${entries.length} log ne attempt kiya</span></div>
+          ${myEntry ? `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">⭐ Aapka score <b>${myEntry.score}</b> marks • ${myEntry.accuracy || 0}% accuracy</div>` : `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">Is chapter mein apna score dekhne ke liye test attempt karein! 🚀</div>`}
           ${top3.length ? `<div class="lb-top3">${podium}</div>` : ''}
           <div class="lb-list">${rest || '<div class="empty-box"><div class="em-icon">🎯</div><h3>Top 3 ke baad abhi koi nahi</h3></div>'}</div>
         `;
@@ -2616,8 +2615,12 @@
 
     function closeCbtEngine() {
       if (CBT && CBT.stage === 'running') {
-        if (!confirm('Test chal raha hai. Kya aap bahar nikalna chahte hain?')) return;
+        if (!customConfirm('Test chal raha hai. Kya aap bahar nikalna chahte hain?', 'Test Band Karein?', () => { doCloseCbt(); }, '⚠️')) return;
+        return;
       }
+      doCloseCbt();
+    }
+    function doCloseCbt() {
       if (CBT && CBT.timerId) clearInterval(CBT.timerId);
       CBT = null;
       document.getElementById('cbtOverlay').classList.remove('open');
@@ -3103,13 +3106,11 @@
           <div class="lb-name">${escapeHtml(e.name || 'Student')}</div>
           <div class="lb-score">${e.score}</div>
         </div>`).join('');
-      const restRows = lb.slice(3).map((e, i) => {
-        const rank = i + 4;
+      const restRows = lb.slice(3).map((e) => {
         const me = (e.userId === currentUserScope);
         const initial = (e.name || 'S').trim().charAt(0).toUpperCase();
         return `
           <div class="lb-row ${me ? 'me' : ''}">
-            <div class="lb-rank">${rank}</div>
             <div class="lb-avatar">${escapeHtml(initial)}</div>
             <div class="lb-info"><div class="lb-n">${escapeHtml(e.name || 'Student')}${me ? ' (You)' : ''}</div></div>
             <div class="lb-marks"><b>${e.score}</b><span>marks</span></div>
@@ -3596,7 +3597,9 @@
     }
 
     async function deleteSingleTest(examId, subId, testId) {
-      if (!confirm('Is test ko delete karein?')) return;
+      if (!customConfirm('Is test ko delete karein?', 'Test Delete Karein?', () => { doDeleteSingleTest(examId, subId, testId); }, '🗑️')) return;
+    }
+    async function doDeleteSingleTest(examId, subId, testId) {
       const exam = (catalog.exams || []).find((e) => e.id === examId);
       const sub = exam && (exam.subjects || []).find((s) => s.id === subId);
       const test = sub && (sub.tests || []).find((t) => t.id === testId);
@@ -3618,7 +3621,9 @@
     }
 
     async function deleteSubjectFolder(examId, subId) {
-      if (!confirm('Subject folder delete karein?')) return;
+      if (!customConfirm('Subject folder delete karein?', 'Subject Delete Karein?', () => { doDeleteSubjectFolder(examId, subId); }, '🗑️')) return;
+    }
+    async function doDeleteSubjectFolder(examId, subId) {
       const exam = (catalog.exams || []).find((e) => e.id === examId);
       if (!exam) return;
       exam.subjects = (exam.subjects || []).filter((s) => s.id !== subId);
@@ -3627,7 +3632,9 @@
     }
 
     async function deleteExamFolder(examId) {
-      if (!confirm('Poora Exam folder delete karein?')) return;
+      if (!customConfirm('Poora Exam folder delete karein?', 'Exam Delete Karein?', () => { doDeleteExamFolder(examId); }, '🗑️')) return;
+    }
+    async function doDeleteExamFolder(examId) {
       catalog.exams = (catalog.exams || []).filter((e) => e.id !== examId);
       await persistCatalog(`Delete exam ${examId}`);
       render();
