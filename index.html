@@ -652,6 +652,14 @@
     .lb-marks b { font-size: 15px; font-weight: 900; }
     .lb-marks span { display: block; font-size: 10.5px; color: var(--muted); }
 
+    .lb-test-card { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 13px 15px; box-shadow: var(--shadow-sm); cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
+    .lb-test-card:active { transform: scale(.98); border-color: var(--primary); }
+    .lb-test-rank { width: 34px; text-align: center; font-weight: 900; font-size: 15px; color: var(--muted); flex-shrink: 0; }
+    .lb-test-info { flex: 1; min-width: 0; }
+    .lb-test-title { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-test-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .lb-test-go { font-size: 20px; color: var(--primary); flex-shrink: 0; }
+
     .gate-overlay { position: fixed; inset: 0; z-index: 200; background: var(--surface-glass); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); display: none; align-items: center; justify-content: center; padding: 22px; }
     .gate-overlay.open { display: flex; }
     .gate-card { max-width: 420px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px 22px; text-align: center; box-shadow: var(--shadow-md); }
@@ -2393,9 +2401,42 @@
         const res = await fetch(getApiBase() + '/api/leaderboard?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('no-server');
         const data = await res.json();
+        const tests = (data.tests || []).slice().sort((a, b) => (b.topScore || 0) - (a.topScore || 0));
+        if (tests.length === 0) {
+          view.innerHTML = '<div class="empty-box"><div class="em-icon">🏆</div><h3>Leaderboard Jaldi Aayega</h3><p>Jab koi test complete karega, us chapter ka leaderboard yahan dikhega. Pehle aap test attempt karein!</p></div>';
+          return;
+        }
+        const listHtml = tests.map((t, i) => `
+          <div class="lb-test-card" onclick="openTestLeaderboard('${escapeHtml(t.testId)}','${escapeHtml(t.testTitle)}')">
+            <div class="lb-test-rank">#${i + 1}</div>
+            <div class="lb-test-info">
+              <div class="lb-test-title">${escapeHtml(t.testTitle || 'Test')}</div>
+              <div class="lb-test-meta">${t.participants || 0} attempts • top ${t.topScore || 0} marks</div>
+            </div>
+            <div class="lb-test-go">→</div>
+          </div>`).join('');
+        view.innerHTML = `
+          <div class="section-head"><h2>🏆 Chapter Leaderboards</h2><span>${tests.length} tests</span></div>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Har chapter ka apna leaderboard. Ek chapter kholein to uske sabhi attempt-karta bachhon ka rank dikhe.</p>
+          <div class="lb-list">${listHtml}</div>
+        `;
+      } catch (e) {
+        view.innerHTML = '<div class="empty-box"><div class="em-icon">🏆</div><h3>Leaderboard Server Set Karein</h3><p>Rank dikhane ke liye ek chhota server chahiye jo <code>/api/leaderboard</code> serve kare. <b>Free option:</b> Cloudflare Workers pe <code>cloudflare-worker.js</code> deploy karein (bilkul free, no credit card), phir Admin Panel se 💛 Leaderboard API Base field mein worker URL dalein. Local preview mein auto kaam karta hai.</p></div>';
+      }
+    }
+
+    async function openTestLeaderboard(testId, testTitle) {
+      selectedLbTest = testId;
+      const view = document.getElementById('mainView');
+      if (!view) return;
+      view.innerHTML = '<div class="empty-box"><div class="em-icon">⏳</div><h3>Leaderboard Load Ho Raha Hai...</h3></div>';
+      try {
+        const res = await fetch(getApiBase() + '/api/leaderboard?testId=' + encodeURIComponent(testId) + '&t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('no-server');
+        const data = await res.json();
         const entries = (data.entries || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0) || (b.accuracy || 0) - (a.accuracy || 0));
         if (entries.length === 0) {
-          view.innerHTML = '<div class="empty-box"><div class="em-icon">🏆</div><h3>Leaderboard Jaldi Aayega</h3><p>Jab koi test complete karega, yahan rank dikhega. Pehle aap test attempt karein!</p></div>';
+          view.innerHTML = '<div class="empty-box"><div class="em-icon">🎯</div><h3>Abhi koi attempt nahi</h3><p>Is chapter ka koi test abhi attempt nahi hua hai.</p><button class="btn-outline-sm" style="margin-top:12px;" onclick="closeTestLeaderboard()">← Wapas</button></div>';
           return;
         }
         const medals = ['🥇', '🥈', '🥉'];
@@ -2405,7 +2446,7 @@
             <div class="medal">${medals[i]}</div>
             <div class="lb-name">${escapeHtml(e.name || 'Student')}</div>
             <div class="lb-score">${e.score}</div>
-            <div style="font-size:10.5px;color:var(--muted);">${e.testsDone || 0} tests</div>
+            <div style="font-size:10.5px;color:var(--muted);">${e.accuracy || 0}% accuracy</div>
           </div>`).join('');
         const rest = entries.slice(3).map((e, i) => {
           const rank = i + 4;
@@ -2417,23 +2458,28 @@
             <div class="lb-avatar">${escapeHtml(initial)}</div>
             <div class="lb-info">
               <div class="lb-n">${escapeHtml(e.name || 'Student')}${me ? ' (You)' : ''}</div>
-              <div class="lb-s">${e.testsDone || 0} tests • ${e.accuracy || 0}% accuracy</div>
+              <div class="lb-s">${e.accuracy || 0}% accuracy</div>
             </div>
             <div class="lb-marks"><b>${e.score}</b><span>marks</span></div>
           </div>`;
         }).join('');
-        const myStats = getMyAggregateStats();
         const myRankIdx = entries.findIndex((e) => e.userId === currentUserScope);
         const myRank = myRankIdx >= 0 ? myRankIdx + 1 : null;
         view.innerHTML = `
-          <div class="section-head"><h2>🏆 Testphile Leaderboard</h2><span>${entries.length} aspirants</span></div>
-          ${myRank ? `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">⭐ Aapka Rank: <b>#${myRank}</b> • ${myStats.totalMarks} marks • ${myStats.testsDone} tests</div>` : `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">Test complete karke apna rank banayein! 🚀</div>`}
+          <button class="back-pill" style="margin-bottom:12px;" onclick="closeTestLeaderboard()">← Sab Chapter Leaderboards</button>
+          <div class="section-head"><h2>🏆 ${escapeHtml(testTitle || data.testTitle || 'Test')}</h2><span>${entries.length} aspirants</span></div>
+          ${myRank ? `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">⭐ Aapka Rank: <b>#${myRank}</b> • ${entries[myRankIdx].score} marks • ${entries[myRankIdx].accuracy || 0}% accuracy</div>` : `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">Is chapter mein apna rank dekhne ke liye test attempt karein! 🚀</div>`}
           ${top3.length ? `<div class="lb-top3">${podium}</div>` : ''}
-          <div class="lb-list">${rest || '<div class="empty-box"><div class="em-icon">🎯</div><h3>Top 3 ke baad abhi koi nahi</h3><p>Aur test attempt karke aage badhein!</p></div>'}</div>
+          <div class="lb-list">${rest || '<div class="empty-box"><div class="em-icon">🎯</div><h3>Top 3 ke baad abhi koi nahi</h3></div>'}</div>
         `;
       } catch (e) {
-        view.innerHTML = '<div class="empty-box"><div class="em-icon">🏆</div><h3>Leaderboard Server Set Karein</h3><p>Rank dikhane ke liye ek chhota server chahiye jo <code>/api/leaderboard</code> serve kare. <b>Free option:</b> Cloudflare Workers pe <code>cloudflare-worker.js</code> deploy karein (bilkul free, no credit card), phir Admin Panel se 💛 Leaderboard API Base field mein worker URL dalein. Local preview mein auto kaam karta hai.</p></div>';
+        view.innerHTML = '<div class="empty-box"><div class="em-icon">🏆</div><h3>Leaderboard Server Set Karein</h3><p>Rank dikhane ke liye ek chhota server chahiye jo <code>/api/leaderboard</code> serve kare.</p><button class="btn-outline-sm" style="margin-top:12px;" onclick="closeTestLeaderboard()">← Wapas</button></div>';
       }
+    }
+
+    function closeTestLeaderboard() {
+      selectedLbTest = null;
+      loadLeaderboard();
     }
 
     function renderLeaderboardTab(container) {
