@@ -4,9 +4,11 @@
     "tagline": "Exam-Wise & Subject-Wise Smart Practice",
     "announcement": "How are you",
     "telegramChannelUrl": "https://t.me/Testphile",
+    "channelUsername": "Testphile",
+    "requireChannelJoin": false,
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T07:57:28.530Z",
+  "updatedAt": "2026-12-01T09:43:55.716Z",
   "exams": [
     {
       "id": "CTET",
