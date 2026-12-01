@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:03:27.025Z",
+  "updatedAt": "2026-12-01T13:03:32.392Z",
   "exams": [
     {
       "id": "CTET",
@@ -162,12 +162,6 @@
               "addedAt": "2026-11-30"
             }
           ]
-        },
-        {
-          "id": "Subject_36174",
-          "title": "उत्तर प्रदेश परिदृश्य",
-          "icon": "📈",
-          "tests": []
         },
         {
           "id": "Subject_37092",
