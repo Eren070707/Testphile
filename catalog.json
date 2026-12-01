@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:03:54.110Z",
+  "updatedAt": "2026-12-01T13:04:03.557Z",
   "exams": [
     {
       "id": "CTET",
@@ -255,26 +255,6 @@
               "fileName": "yearly_international_2026_chapter_2.json",
               "path": "tests/CTET/Subject_42657/yearly_international_2026_chapter_2.json",
               "questions": "30 Qs",
-              "duration": "30 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_43331",
-          "title": "अंतरराष्ट्रीय परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_43331__yearly_international_2026_chapter_3.json",
-              "type": "smart-json",
-              "title": "अध्याय-3",
-              "fileName": "yearly_international_2026_chapter_3.json",
-              "path": "tests/CTET/Subject_43331/yearly_international_2026_chapter_3.json",
-              "questions": "31 Qs",
               "duration": "30 Min",
               "marks": "",
               "language": "Hindi / Eng",
