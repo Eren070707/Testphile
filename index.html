@@ -2549,7 +2549,8 @@
         totalSeconds: 0,
         timerId: null,
         solFilter: 'all',
-        qScale: 1
+        qScale: 1,
+        lbData: null           // per-test leaderboard for result screen
       };
       document.getElementById('cbtOverlay').classList.add('open');
       syncTelegramBackButton();
@@ -2879,6 +2880,8 @@
               <div style="font-size:13px;">Accuracy: <b>${accuracy}%</b> • Correct: <b>${correct}</b> • Wrong: <b>${wrong}</b> • Skipped: <b>${skipped}</b></div>
             </div>
 
+            ${renderCbtLeaderboardPanel()}
+
             <div style="display:flex;gap:8px;margin-bottom:14px;">
               <button class="btn-block" onclick="CBT.stage='setup';renderCbtOverlay();">🔄 Re-attempt / Practice Mode</button>
             </div>
@@ -3009,9 +3012,61 @@
       const acc = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
 
       recordCompletedScore(CBT.testMeta.id, score, maxScore, acc);
+      submitTestLeaderboardScore(CBT.testMeta.id, CBT.testMeta.title, score, acc);
       CBT.stage = 'result';
       renderCbtOverlay();
       document.getElementById('cbtOverlay').scrollTo(0, 0);
+      loadCbtLeaderboard();
+    }
+
+    async function loadCbtLeaderboard() {
+      if (!CBT || !CBT.testMeta) return;
+      try {
+        const res = await fetch(getApiBase() + '/api/leaderboard?testId=' + encodeURIComponent(CBT.testMeta.id) + '&t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        CBT.lbData = (data.entries || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
+        renderCbtOverlay();
+      } catch (e) {}
+    }
+
+    function renderCbtLeaderboardPanel() {
+      const lb = CBT && CBT.lbData;
+      if (!lb || lb.length === 0) return '';
+      const myRankIdx = lb.findIndex((e) => e.userId === currentUserScope);
+      const myRank = myRankIdx >= 0 ? myRankIdx + 1 : null;
+      const myEntry = myRankIdx >= 0 ? lb[myRankIdx] : null;
+      const medals = ['🥇', '🥈', '🥉'];
+      const top3 = lb.slice(0, 3);
+      const podium = top3.map((e, i) => `
+        <div class="lb-podium rank${i + 1}">
+          <div class="medal">${medals[i]}</div>
+          <div class="lb-name">${escapeHtml(e.name || 'Student')}</div>
+          <div class="lb-score">${e.score}</div>
+        </div>`).join('');
+      const restRows = lb.slice(3).map((e, i) => {
+        const rank = i + 4;
+        const me = (e.userId === currentUserScope);
+        const initial = (e.name || 'S').trim().charAt(0).toUpperCase();
+        return `
+          <div class="lb-row ${me ? 'me' : ''}">
+            <div class="lb-rank">${rank}</div>
+            <div class="lb-avatar">${escapeHtml(initial)}</div>
+            <div class="lb-info"><div class="lb-n">${escapeHtml(e.name || 'Student')}${me ? ' (You)' : ''}</div></div>
+            <div class="lb-marks"><b>${e.score}</b><span>marks</span></div>
+          </div>`;
+      }).join('');
+      return `
+        <div class="admin-card" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="font-size:14px;">🏆 Chapter Leaderboard</strong>
+            <span style="font-size:11.5px;color:var(--muted);">${lb.length} aspirants</span>
+          </div>
+          ${myRank ? `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);margin-bottom:10px;">⭐ Aapka Rank Is Chapter Mein: <b>#${myRank}</b> • ${myEntry.score} marks</div>` : `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);margin-bottom:10px;">Aapka score leaderboard mein save ho raha hai...</div>`}
+          ${top3.length ? `<div class="lb-top3">${podium}</div>` : ''}
+          ${restRows ? `<div class="lb-list" style="margin-top:10px;">${restRows}</div>` : ''}
+        </div>
+      `;
     }
 
     // =========================================================================
