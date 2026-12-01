@@ -6,8 +6,38 @@
     "telegramChannelUrl": "https://t.me/Testphile",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-11-30T23:24:18.586Z",
+  "updatedAt": "2026-12-01T00:19:51.458Z",
   "exams": [
+    {
+      "id": "Xxxxx",
+      "title": "Xxxxx",
+      "category": "Competitive Exam",
+      "icon": "📚",
+      "color": "#2563eb",
+      "description": "Xxxxx Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "Science",
+          "title": "Science",
+          "icon": "📘",
+          "tests": [
+            {
+              "id": "Xxxxx__Science__science_mocktest_100_qs.json",
+              "type": "smart-json",
+              "title": "Science Mocktest 100 Qs",
+              "fileName": "science_mocktest_100_qs.json",
+              "path": "tests/Xxxxx/Science/science_mocktest_100_qs.json",
+              "questions": "100 Qs",
+              "duration": "100 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "CTET",
       "title": "CTET",
