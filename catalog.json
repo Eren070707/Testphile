@@ -6,51 +6,8 @@
     "telegramChannelUrl": "https://t.me/Testphile",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T00:53:29.058Z",
+  "updatedAt": "2026-12-01T07:47:00.012Z",
   "exams": [
-    {
-      "id": "Civil_engineering",
-      "title": "Civil engineering",
-      "category": "Competitive Exam",
-      "icon": "📚",
-      "color": "#2563eb",
-      "description": "Civil engineering Subject-wise & Chapter Tests",
-      "subjects": [
-        {
-          "id": "SSC_CGL",
-          "title": "SSC CGL",
-          "icon": "📘",
-          "tests": [
-            {
-              "id": "Civil_engineering__SSC_CGL__Surveying_Btsc_Ae_je_pyqs.html",
-              "type": "html",
-              "title": "Surveying BTSC AE JE PYQs",
-              "fileName": "Surveying_Btsc_Ae_je_pyqs.html",
-              "path": "tests/Civil_engineering/SSC_CGL/Surveying_Btsc_Ae_je_pyqs.html",
-              "questions": "",
-              "duration": "",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            },
-            {
-              "id": "Civil_engineering__SSC_CGL__super_tet_mock_10.json",
-              "type": "smart-json",
-              "title": "Super TET Mock -10",
-              "fileName": "super_tet_mock_10.json",
-              "path": "tests/Civil_engineering/SSC_CGL/super_tet_mock_10.json",
-              "questions": "120 Qs",
-              "duration": "120 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        }
-      ]
-    },
     {
       "id": "CTET",
       "title": "CTET",
