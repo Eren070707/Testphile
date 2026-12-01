@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T12:48:40.897Z",
+  "updatedAt": "2026-12-01T12:49:22.359Z",
   "exams": [
     {
       "id": "CTET",
@@ -662,12 +662,6 @@
               "addedAt": "2026-12-01"
             }
           ]
-        },
-        {
-          "id": "Subject_55827",
-          "title": "वर्ष, दिवस एवं सप्ताह",
-          "icon": "📈",
-          "tests": []
         }
       ]
     },
