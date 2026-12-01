@@ -728,6 +728,19 @@
     </div>
   </div>
 
+  <!-- Custom Confirm Modal (works in Telegram webview, unlike native confirm()) -->
+  <div id="confirmModal" style="display:none;position:fixed;inset:0;z-index:240;background:rgba(15,23,42,0.78);align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)closeConfirmModal()">
+    <div class="gate-card" style="max-width:380px;">
+      <div class="gate-emoji" id="confirmEmoji">❓</div>
+      <h2 id="confirmTitle" style="font-size:17px;">Confirm</h2>
+      <p id="confirmMsg" style="font-size:13px;line-height:1.5;margin-bottom:16px;"></p>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-outline-sm" style="flex:1;" onclick="closeConfirmModal()">Cancel</button>
+        <button class="btn-block" id="confirmOkBtn" style="flex:1;" onclick="runConfirmOk()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Question Palette Sheet -->
   <div class="palette-drawer" id="paletteDrawer" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="palette-sheet">
@@ -2515,6 +2528,29 @@
       const ov = document.getElementById('channelGateOverlay');
       if (ov) ov.classList.remove('open');
     }
+
+    let _confirmCallback = null;
+    function customConfirm(message, title, onConfirm, emoji) {
+      try {
+        document.getElementById('confirmMsg').textContent = message || '';
+        document.getElementById('confirmTitle').textContent = title || 'Confirm';
+        document.getElementById('confirmEmoji').textContent = emoji || '❓';
+        _confirmCallback = onConfirm || null;
+        document.getElementById('confirmModal').style.display = 'flex';
+        return true;
+      } catch (e) { return false; }
+    }
+    function closeConfirmModal() {
+      try {
+        document.getElementById('confirmModal').style.display = 'none';
+      } catch (e) {}
+    }
+    function runConfirmOk() {
+      const cb = _confirmCallback;
+      _confirmCallback = null;
+      closeConfirmModal();
+      if (typeof cb === 'function') cb();
+    }
     function recheckChannelMembership() {
       showToast('🔄 Membership check ho raha hai...');
       checkChannelMembership();
@@ -2992,8 +3028,12 @@
       if (!CBT) return;
       const total = CBT.payload.questions.length;
       const ansCount = Object.keys(CBT.ans).length;
-      if (confirm(`Aapne ${total} mein se ${ansCount} sawal attempt kiye hain.\nTest Submit karein?`)) {
-        finishCbtSession();
+      const doSubmit = () => finishCbtSession();
+      const msg = `Aapne ${total} mein se ${ansCount} sawal attempt kiye hain. Test Submit karein?`;
+      // Use custom confirm modal (native confirm() doesn't work in Telegram webview)
+      if (!customConfirm(msg, 'Test Submit Karein?', doSubmit, '✅')) {
+        // Fallback to native confirm if custom modal failed
+        if (confirm(msg)) doSubmit();
       }
     }
 
