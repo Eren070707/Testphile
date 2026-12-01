@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#2563eb" />
-  <title>Lakshya Test Series — Smart Practice Mini App</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Testphile — Smart Mock & NCERT Practice Arena</title>
   <link rel="manifest" href="./manifest.json" />
   <script>
     // 0ms Instant Telegram Mini App Ready & Expand!
@@ -30,17 +30,20 @@
   </script>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f4f5fb;
       --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --surface-3: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --primary-border: #bfdbfe;
+      --surface-2: #f3f3fb;
+      --surface-3: #e8e9f6;
+      --surface-glass: rgba(255, 255, 255, 0.74);
+      --text: #15162b;
+      --muted: #6c6f8d;
+      --border: #e7e8f4;
+      --primary: #4f46e5;
+      --primary-2: #7c3aed;
+      --primary-3: #0ea5e9;
+      --primary-hover: #4338ca;
+      --primary-soft: #eeeaff;
+      --primary-border: #c9c5ff;
       --green: #16a34a;
       --green-soft: #dcfce7;
       --amber: #d97706;
@@ -49,36 +52,39 @@
       --red-soft: #fee2e2;
       --purple: #7c3aed;
       --purple-soft: #ede9fe;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(24, 22, 60, 0.06);
+      --shadow-md: 0 10px 30px rgba(24, 22, 60, 0.10);
+      --radius-lg: 20px;
+      --radius-md: 14px;
       --nav-height: 66px;
       --q-scale: 1;
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #151f32;
-      --surface-2: #1e293b;
-      --surface-3: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #263349;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.15);
-      --primary-border: rgba(59, 130, 246, 0.35);
+      --bg: #070812;
+      --surface: #12131f;
+      --surface-2: #191b2b;
+      --surface-3: #262a3f;
+      --surface-glass: rgba(18, 19, 31, 0.72);
+      --text: #f3f4fb;
+      --muted: #9aa0bf;
+      --border: #23263a;
+      --primary: #818cf8;
+      --primary-2: #a855f7;
+      --primary-3: #38bdf8;
+      --primary-hover: #a5b0ff;
+      --primary-soft: rgba(124, 116, 237, 0.18);
+      --primary-border: rgba(124, 116, 237, 0.42);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.16);
+      --green-soft: rgba(34, 197, 94, 0.18);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-soft: rgba(245, 158, 11, 0.18);
       --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.16);
+      --red-soft: rgba(239, 68, 68, 0.18);
       --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.16);
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --purple-soft: rgba(167, 139, 250, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -508,16 +514,146 @@
       opacity: 0; pointer-events: none; transition: all 0.22s; z-index: 250; max-width: 92vw; text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* ===================== TESTPHILE SIGNATURE THEME ===================== */
+    html, body { background: transparent; }
+    body { color: var(--text); }
+
+    /* Aurora background mesh */
+    .app-aurora {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+      background:
+        radial-gradient(58% 48% at 12% 6%, rgba(79,70,229,0.20), transparent 60%),
+        radial-gradient(52% 44% at 90% 10%, rgba(124,58,237,0.18), transparent 60%),
+        radial-gradient(60% 54% at 78% 96%, rgba(14,165,233,0.16), transparent 60%),
+        var(--bg);
+    }
+    [data-theme="dark"] .app-aurora {
+      background:
+        radial-gradient(58% 48% at 12% 6%, rgba(124,116,237,0.32), transparent 60%),
+        radial-gradient(52% 44% at 90% 10%, rgba(168,85,247,0.26), transparent 60%),
+        radial-gradient(60% 54% at 78% 96%, rgba(56,189,248,0.22), transparent 60%),
+        var(--bg);
+    }
+
+    /* Frosted glass sticky header */
+    .top-header {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 22px rgba(24, 22, 60, 0.06);
+    }
+    .app-logo {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #0ea5e9);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.38);
+    }
+    .app-logo svg { width: 26px; height: 26px; display: block; }
+    .brand-titles h1 {
+      background: linear-gradient(90deg, var(--primary), var(--primary-2) 55%, var(--primary-3));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    /* Hero Bento */
+    .tp-hero {
+      position: relative; overflow: hidden; border-radius: 24px; padding: 20px 18px 18px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 52%, #0ea5e9 100%);
+      color: #fff; box-shadow: 0 18px 44px rgba(79, 70, 229, 0.34); margin-bottom: 16px;
+    }
+    [data-theme="dark"] .tp-hero { box-shadow: 0 18px 46px rgba(124, 58, 237, 0.42); }
+    .tp-hero-glow {
+      position: absolute; width: 240px; height: 240px; right: -70px; top: -90px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.35), transparent 65%); pointer-events: none;
+    }
+    .tp-hero-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; }
+    .tp-hero-brand { display: flex; align-items: center; gap: 9px; }
+    .tp-crest-mini {
+      width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 21px; color: #fff;
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.25);
+    }
+    .tp-badge-arena {
+      font-size: 10.5px; font-weight: 900; letter-spacing: 1.2px; padding: 4px 9px; border-radius: 999px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.34); color: #fff;
+    }
+    .tp-tg-chip {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #fff;
+      text-decoration: none; background: rgba(0,0,0,0.18); border: 1px solid rgba(255,255,255,0.28);
+      padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .tp-hero-title { position: relative; font-size: 22px; font-weight: 800; margin: 16px 0 4px; line-height: 1.2; }
+    .tp-hero-sub { position: relative; font-size: 13px; color: rgba(255,255,255,0.86); font-weight: 500; }
+    .tp-announce {
+      position: relative; margin-top: 13px; display: flex; align-items: flex-start; gap: 8px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.26);
+      border-radius: 12px; padding: 9px 11px; font-size: 12.5px; line-height: 1.4; color: #fff;
+    }
+    .tp-announce-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; margin-top: 5px; flex-shrink: 0; box-shadow: 0 0 0 4px rgba(255,255,255,0.25); }
+
+    /* Bento quick-stats */
+    .quick-stats { gap: 11px; }
+    .qstat-card {
+      border: 1px solid var(--border); border-radius: 16px; padding: 13px 10px;
+      background: var(--surface); box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .qstat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .qstat-card b { font-size: 19px; background: linear-gradient(90deg, var(--primary), var(--primary-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Card polish */
+    .notice-banner { background: linear-gradient(135deg, #4f46e5, #0ea5e9); box-shadow: 0 8px 22px rgba(79,70,229,0.24); }
+    .exam-card { border-radius: var(--radius-lg); transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s; }
+    .exam-card:hover { border-color: var(--primary); box-shadow: 0 14px 34px rgba(79,70,229,0.16); transform: translateY(-3px); }
+    .exam-icon-box { background: linear-gradient(135deg, var(--primary-soft), var(--purple-soft)); }
+    .progress-bar-fill { background: linear-gradient(90deg, #4f46e5, #7c3aed 50%, #0ea5e9); }
+    .subject-card { border-radius: 16px; transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s; }
+    .subject-card:hover { border-color: var(--primary); transform: translateX(4px); box-shadow: var(--shadow-md); }
+    .test-card { border-radius: 18px; transition: transform 0.16s, box-shadow 0.16s; }
+    .test-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .start-btn { background: linear-gradient(135deg, #4f46e5, #7c3aed); box-shadow: 0 6px 18px rgba(79,70,229,0.34); }
+    .start-btn:active { transform: scale(0.96); }
+    .btn-block { background: linear-gradient(135deg, #4f46e5, #7c3aed); box-shadow: 0 8px 22px rgba(79,70,229,0.32); }
+    .btn-block:active { transform: scale(0.99); }
+    .chip.active { background: linear-gradient(135deg, #4f46e5, #7c3aed); border-color: transparent; }
+
+    /* Floating frosted pill bottom nav */
+    .bottom-nav {
+      left: 50%; right: auto; transform: translateX(-50%);
+      width: min(94%, 520px); height: 60px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(24, 22, 60, 0.20);
+      padding-bottom: 0;
+    }
+    .nav-item { border-radius: 14px; transition: background 0.15s, color 0.15s; }
+    .nav-item.active { color: var(--primary); background: var(--primary-soft); }
+    body { padding-bottom: calc(var(--nav-height) + 28px); }
+    .toast { bottom: 86px; background: #15162b; }
+
   </style>
 </head>
 <body>
 
+  <div class="app-aurora" aria-hidden="true"></div>
+
   <div class="app-shell">
     <header class="top-header">
       <div class="brand-left">
-        <div class="app-logo" id="logoTapTarget" title="Tap 5 times for Secret Admin Access">🎯</div>
+        <div class="app-logo" id="logoTapTarget" title="Tap 5 times for Secret Admin Access">
+          <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><linearGradient id="tpHeaderCrest" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4f46e5"/><stop offset="0.55" stop-color="#7c3aed"/><stop offset="1" stop-color="#0ea5e9"/>
+            </linearGradient></defs>
+            <rect x="3" y="3" width="42" height="42" rx="13" fill="url(#tpHeaderCrest)"/>
+            <path d="M16 16h16M24 16v18" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/>
+            <circle cx="34.5" cy="13.5" r="3" fill="#fff"/>
+          </svg>
+        </div>
         <div class="brand-titles">
-          <h1 id="headerAppName">Lakshya Test Series</h1>
+          <h1 id="headerAppName">Testphile</h1>
           <p id="headerGreeting">Namaste, Aspirant 👋</p>
         </div>
       </div>
@@ -1491,7 +1627,7 @@
     async function loadCatalog() {
       // 1. Instant 0ms First Paint from cached live catalog (if student opened before)
       try {
-        const cachedLive = JSON.parse(localStorage.getItem(LS_LIVE_CATALOG_CACHE) || 'null');
+        const cachedLive = sanitizeCatalog(JSON.parse(localStorage.getItem(LS_LIVE_CATALOG_CACHE) || 'null'));
         if (cachedLive && Array.isArray(cachedLive.exams) && cachedLive.exams.length > 0) {
           catalog = cachedLive;
           applyCatalogBranding();
@@ -1511,7 +1647,7 @@
       // 2. Fetch live catalog.json with fast timeout + raw.githubusercontent.com fallback
       try {
         const res = await fetchWithTimeout(`./catalog.json?t=${Date.now()}`, { cache: 'no-store' }, 4500);
-        if (res.ok) localCat = await res.json();
+        if (res.ok) localCat = sanitizeCatalog(await res.json());
       } catch {}
 
       if (!localCat && isHostedOnGitHubPages()) {
@@ -1528,7 +1664,7 @@
       if (backendMode === 'github') {
         try {
           const rawGhCat = await githubFetchFileText('catalog.json');
-          if (rawGhCat) ghCat = JSON.parse(rawGhCat);
+          if (rawGhCat) ghCat = sanitizeCatalog(JSON.parse(rawGhCat));
         } catch {}
       }
 
@@ -1539,6 +1675,7 @@
       } else if (localCat) {
         catalog = localCat;
       }
+      catalog = sanitizeCatalog(catalog);
 
       // Save fresh live catalog to cache for 0ms next open & clean up old demo catalog
       try {
@@ -1550,6 +1687,28 @@
 
       applyCatalogBranding();
       render();
+    }
+
+    function sanitizeCatalog(cat) {
+      if (!cat || typeof cat !== 'object') return cat;
+      if (Array.isArray(cat.exams)) {
+        const DUMMY_IDS = ['Bihar_SSC_Inter_Level', 'Railway_NTPC_2027'];
+        cat.exams = cat.exams.filter((e) => {
+          if (!e) return false;
+          if (DUMMY_IDS.indexOf(e.id) !== -1) return false;
+          const name = ((e.title || e.name || '') + ' ' + (e.id || '')).toLowerCase();
+          if (name.indexOf('lakshya') !== -1) return false;
+          if (e.subjects) e.subjects = e.subjects.filter((sub) => {
+            if (!sub) return false;
+            if (sub.tests) sub.tests = sub.tests.filter((t) => t && DUMMY_IDS.indexOf(t.id) === -1 && !(t.path && DUMMY_IDS.some((d) => (t.path || '').indexOf(d) !== -1)));
+            return true;
+          });
+          return true;
+        });
+      }
+      cat.appSettings = cat.appSettings || {};
+      if (/lakshya/i.test(cat.appSettings.appName || '')) cat.appSettings.appName = 'Testphile';
+      return cat;
     }
 
     function applyCatalogBranding() {
@@ -1740,6 +1899,19 @@
 
       container.innerHTML = `
         ${announcement ? `<div class="notice-banner">${escapeHtml(announcement)}</div>` : ''}
+        <div class="tp-hero">
+          <div class="tp-hero-glow"></div>
+          <div class="tp-hero-row">
+            <div class="tp-hero-brand">
+              <span class="tp-crest-mini">T</span>
+              <span class="tp-badge-arena">ARENA</span>
+            </div>
+            <a class="tp-tg-chip" href="https://t.me/Testphile" target="_blank" onclick="if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink)Telegram.WebApp.openLink('https://t.me/Testphile');return false;">@Testphile · Join</a>
+          </div>
+          <h2 class="tp-hero-title">Namaste, Aspirant 👋</h2>
+          <p class="tp-hero-sub">Testphile — Smart Mock &amp; NCERT Practice Arena</p>
+          ${announcement ? `<div class="tp-announce"><span class="tp-announce-dot"></span>${escapeHtml(announcement)}</div>` : ''}
+        </div>
 
         <div class="quick-stats">
           <div class="qstat-card">
@@ -2682,7 +2854,7 @@
             <div class="inline-create-box">
               <div class="form-row">
                 <label class="form-label">Naye Exam Folder Ka Naam *</label>
-                <input type="text" class="form-control" placeholder="e.g. BPSC TRE 4.0, NCERT Series, Bihar SSC" value="${escapeHtml(window._draftExamTitle || '')}" oninput="window._draftExamTitle=this.value" />
+                <input type="text" class="form-control" placeholder="e.g. CTET, BPSC, SSC, NCERT Series" value="${escapeHtml(window._draftExamTitle || '')}" oninput="window._draftExamTitle=this.value" />
               </div>
               <div class="form-row" style="margin-bottom:6px;">
                 <label class="form-label">Category Badge</label>
@@ -3248,6 +3420,7 @@
 
       if (btn) btn.disabled = true;
       try {
+        await githubDeleteDummyFolders();
         // IMPORTANT: Never include .github/workflows/* here because GitHub Fine-Grained Tokens
         // without special "Workflows: Write" scope reject .github/workflows/* with:
         // "Resource not accessible by personal access token"!
@@ -3269,11 +3442,13 @@
         try {
           const existingGhCatStr = await githubFetchFileText('catalog.json');
           if (existingGhCatStr) {
-            const ghCatObj = JSON.parse(existingGhCatStr);
+            const ghCatObj = sanitizeCatalog(JSON.parse(existingGhCatStr));
             ghCatObj.appSettings = ghCatObj.appSettings || {};
             ghCatObj.appSettings.hideAdminTab = true;
+            ghCatObj.appSettings.appName = 'Testphile';
             batch.push({ path: 'catalog.json', contentBase64: utf8ToBase64(JSON.stringify(ghCatObj, null, 2) + '\n'), label: 'catalog.json (Admin Lock)' });
           } else {
+            catalog = sanitizeCatalog(catalog);
             catalog.appSettings = catalog.appSettings || {};
             catalog.appSettings.hideAdminTab = true;
             batch.push({ path: 'catalog.json', contentBase64: utf8ToBase64(JSON.stringify(catalog, null, 2) + '\n'), label: 'catalog.json' });
@@ -3618,6 +3793,25 @@
         headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ message, sha, branch: branch || 'main' })
       });
+    }
+
+    // One-click repo cleanup: delete legacy dummy folders from GitHub
+    async function githubDeleteDummyFolders() {
+      const { owner, repo, branch, token } = getGitHubConfig();
+      if (!owner || !repo || !token) return 0;
+      const DUMMY_PREFIXES = ['tests/Bihar_SSC_Inter_Level/', 'tests/Railway_NTPC_2027/'];
+      try {
+        const treeRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch || 'main')}?recursive=1`, {
+          headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` }, cache: 'no-store'
+        });
+        if (!treeRes.ok) return 0;
+        const treeData = await treeRes.json();
+        const toDelete = (treeData.tree || []).filter((n) => n.type === 'blob' && DUMMY_PREFIXES.some((p) => (n.path || '').indexOf(p) === 0));
+        for (const n of toDelete) {
+          try { await githubDeleteFile(n.path, 'Cleanup: remove legacy dummy test data'); } catch (e) {}
+        }
+        return toDelete.length;
+      } catch (e) { return 0; }
     }
 
     async function persistCatalog(commitMessage) {

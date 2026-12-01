@@ -1,24 +1,17 @@
 {
-  "name": "Lakshya Test Series — Smart Practice App",
-  "short_name": "Test Series",
-  "description": "Exam-wise & Subject-wise Live HTML Test Series App for Students",
+  "name": "Testphile — Smart Mock & NCERT Arena",
+  "short_name": "Testphile",
+  "description": "Exam-wise & Subject-wise Bilingual Smart Test Series by Testphile",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#2563eb",
+  "background_color": "#080c18",
+  "theme_color": "#4f46e5",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232563eb'/%3E%3Cpath d='M148 148h216v42H148zm0 86h156v42H148zm0 86h120v42H148z' fill='%23ffffff' opacity='.92'/%3E%3Ccircle cx='358' cy='336' r='62' fill='%2322c55e'/%3E%3Cpath d='M332 336l18 18 36-38' stroke='%23ffffff' stroke-width='16' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%234f46e5'/><stop offset='55%' stop-color='%237c3aed'/><stop offset='100%' stop-color='%2306b6d4'/></linearGradient></defs><rect width='120' height='120' rx='28' fill='url(%23g)'/><path d='M30 38h60v12H66v38H54V50H30V38z' fill='%23fff'/><circle cx='84' cy='76' r='10' fill='%2338bdf8'/></svg>",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232563eb'/%3E%3Cpath d='M148 148h216v42H148zm0 86h156v42H148zm0 86h120v42H148z' fill='%23ffffff' opacity='.92'/%3E%3Ccircle cx='358' cy='336' r='62' fill='%2322c55e'/%3E%3Cpath d='M332 336l18 18 36-38' stroke='%23ffffff' stroke-width='16' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
     }
   ]
 }
