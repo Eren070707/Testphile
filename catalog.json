@@ -6,9 +6,10 @@
     "telegramChannelUrl": "https://t.me/Testphile",
     "channelUsername": "Testphile",
     "requireChannelJoin": true,
+    "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T10:28:52.662Z",
+  "updatedAt": "2026-12-01T11:24:15.345Z",
   "exams": [
     {
       "id": "CTET",
