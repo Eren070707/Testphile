@@ -632,6 +632,33 @@
     .nav-item.active { color: var(--primary); background: var(--primary-soft); }
     body { padding-bottom: calc(var(--nav-height) + 28px); }
     .toast { bottom: 86px; background: #15162b; }
+    /* Leaderboard + Channel Gate */
+    .lb-top3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .lb-podium { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 6px; text-align: center; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+    .lb-podium.rank1 { background: linear-gradient(160deg, #fff7e6, #ffe9b8); border-color: #f5c451; }
+    [data-theme="dark"] .lb-podium.rank1 { background: linear-gradient(160deg, #2a2410, #3a2f12); border-color: #b9892f; }
+    .lb-podium .medal { font-size: 26px; }
+    .lb-podium .lb-name { font-size: 12.5px; font-weight: 800; margin: 4px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-podium .lb-score { font-size: 14px; font-weight: 900; background: linear-gradient(90deg, var(--primary), var(--primary-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lb-list { display: flex; flex-direction: column; gap: 8px; }
+    .lb-row { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 11px 13px; box-shadow: var(--shadow-sm); }
+    .lb-row.me { border-color: var(--primary); background: var(--primary-soft); }
+    .lb-rank { width: 30px; text-align: center; font-weight: 900; font-size: 15px; color: var(--muted); flex-shrink: 0; }
+    .lb-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-2)); flex-shrink: 0; }
+    .lb-info { flex: 1; min-width: 0; }
+    .lb-info .lb-n { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-info .lb-s { font-size: 11.5px; color: var(--muted); }
+    .lb-marks { text-align: right; flex-shrink: 0; }
+    .lb-marks b { font-size: 15px; font-weight: 900; }
+    .lb-marks span { display: block; font-size: 10.5px; color: var(--muted); }
+
+    .gate-overlay { position: fixed; inset: 0; z-index: 200; background: var(--surface-glass); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); display: none; align-items: center; justify-content: center; padding: 22px; }
+    .gate-overlay.open { display: flex; }
+    .gate-card { max-width: 420px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px 22px; text-align: center; box-shadow: var(--shadow-md); }
+    .gate-card .gate-emoji { font-size: 46px; }
+    .gate-card h2 { font-size: 19px; font-weight: 900; margin: 10px 0 6px; }
+    .gate-card p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+
 
   </style>
 </head>
@@ -682,6 +709,17 @@
   <!-- Native Pro CBT Engine Overlay (For Extracted Allout / Testphile HTML Data!) -->
   <div class="cbt-overlay" id="cbtOverlay"></div>
 
+  <!-- Channel Membership Gate -->
+  <div class="gate-overlay" id="channelGateOverlay">
+    <div class="gate-card">
+      <div class="gate-emoji">🔐</div>
+      <h2>Channel Join Kariye!</h2>
+      <p>Testphile ke mock tests attempt karne ke liye pehle humara official Telegram channel <b>@Testphile</b> join kariye. Sirf members hi test de sakte hain.</p>
+      <a id="gateChannelLink" href="https://t.me/Testphile" target="_blank" class="btn-block" style="text-decoration:none;display:inline-block;margin-bottom:10px;" onclick="if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink)Telegram.WebApp.openLink(this.href);return false;">🚀 Join @Testphile Channel</a>
+      <button class="btn-outline-sm" style="width:100%;padding:11px;" onclick="recheckChannelMembership()">✅ Mainey Join Kar Liya — Check Again</button>
+    </div>
+  </div>
+
   <!-- Question Palette Sheet -->
   <div class="palette-drawer" id="paletteDrawer" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="palette-sheet">
@@ -715,6 +753,10 @@
     <button class="nav-item" data-tab="progress" onclick="switchTab('progress')">
       <span class="nav-ic">📊</span>
       <span>Progress</span>
+    </button>
+    <button class="nav-item" data-tab="leaderboard" onclick="switchTab('leaderboard')">
+      <span class="nav-ic">🏆</span>
+      <span>Rank</span>
     </button>
     <button class="nav-item" data-tab="admin" id="adminNavBtn" style="display:none;" onclick="switchTab('admin')">
       <span class="nav-ic">⚡</span>
@@ -866,6 +908,8 @@
         appName: 'Testphile',
         tagline: 'Exam-Wise & Subject-Wise Smart Practice',
         telegramChannelUrl: '',
+        channelUsername: 'Testphile',
+        requireChannelJoin: false,
         announcement: '',
         hideAdminTab: true
       },
@@ -896,6 +940,7 @@
     let currentPlayingTest = null;
     let logoTapCount = 0;
     let logoTapTimer = null;
+    let channelGateBlocked = false;  // true => non-members cannot attempt tests
 
     // =========================================================================
     // STUDENT PROGRESS, QUESTION MISTAKE BANK & STREAK (100% PER-STUDENT!)
@@ -1687,6 +1732,7 @@
 
       applyCatalogBranding();
       render();
+      checkChannelMembership();
     }
 
     function sanitizeCatalog(cat) {
@@ -1765,6 +1811,7 @@
       else if (activeTab === 'saved') renderSavedTab(view);
       else if (activeTab === 'progress') renderProgressTab(view);
       else if (activeTab === 'admin') renderAdminTab(view);
+      else if (activeTab === 'leaderboard') renderLeaderboardTab(view);
     }
 
     // =========================================================================
@@ -2191,6 +2238,7 @@
     async function launchTest(testId) {
       const found = getAllTestsFlat().find((r) => r.test.id === testId);
       if (!found) return;
+      if (channelGateBlocked) { showChannelGate(); return; }
       currentPlayingTest = found.test;
 
       const p = getProgress();
@@ -2282,7 +2330,138 @@
       }
       saveProgress(p);
       updateStreak(true);
+      try { submitLeaderboardScore(); } catch (e) {}
     }
+
+    // =========================================================================
+    // LEADERBOARD (cross-student ranks) + CHANNEL MEMBERSHIP GATING
+    // =========================================================================
+    function getMyAggregateStats() {
+      const progress = getProgress();
+      let totalMarks = 0, sumAcc = 0, nAcc = 0, testsDone = 0;
+      (catalog.exams || []).forEach((exam) => {
+        (exam.subjects || []).forEach((sub) => {
+          (sub.tests || []).forEach((t) => {
+            const st = progress[t.id];
+            if (!st) return;
+            if (st.completed) testsDone++;
+            if (typeof st.bestScore === 'number') totalMarks += st.bestScore;
+            if (typeof st.accuracy === 'number') { sumAcc += st.accuracy; nAcc++; }
+          });
+        });
+      });
+      return { totalMarks: Math.round(totalMarks * 100) / 100, avgAcc: nAcc ? Math.round(sumAcc / nAcc) : 0, testsDone };
+    }
+
+    async function submitLeaderboardScore() {
+      try {
+        const stats = getMyAggregateStats();
+        if (stats.testsDone === 0) return;
+        const name = (currentTgUser && (currentTgUser.first_name || currentTgUser.username)) || 'Student';
+        const payload = {
+          userId: currentUserScope,
+          name: String(name).slice(0, 40),
+          score: stats.totalMarks,
+          accuracy: stats.avgAcc,
+          testsDone: stats.testsDone,
+          updatedAt: Date.now()
+        };
+        await fetch('./api/leaderboard', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    async function loadLeaderboard() {
+      const view = document.getElementById('mainView');
+      if (!view) return;
+      try {
+        const res = await fetch('./api/leaderboard?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('no-server');
+        const data = await res.json();
+        const entries = (data.entries || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0) || (b.accuracy || 0) - (a.accuracy || 0));
+        if (entries.length === 0) {
+          view.innerHTML = '<div class="empty-box"><div class="em-icon">🏆</div><h3>Leaderboard Jaldi Aayega</h3><p>Jab koi test complete karega, yahan rank dikhega. Pehle aap test attempt karein!</p></div>';
+          return;
+        }
+        const medals = ['🥇', '🥈', '🥉'];
+        const top3 = entries.slice(0, 3);
+        const podium = top3.map((e, i) => `
+          <div class="lb-podium rank${i + 1}">
+            <div class="medal">${medals[i]}</div>
+            <div class="lb-name">${escapeHtml(e.name || 'Student')}</div>
+            <div class="lb-score">${e.score}</div>
+            <div style="font-size:10.5px;color:var(--muted);">${e.testsDone || 0} tests</div>
+          </div>`).join('');
+        const rest = entries.slice(3).map((e, i) => {
+          const rank = i + 4;
+          const me = (e.userId === currentUserScope);
+          const initial = (e.name || 'S').trim().charAt(0).toUpperCase();
+          return `
+          <div class="lb-row ${me ? 'me' : ''}">
+            <div class="lb-rank">${rank}</div>
+            <div class="lb-avatar">${escapeHtml(initial)}</div>
+            <div class="lb-info">
+              <div class="lb-n">${escapeHtml(e.name || 'Student')}${me ? ' (You)' : ''}</div>
+              <div class="lb-s">${e.testsDone || 0} tests • ${e.accuracy || 0}% accuracy</div>
+            </div>
+            <div class="lb-marks"><b>${e.score}</b><span>marks</span></div>
+          </div>`;
+        }).join('');
+        const myStats = getMyAggregateStats();
+        const myRankIdx = entries.findIndex((e) => e.userId === currentUserScope);
+        const myRank = myRankIdx >= 0 ? myRankIdx + 1 : null;
+        view.innerHTML = `
+          <div class="section-head"><h2>🏆 Testphile Leaderboard</h2><span>${entries.length} aspirants</span></div>
+          ${myRank ? `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">⭐ Aapka Rank: <b>#${myRank}</b> • ${myStats.totalMarks} marks • ${myStats.testsDone} tests</div>` : `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">Test complete karke apna rank banayein! 🚀</div>`}
+          ${top3.length ? `<div class="lb-top3">${podium}</div>` : ''}
+          <div class="lb-list">${rest || '<div class="empty-box"><div class="em-icon">🎯</div><h3>Top 3 ke baad abhi koi nahi</h3><p>Aur test attempt karke aage badhein!</p></div>'}</div>
+        `;
+      } catch (e) {
+        view.innerHTML = '<div class="empty-box"><div class="em-icon">🏆</div><h3>Leaderboard Backend Chahiye</h3><p>Rank dikhane ke liye chhota sa server (ya serverless) chahiye jo <code>/api/leaderboard</code> serve kare. Local preview mein ye kaam karta hai. GitHub Pages par deploy karne ke liye ek chhota backend jodna hoga.</p></div>';
+      }
+    }
+
+    function renderLeaderboardTab(container) {
+      container.innerHTML = '<div class="empty-box"><div class="em-icon">⏳</div><h3>Leaderboard Load Ho Raha Hai...</h3></div>';
+      loadLeaderboard();
+    }
+
+    async function checkChannelMembership() {
+      try {
+        const s = catalog.appSettings || {};
+        if (!s.requireChannelJoin) { channelGateBlocked = false; hideChannelGate(); return; }
+        if (!currentTgUser || !currentTgUser.id) { channelGateBlocked = false; hideChannelGate(); return; }
+        const ch = (s.channelUsername || 'Testphile').replace(/^@/, '');
+        const res = await fetch(`./api/channel-member?user_id=${encodeURIComponent(currentTgUser.id)}&channel=${encodeURIComponent(ch)}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('no-server');
+        const data = await res.json();
+        if (data.configured === false) { channelGateBlocked = false; hideChannelGate(); return; }
+        if (data.isMember) { channelGateBlocked = false; hideChannelGate(); }
+        else { channelGateBlocked = true; showChannelGate(ch); }
+      } catch (e) { channelGateBlocked = false; hideChannelGate(); }
+    }
+
+    function showChannelGate(channel) {
+      const ov = document.getElementById('channelGateOverlay');
+      if (!ov) return;
+      const ch = channel || (catalog.appSettings && catalog.appSettings.channelUsername) || 'Testphile';
+      const link = 'https://t.me/' + String(ch).replace(/^@/, '');
+      const urlEl = ov.querySelector('#gateChannelLink');
+      if (urlEl) urlEl.href = link;
+      ov.classList.add('open');
+    }
+    function hideChannelGate() {
+      const ov = document.getElementById('channelGateOverlay');
+      if (ov) ov.classList.remove('open');
+    }
+    function recheckChannelMembership() {
+      showToast('🔄 Membership check ho raha hai...');
+      checkChannelMembership();
+    }
+
 
     // =========================================================================
     // NATIVE PRO CBT ENGINE (Exam Mode + Practice Mode + Bilingual + Rich Markup!)
@@ -2530,7 +2709,8 @@
               <button class="${CBT.lang === 'both' ? 'active' : ''}" onclick="setCbtLang('both')">Both</button>
             </div>
             <div style="display:flex;gap:5px;">
-              <button class="cbt-btn" style="padding:6px 8px;" onclick="changeCbtFont(0.1)" title="Font Size">A+</button>
+              <button class="cbt-btn" style="padding:6px 10px;font-size:13px;" onclick="changeCbtFont(-0.1)" title="Font Size Chhota (A-)">A−</button>
+              <button class="cbt-btn" style="padding:6px 8px;" onclick="changeCbtFont(0.1)" title="Font Size Bada (A+)">A+</button>
               <button class="cbt-btn" style="padding:6px 9px;" onclick="openCbtPalette()">⊞ ${answeredCount}/${qs.length}</button>
               <button class="cbt-btn sub" style="padding:6px 11px;" onclick="confirmFinishCbt()">Submit</button>
             </div>
@@ -3181,6 +3361,14 @@
             <label class="form-label">Telegram Channel Link (Optional)</label>
             <input type="text" class="form-control" id="setTgUrl" placeholder="https://t.me/yourchannel" value="${escapeHtml(s.telegramChannelUrl || '')}" />
           </div>
+          <div class="form-row">
+            <label class="form-label">Channel Username (gating ke liye, bina @)</label>
+            <input type="text" class="form-control" id="setChannelUsername" placeholder="Testphile" value="${escapeHtml(s.channelUsername || '')}" />
+          </div>
+          <label style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin:4px 0 12px;cursor:pointer;">
+            <input type="checkbox" id="setRequireChannel" ${s.requireChannelJoin ? 'checked' : ''} style="width:18px;height:18px;" />
+            🔒 Sirf channel join karne wale hi test attempt karein (Membership Gating)
+          </label>
           <div style="background:var(--green-soft);color:var(--green);padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:12px;line-height:1.45;">
             🔒 <b>Admin Security Lock Permanent ON Hai:</b> Students ko Admin Panel kabhi nahi dikhta aur na hi koi bina aapke GitHub Owner Token ke HTML upload kar sakta hai. (Aap apne phone mein 🎯 Logo 5 baar tap karke Admin khol sakte hain).
           </div>
@@ -3221,6 +3409,8 @@
         tagline: 'Exam-Wise & Subject-Wise Smart Practice',
         announcement: document.getElementById('setAnnouncement').value.trim(),
         telegramChannelUrl: document.getElementById('setTgUrl').value.trim(),
+        channelUsername: (document.getElementById('setChannelUsername').value.trim() || 'Testphile').replace(/^@/, ''),
+        requireChannelJoin: !!document.getElementById('setRequireChannel').checked,
         hideAdminTab: true
       };
       await persistCatalog('Update app settings');
