@@ -3009,16 +3009,8 @@
     }
 
     function openOwnerLoginModal() {
-      const gh = getGitHubConfig();
-      let guessOwner = gh.owner || '';
-      let guessRepo = gh.repo || '';
-      if (!guessOwner && location.hostname.endsWith('.github.io')) {
-        guessOwner = location.hostname.replace(/\.github\.io$/i, '');
-        const pSegs = location.pathname.split('/').filter(Boolean);
-        if (pSegs.length > 0) guessRepo = pSegs[0];
-      }
-      document.getElementById('modalGhOwner').value = guessOwner;
-      document.getElementById('modalGhRepo').value = guessRepo;
+      document.getElementById('modalGhOwner').value = '';
+      document.getElementById('modalGhRepo').value = '';
       document.getElementById('modalGhToken').value = '';
       document.getElementById('modalGhMsg').textContent = '';
       document.getElementById('ownerLoginModal').style.display = 'flex';
