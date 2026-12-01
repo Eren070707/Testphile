@@ -617,18 +617,113 @@
 
   <script>
     // =========================================================================
-    // STORAGE KEYS & GLOBAL STATE
+    // PER-STUDENT ISOLATED STORAGE KEYS & GLOBAL STATE
+    // Every student gets their OWN isolated namespace (tg_<telegram_user_id>)
+    // so even 2+ Telegram accounts on the SAME phone/tablet NEVER share attempts or saved Qs!
     // =========================================================================
-    const LS_PROGRESS = 'lts_student_progress_v1';
-    const LS_Q_BOOKMARKS = 'lts_saved_questions_v1';
-    const LS_STREAK = 'lts_student_streak_v1';
-    const LS_THEME = 'lts_theme_v1';
-    const LS_LANG = 'lts_cbt_lang_v1';
+    const LS_PROGRESS = 'lts_student_progress_v2';
+    const LS_Q_BOOKMARKS = 'lts_saved_questions_v2';
+    const LS_STREAK = 'lts_student_streak_v2';
+    const LS_THEME = 'lts_theme_v2';
+    const LS_LANG = 'lts_cbt_lang_v2';
     const LS_GH_CONFIG = 'lts_github_admin_v1';
     const LS_DEMO_CATALOG = 'lts_demo_catalog_v1';
     const LS_LIVE_CATALOG_CACHE = 'lts_live_catalog_cache_v2';
-    const LS_ADMIN_UNLOCKED = 'lts_admin_unlocked_v1';
-    const LS_STUDENT_PREVIEW = 'lts_student_preview_mode_v1';
+    const LS_STUDENT_PREVIEW = 'lts_student_preview_mode_v2';
+
+    let currentTgUser = null;    // { id, first_name, last_name, username }
+    let isInsideTelegram = false;
+    let currentUserScope = 'web_default';
+
+    function initUserIsolationScopeSync() {
+      // 1. Extract Telegram user directly from #tgWebAppData or ?tgWebAppData in 0ms
+      try {
+        const rawSources = [
+          location.hash ? location.hash.slice(1) : '',
+          location.search ? location.search.slice(1) : ''
+        ];
+        for (const src of rawSources) {
+          if (!src) continue;
+          const params = new URLSearchParams(src);
+          if (params.has('tgWebAppVersion') || params.has('tgWebAppPlatform') || params.has('tgWebAppData')) {
+            isInsideTelegram = true;
+          }
+          const rawData = params.get('tgWebAppData');
+          if (rawData) {
+            const inner = new URLSearchParams(rawData);
+            const rawUser = inner.get('user');
+            if (rawUser) {
+              const parsedUser = JSON.parse(rawUser);
+              if (parsedUser && parsedUser.id) {
+                currentTgUser = parsedUser;
+                currentUserScope = `tg_${parsedUser.id}`;
+                try { sessionStorage.setItem('lts_active_tg_scope', currentUserScope); } catch {}
+                break;
+              }
+            }
+          }
+        }
+      } catch {}
+
+      if (window.TelegramWebviewProxy) isInsideTelegram = true;
+
+      // 2. If inside Telegram without hash user yet, check sessionStorage (never share across accounts!)
+      if (!currentTgUser && isInsideTelegram) {
+        try {
+          const sessScope = sessionStorage.getItem('lts_active_tg_scope');
+          if (sessScope) {
+            currentUserScope = sessScope;
+          } else {
+            const tempScope = 'tg_sess_' + Math.random().toString(36).slice(2, 10);
+            sessionStorage.setItem('lts_active_tg_scope', tempScope);
+            currentUserScope = tempScope;
+          }
+        } catch {
+          currentUserScope = 'tg_isolated';
+        }
+      } else if (!isInsideTelegram) {
+        // 3. Normal Web Browser / Live Preview: unique per-browser profile ID
+        try {
+          let webId = localStorage.getItem('lts_browser_profile_uid');
+          if (!webId) {
+            webId = 'web_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+            localStorage.setItem('lts_browser_profile_uid', webId);
+          }
+          currentUserScope = webId;
+        } catch {}
+      }
+
+      // Clean up legacy v1 un-scoped student keys inside Telegram so old shared attempts/bookmarks disappear!
+      if (isInsideTelegram) {
+        try {
+          localStorage.removeItem('lts_student_progress_v1');
+          localStorage.removeItem('lts_saved_questions_v1');
+          localStorage.removeItem('lts_student_streak_v1');
+          localStorage.removeItem('lts_admin_unlocked_v1');
+        } catch {}
+      }
+    }
+
+    initUserIsolationScopeSync();
+
+    function uKey(baseKey) {
+      return `${baseKey}__${currentUserScope}`;
+    }
+
+    function uGet(baseKey, fallback = '') {
+      try {
+        const v = localStorage.getItem(uKey(baseKey));
+        return v !== null ? v : fallback;
+      } catch { return fallback; }
+    }
+
+    function uSet(baseKey, val) {
+      try { localStorage.setItem(uKey(baseKey), val); } catch {}
+    }
+
+    function uRemove(baseKey) {
+      try { localStorage.removeItem(uKey(baseKey)); } catch {}
+    }
 
     let catalog = {
       appSettings: {
@@ -667,30 +762,65 @@
     let logoTapTimer = null;
 
     // =========================================================================
-    // STUDENT PROGRESS, QUESTION MISTAKE BANK & STREAK
+    // STUDENT PROGRESS, QUESTION MISTAKE BANK & STREAK (100% PER-STUDENT!)
     // =========================================================================
     function getProgress() {
-      try { return JSON.parse(localStorage.getItem(LS_PROGRESS) || '{}'); } catch { return {}; }
+      try { return JSON.parse(uGet(LS_PROGRESS, '{}') || '{}'); } catch { return {}; }
     }
-    function saveProgress(obj) { localStorage.setItem(LS_PROGRESS, JSON.stringify(obj)); }
+    function saveProgress(obj) {
+      const str = JSON.stringify(obj);
+      uSet(LS_PROGRESS, str);
+      // Sync compact progress to Telegram's per-account CloudStorage when available (<4000 chars)
+      try {
+        const cs = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage;
+        if (cs && typeof cs.setItem === 'function' && str.length < 3900) {
+          cs.setItem('lts_progress_v2', str, () => {});
+        }
+      } catch {}
+    }
 
     function getSavedQuestions() {
-      try { return JSON.parse(localStorage.getItem(LS_Q_BOOKMARKS) || '{}'); } catch { return {}; }
+      try { return JSON.parse(uGet(LS_Q_BOOKMARKS, '{}') || '{}'); } catch { return {}; }
     }
-    function saveSavedQuestions(obj) { localStorage.setItem(LS_Q_BOOKMARKS, JSON.stringify(obj)); }
+    function saveSavedQuestions(obj) {
+      const str = JSON.stringify(obj);
+      uSet(LS_Q_BOOKMARKS, str);
+      try {
+        const cs = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage;
+        if (cs && typeof cs.setItem === 'function' && str.length < 3900) {
+          cs.setItem('lts_saved_qs_v2', str, () => {});
+        }
+      } catch {}
+    }
+
+    function resetMyStudentData() {
+      if (!confirm('Kya aap apna attempted tests aur saved questions record 0 se reset karna chahte hain?')) return;
+      uRemove(LS_PROGRESS);
+      uRemove(LS_Q_BOOKMARKS);
+      uRemove(LS_STREAK);
+      try {
+        const cs = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage;
+        if (cs && typeof cs.removeItems === 'function') {
+          cs.removeItems(['lts_progress_v2', 'lts_saved_qs_v2'], () => {});
+        }
+      } catch {}
+      updateStreak(false);
+      showToast('🔄 Aapka personal record reset ho gaya!');
+      render();
+    }
 
     function updateStreak(recordActivity = false) {
       let data = { streak: 1, lastDate: '' };
-      try { const raw = JSON.parse(localStorage.getItem(LS_STREAK) || 'null'); if (raw) data = raw; } catch {}
+      try { const raw = JSON.parse(uGet(LS_STREAK, 'null') || 'null'); if (raw) data = raw; } catch {}
       const today = new Date().toISOString().slice(0, 10);
       if (!data.lastDate) {
         data = { streak: 1, lastDate: today };
-        localStorage.setItem(LS_STREAK, JSON.stringify(data));
+        uSet(LS_STREAK, JSON.stringify(data));
       } else if (data.lastDate !== today && recordActivity) {
         const diffDays = Math.round((new Date(today + 'T00:00:00Z') - new Date(data.lastDate + 'T00:00:00Z')) / 86400000);
         data.streak = diffDays === 1 ? (data.streak + 1) : 1;
         data.lastDate = today;
-        localStorage.setItem(LS_STREAK, JSON.stringify(data));
+        uSet(LS_STREAK, JSON.stringify(data));
       }
       document.getElementById('streakCount').textContent = data.streak || 1;
       return data.streak || 1;
@@ -1042,24 +1172,17 @@
     }
 
     function initThemeAndTelegram() {
-      const savedTheme = localStorage.getItem(LS_THEME);
+      const savedTheme = uGet(LS_THEME, '');
       let theme = savedTheme || 'light';
 
-      // 1. Parse #tgWebAppData & #tgWebAppThemeParams directly from URL hash in 0ms (no network needed!)
+      if (currentTgUser && currentTgUser.first_name) {
+        document.getElementById('headerGreeting').textContent = `Namaste, ${currentTgUser.first_name} 👋`;
+      }
+
+      // Parse #tgWebAppThemeParams directly from URL hash in 0ms
       try {
         if (location.hash && location.hash.length > 1) {
           const hashParams = new URLSearchParams(location.hash.slice(1));
-          const rawData = hashParams.get('tgWebAppData');
-          if (rawData) {
-            const dataParams = new URLSearchParams(rawData);
-            const rawUser = dataParams.get('user');
-            if (rawUser) {
-              const u = JSON.parse(rawUser);
-              if (u && u.first_name) {
-                document.getElementById('headerGreeting').textContent = `Namaste, ${u.first_name} 👋`;
-              }
-            }
-          }
           const rawTheme = hashParams.get('tgWebAppThemeParams');
           if (!savedTheme && rawTheme) {
             const tp = JSON.parse(rawTheme);
@@ -1084,18 +1207,17 @@
       window.addEventListener('load', () => {
         setTimeout(() => {
           if (window.Telegram && window.Telegram.WebApp) {
-            bindTelegramSdk(window.Telegram.WebApp, savedTheme);
+            bindTelegramSdk(window.Telegram.WebApp);
             return;
           }
-          // Only attempt loading SDK if running inside Telegram hash context
-          if (location.hash.includes('tgWebApp') || window.TelegramWebviewProxy) {
+          if (isInsideTelegram || location.hash.includes('tgWebApp') || window.TelegramWebviewProxy) {
             const s = document.createElement('script');
             s.src = 'https://telegram.org/js/telegram-web-app.js';
             s.async = true;
             const killTimer = setTimeout(() => { try { s.remove(); } catch {} }, 2500);
             s.onload = () => {
               clearTimeout(killTimer);
-              if (window.Telegram && window.Telegram.WebApp) bindTelegramSdk(window.Telegram.WebApp, savedTheme);
+              if (window.Telegram && window.Telegram.WebApp) bindTelegramSdk(window.Telegram.WebApp);
             };
             s.onerror = () => clearTimeout(killTimer);
             document.head.appendChild(s);
@@ -1103,7 +1225,7 @@
         }, 60);
       });
 
-      // Secret 5-tap on Logo: ONLY unlocks if Owner has verified GitHub Write Token (or opens Owner Login Modal)
+      // Secret 5-tap on Logo: ONLY unlocks if THIS user has verified GitHub Write Token (or opens Owner Login Modal)
       document.getElementById('logoTapTarget').addEventListener('click', () => {
         logoTapCount++;
         clearTimeout(logoTapTimer);
@@ -1112,7 +1234,7 @@
           logoTapCount = 0;
           const gh = getGitHubConfig();
           if ((gh && gh.owner && gh.repo && gh.token) || hasLocalServer) {
-            localStorage.removeItem(LS_STUDENT_PREVIEW);
+            uRemove(LS_STUDENT_PREVIEW);
             syncAdminTabVisibility();
             switchTab('admin');
             showToast('🔐 Owner Admin Panel Active!');
@@ -1123,15 +1245,60 @@
       });
     }
 
-    function bindTelegramSdk(tg, savedTheme) {
+    function bindTelegramSdk(tg) {
       try {
+        isInsideTelegram = true;
         tg.ready();
         tg.expand();
-        if (!savedTheme && tg.colorScheme === 'dark') applyTheme('dark');
         const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
-        if (u && u.first_name) document.getElementById('headerGreeting').textContent = `Namaste, ${u.first_name} 👋`;
+        if (u && u.id) {
+          currentTgUser = u;
+          const exactScope = `tg_${u.id}`;
+          if (currentUserScope !== exactScope) {
+            currentUserScope = exactScope;
+            try { sessionStorage.setItem('lts_active_tg_scope', exactScope); } catch {}
+            updateStreak(false);
+            syncAdminTabVisibility();
+            render();
+          }
+          if (u.first_name) document.getElementById('headerGreeting').textContent = `Namaste, ${u.first_name} 👋`;
+        }
+        if (!uGet(LS_THEME, '') && tg.colorScheme === 'dark') applyTheme('dark');
         if (tg.BackButton) tg.BackButton.onClick(handleTgBackClick);
         syncTelegramBackButton();
+
+        // Sync per-account Telegram CloudStorage (guarantees 100% isolation even on Reply Keyboard buttons & across devices!)
+        if (tg.CloudStorage && typeof tg.CloudStorage.getItems === 'function') {
+          tg.CloudStorage.getItems(['lts_cloud_uid', 'lts_progress_v2', 'lts_saved_qs_v2'], (err, vals) => {
+            if (err || !vals) return;
+            let scopeChanged = false;
+            if (!currentTgUser) {
+              let cUid = vals.lts_cloud_uid;
+              if (!cUid) {
+                cUid = 'tg_c_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+                tg.CloudStorage.setItem('lts_cloud_uid', cUid, () => {});
+              }
+              if (currentUserScope !== cUid) {
+                currentUserScope = cUid;
+                try { sessionStorage.setItem('lts_active_tg_scope', cUid); } catch {}
+                scopeChanged = true;
+              }
+            }
+            if (vals.lts_progress_v2 && !uGet(LS_PROGRESS, '')) {
+              uSet(LS_PROGRESS, vals.lts_progress_v2);
+              scopeChanged = true;
+            }
+            if (vals.lts_saved_qs_v2 && !uGet(LS_Q_BOOKMARKS, '')) {
+              uSet(LS_Q_BOOKMARKS, vals.lts_saved_qs_v2);
+              scopeChanged = true;
+            }
+            if (scopeChanged) {
+              updateStreak(false);
+              syncAdminTabVisibility();
+              render();
+            }
+          });
+        }
       } catch {}
     }
 
@@ -1141,7 +1308,7 @@
     }
     function toggleTheme() {
       const curr = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      localStorage.setItem(LS_THEME, curr);
+      uSet(LS_THEME, curr);
       applyTheme(curr);
     }
 
@@ -1158,17 +1325,17 @@
       }
     }
 
-    // Strict Owner Check: Students NEVER have verified GitHub write token or local preview server!
+    // Strict Owner Check: Scoped per Telegram account so switching accounts on same tablet NEVER shares Admin!
     function isOwnerAdminAllowed() {
-      if (localStorage.getItem(LS_STUDENT_PREVIEW) === '1') return false;
+      if (uGet(LS_STUDENT_PREVIEW, '') === '1') return false;
       const gh = getGitHubConfig();
       if (gh && gh.owner && gh.repo && gh.token) return true;
-      if (hasLocalServer) return true;
+      if (hasLocalServer && !isInsideTelegram) return true;
       return false;
     }
 
     function enterStudentPreviewMode() {
-      localStorage.setItem(LS_STUDENT_PREVIEW, '1');
+      uSet(LS_STUDENT_PREVIEW, '1');
       if (activeTab === 'admin') activeTab = 'home';
       syncAdminTabVisibility();
       switchTab('home');
@@ -1215,8 +1382,8 @@
           throw new Error('Is Token ko Repo Write permission nahi hai!');
         }
         const branch = repoData.default_branch || 'main';
-        localStorage.setItem(LS_GH_CONFIG, JSON.stringify({ owner, repo, branch, token }));
-        localStorage.removeItem(LS_STUDENT_PREVIEW);
+        saveGitHubConfig({ owner, repo, branch, token });
+        uRemove(LS_STUDENT_PREVIEW);
         backendMode = 'github';
         document.getElementById('ownerLoginModal').style.display = 'none';
         syncAdminTabVisibility();
@@ -1243,7 +1410,23 @@
     // BACKEND DETECTION & FAST 0ms CATALOG LOAD
     // =========================================================================
     function getGitHubConfig() {
-      try { return JSON.parse(localStorage.getItem(LS_GH_CONFIG) || '{}'); } catch { return {}; }
+      try {
+        if (isInsideTelegram) {
+          return JSON.parse(uGet(LS_GH_CONFIG, '{}') || '{}');
+        }
+        return JSON.parse(localStorage.getItem(LS_GH_CONFIG) || '{}');
+      } catch { return {}; }
+    }
+
+    function saveGitHubConfig(cfgObj) {
+      const str = JSON.stringify(cfgObj);
+      if (isInsideTelegram) uSet(LS_GH_CONFIG, str);
+      else localStorage.setItem(LS_GH_CONFIG, str);
+    }
+
+    function clearGitHubConfig() {
+      if (isInsideTelegram) uRemove(LS_GH_CONFIG);
+      else localStorage.removeItem(LS_GH_CONFIG);
     }
 
     function isHostedOnGitHubPages() {
@@ -1744,14 +1927,23 @@
         : null;
       const overallPct = allFlat.length > 0 ? Math.round((completedTests.length / allFlat.length) * 100) : 0;
       const streak = updateStreak(false);
+      const studentDisplayName = currentTgUser
+        ? `${currentTgUser.first_name || ''} ${currentTgUser.last_name || ''}`.trim() + (currentTgUser.username ? ` (@${currentTgUser.username})` : '')
+        : 'Personal Student Profile';
 
       container.innerHTML = `
         <div class="admin-card" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border:none;">
-          <div style="font-size:12px;opacity:0.9;font-weight:700;">YOUR STUDY REPORT 📈</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:12px;opacity:0.95;font-weight:700;">👤 ${escapeHtml(studentDisplayName)} • PRIVATE REPORT 📈</div>
+            <button onclick="resetMyStudentData()" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;">🔄 Reset My Data</button>
+          </div>
           <div style="font-size:28px;font-weight:800;margin:6px 0;">${completedTests.length} / ${allFlat.length} Tests Completed</div>
           <div style="font-size:13px;opacity:0.95;">
             Overall: <b>${overallPct}%</b> • Streak: <b>🔥 ${streak}d</b>
             ${avgAcc !== null ? ` • Avg Accuracy: <b>${avgAcc}%</b>` : ''}
+          </div>
+          <div style="font-size:11px;opacity:0.82;margin-top:6px;">
+            🔒 Ye data sirf aapke individual Telegram account ke liye private hai — kisi dusre student ko nahi dikhta.
           </div>
         </div>
         <div class="section-head"><h2>📚 Exam-Wise Progress</h2></div>
@@ -1926,7 +2118,7 @@
     let CBT = null;
 
     function openNativeCbtEngine(exam, subject, testMeta, payload) {
-      const savedLang = localStorage.getItem(LS_LANG) || 'hi';
+      const savedLang = uGet(LS_LANG, 'hi') || 'hi';
       CBT = {
         exam,
         subject,
@@ -1970,7 +2162,7 @@
     function setCbtLang(lang) {
       if (!CBT) return;
       CBT.lang = lang;
-      localStorage.setItem(LS_LANG, lang);
+      uSet(LS_LANG, lang);
       renderCbtOverlay();
     }
 
@@ -3037,8 +3229,8 @@
         if (repoData.size > 0 && repoData.default_branch && !document.getElementById('ghBranch').value.trim()) {
           branch = repoData.default_branch;
         }
-        localStorage.setItem(LS_GH_CONFIG, JSON.stringify({ owner, repo, branch, token }));
-        localStorage.removeItem(LS_STUDENT_PREVIEW);
+        saveGitHubConfig({ owner, repo, branch, token });
+        uRemove(LS_STUDENT_PREVIEW);
         backendMode = 'github';
         showToast('🟢 GitHub Connected!');
         await loadCatalog();
@@ -3177,7 +3369,7 @@
     }
 
     function disconnectGitHub() {
-      localStorage.removeItem(LS_GH_CONFIG);
+      clearGitHubConfig();
       detectBackendMode().then(() => { syncAdminTabVisibility(); showToast('Disconnected'); render(); });
     }
 

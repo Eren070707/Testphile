@@ -1,4 +1,4 @@
-const CACHE_NAME = 'testphile-miniapp-v3';
+const CACHE_NAME = 'testphile-miniapp-v4';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
