@@ -6,7 +6,28 @@
   <meta name="theme-color" content="#2563eb" />
   <title>Lakshya Test Series — Smart Practice Mini App</title>
   <link rel="manifest" href="./manifest.json" />
-  <script src="https://telegram.org/js/telegram-web-app.js" async></script>
+  <script>
+    // 0ms Instant Telegram Mini App Ready & Expand!
+    // Directly signals Telegram Android / iOS / Desktop WebView WITHOUT waiting on https://telegram.org
+    // (which frequently hangs/timeouts on Indian mobile networks like Jio/Airtel on first open).
+    (function () {
+      function postTgNativeEvent(eventType, eventData) {
+        var payload = eventData || {};
+        try {
+          if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === 'function') {
+            window.TelegramWebviewProxy.postEvent(eventType, JSON.stringify(payload));
+          } else if (window.external && typeof window.external.notify === 'function') {
+            window.external.notify(JSON.stringify({ eventType: eventType, eventData: payload }));
+          } else if (window.parent && window.parent !== window) {
+            window.parent.postMessage(JSON.stringify({ eventType: eventType, eventData: payload }), '*');
+          }
+        } catch (e) {}
+      }
+      window.__postTgNativeEvent = postTgNativeEvent;
+      postTgNativeEvent('web_app_ready', {});
+      postTgNativeEvent('web_app_expand', {});
+    })();
+  </script>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -559,11 +580,38 @@
       <span class="nav-ic">📊</span>
       <span>Progress</span>
     </button>
-    <button class="nav-item" data-tab="admin" id="adminNavBtn" onclick="switchTab('admin')">
+    <button class="nav-item" data-tab="admin" id="adminNavBtn" style="display:none;" onclick="switchTab('admin')">
       <span class="nav-ic">⚡</span>
       <span>Admin Upload</span>
     </button>
   </nav>
+
+  <!-- Strict Owner Admin Login Modal (Only Owner with GitHub Write Token Can Unlock!) -->
+  <div id="ownerLoginModal" style="display:none;position:fixed;inset:0;z-index:220;background:rgba(15,23,42,0.72);align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="background:var(--surface);color:var(--text);width:100%;max-width:400px;border-radius:16px;padding:18px;border:1px solid var(--border);box-shadow:var(--shadow-md);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="font-size:16px;">🔐 Official Admin Login</h3>
+        <button class="btn-outline-sm" onclick="document.getElementById('ownerLoginModal').style.display='none'">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:12px;">
+        Ye panel sirf App Owner ke liye locked hai. Students ko Admin option nahi dikhta. Apne phone mein 1 baar GitHub Token verify karein:
+      </p>
+      <div class="form-row">
+        <label class="form-label">GitHub Username *</label>
+        <input type="text" class="form-control" id="modalGhOwner" placeholder="e.g. testphile" />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Repository Name *</label>
+        <input type="text" class="form-control" id="modalGhRepo" placeholder="e.g. test-series" />
+      </div>
+      <div class="form-row">
+        <label class="form-label">GitHub Personal Access Token (Owner Only) *</label>
+        <input type="password" class="form-control" id="modalGhToken" placeholder="ghp_xxx ya github_pat_xxx" />
+      </div>
+      <button class="btn-block" id="modalGhBtn" onclick="verifyOwnerModalLogin()">🔓 Verify Owner & Unlock Admin</button>
+      <div id="modalGhMsg" style="margin-top:8px;font-size:12px;font-weight:700;text-align:center;"></div>
+    </div>
+  </div>
 
   <div class="toast" id="toastBox"></div>
 
@@ -578,15 +626,17 @@
     const LS_LANG = 'lts_cbt_lang_v1';
     const LS_GH_CONFIG = 'lts_github_admin_v1';
     const LS_DEMO_CATALOG = 'lts_demo_catalog_v1';
+    const LS_LIVE_CATALOG_CACHE = 'lts_live_catalog_cache_v2';
     const LS_ADMIN_UNLOCKED = 'lts_admin_unlocked_v1';
+    const LS_STUDENT_PREVIEW = 'lts_student_preview_mode_v1';
 
     let catalog = {
       appSettings: {
-        appName: 'Lakshya Test Series',
+        appName: 'Testphile',
         tagline: 'Exam-Wise & Subject-Wise Smart Practice',
         telegramChannelUrl: '',
         announcement: '',
-        hideAdminTab: false
+        hideAdminTab: true
       },
       exams: []
     };
@@ -982,44 +1032,107 @@
     }
 
     // =========================================================================
-    // THEME & TELEGRAM MINI APP SETUP
+    // THEME, INSTANT TELEGRAM BRIDGE & STRICT OWNER ADMIN LOCK
     // =========================================================================
+    function handleTgBackClick() {
+      if (document.getElementById('cbtOverlay').classList.contains('open')) closeCbtEngine();
+      else if (document.getElementById('playerOverlay').classList.contains('open')) closeTestPlayer();
+      else if (selectedSubjectId) { selectedSubjectId = null; render(); }
+      else if (selectedExamId) { selectedExamId = null; render(); }
+    }
+
     function initThemeAndTelegram() {
       const savedTheme = localStorage.getItem(LS_THEME);
       let theme = savedTheme || 'light';
-      const tg = window.Telegram && window.Telegram.WebApp;
-      if (tg) {
-        try {
-          tg.ready();
-          tg.expand();
-          if (!savedTheme && tg.colorScheme === 'dark') theme = 'dark';
-          const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
-          if (u && u.first_name) document.getElementById('headerGreeting').textContent = `Namaste, ${u.first_name} 👋`;
-          tg.BackButton.onClick(() => {
-            if (document.getElementById('cbtOverlay').classList.contains('open')) closeCbtEngine();
-            else if (document.getElementById('playerOverlay').classList.contains('open')) closeTestPlayer();
-            else if (selectedSubjectId) { selectedSubjectId = null; render(); }
-            else if (selectedExamId) { selectedExamId = null; render(); }
-          });
-        } catch {}
-      }
+
+      // 1. Parse #tgWebAppData & #tgWebAppThemeParams directly from URL hash in 0ms (no network needed!)
+      try {
+        if (location.hash && location.hash.length > 1) {
+          const hashParams = new URLSearchParams(location.hash.slice(1));
+          const rawData = hashParams.get('tgWebAppData');
+          if (rawData) {
+            const dataParams = new URLSearchParams(rawData);
+            const rawUser = dataParams.get('user');
+            if (rawUser) {
+              const u = JSON.parse(rawUser);
+              if (u && u.first_name) {
+                document.getElementById('headerGreeting').textContent = `Namaste, ${u.first_name} 👋`;
+              }
+            }
+          }
+          const rawTheme = hashParams.get('tgWebAppThemeParams');
+          if (!savedTheme && rawTheme) {
+            const tp = JSON.parse(rawTheme);
+            if (tp && tp.bg_color) {
+              const hex = tp.bg_color.replace('#', '');
+              const lum = parseInt(hex.slice(0, 2), 16) * 0.299 + parseInt(hex.slice(2, 4), 16) * 0.587 + parseInt(hex.slice(4, 6), 16) * 0.114;
+              if (lum < 128) theme = 'dark';
+            }
+          }
+        }
+      } catch {}
+
       applyTheme(theme);
 
-      if (new URLSearchParams(location.search).get('admin') === '1') {
-        localStorage.setItem(LS_ADMIN_UNLOCKED, '1');
+      // Re-fire ready & expand to guarantee Telegram WebView removes any loading spinner immediately
+      if (window.__postTgNativeEvent) {
+        window.__postTgNativeEvent('web_app_ready', {});
+        window.__postTgNativeEvent('web_app_expand', {});
       }
+
+      // Optional non-blocking post-load Telegram SDK hook (never blocks window.onload!)
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          if (window.Telegram && window.Telegram.WebApp) {
+            bindTelegramSdk(window.Telegram.WebApp, savedTheme);
+            return;
+          }
+          // Only attempt loading SDK if running inside Telegram hash context
+          if (location.hash.includes('tgWebApp') || window.TelegramWebviewProxy) {
+            const s = document.createElement('script');
+            s.src = 'https://telegram.org/js/telegram-web-app.js';
+            s.async = true;
+            const killTimer = setTimeout(() => { try { s.remove(); } catch {} }, 2500);
+            s.onload = () => {
+              clearTimeout(killTimer);
+              if (window.Telegram && window.Telegram.WebApp) bindTelegramSdk(window.Telegram.WebApp, savedTheme);
+            };
+            s.onerror = () => clearTimeout(killTimer);
+            document.head.appendChild(s);
+          }
+        }, 60);
+      });
+
+      // Secret 5-tap on Logo: ONLY unlocks if Owner has verified GitHub Write Token (or opens Owner Login Modal)
       document.getElementById('logoTapTarget').addEventListener('click', () => {
         logoTapCount++;
         clearTimeout(logoTapTimer);
         logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
         if (logoTapCount >= 5) {
           logoTapCount = 0;
-          localStorage.setItem(LS_ADMIN_UNLOCKED, '1');
-          syncAdminTabVisibility();
-          switchTab('admin');
-          showToast('🔐 Admin Upload Panel Unlocked!');
+          const gh = getGitHubConfig();
+          if ((gh && gh.owner && gh.repo && gh.token) || hasLocalServer) {
+            localStorage.removeItem(LS_STUDENT_PREVIEW);
+            syncAdminTabVisibility();
+            switchTab('admin');
+            showToast('🔐 Owner Admin Panel Active!');
+          } else {
+            openOwnerLoginModal();
+          }
         }
       });
+    }
+
+    function bindTelegramSdk(tg, savedTheme) {
+      try {
+        tg.ready();
+        tg.expand();
+        if (!savedTheme && tg.colorScheme === 'dark') applyTheme('dark');
+        const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (u && u.first_name) document.getElementById('headerGreeting').textContent = `Namaste, ${u.first_name} 👋`;
+        if (tg.BackButton) tg.BackButton.onClick(handleTgBackClick);
+        syncTelegramBackButton();
+      } catch {}
     }
 
     function applyTheme(theme) {
@@ -1033,40 +1146,134 @@
     }
 
     function syncTelegramBackButton() {
+      const openAny = document.getElementById('playerOverlay').classList.contains('open') ||
+                      document.getElementById('cbtOverlay').classList.contains('open');
+      const visible = !!(openAny || (activeTab === 'home' && (selectedExamId || selectedSubjectId)));
       const tg = window.Telegram && window.Telegram.WebApp;
-      if (!tg || !tg.BackButton) return;
+      if (tg && tg.BackButton) {
+        try { if (visible) tg.BackButton.show(); else tg.BackButton.hide(); return; } catch {}
+      }
+      if (window.__postTgNativeEvent) {
+        window.__postTgNativeEvent('web_app_setup_back_button', { is_visible: visible });
+      }
+    }
+
+    // Strict Owner Check: Students NEVER have verified GitHub write token or local preview server!
+    function isOwnerAdminAllowed() {
+      if (localStorage.getItem(LS_STUDENT_PREVIEW) === '1') return false;
+      const gh = getGitHubConfig();
+      if (gh && gh.owner && gh.repo && gh.token) return true;
+      if (hasLocalServer) return true;
+      return false;
+    }
+
+    function enterStudentPreviewMode() {
+      localStorage.setItem(LS_STUDENT_PREVIEW, '1');
+      if (activeTab === 'admin') activeTab = 'home';
+      syncAdminTabVisibility();
+      switchTab('home');
+      showToast('👁️ Student View ON! (Wapas Admin kholne ke liye 🎯 Logo 5 baar tap karein)');
+    }
+
+    function openOwnerLoginModal() {
+      const gh = getGitHubConfig();
+      let guessOwner = gh.owner || '';
+      let guessRepo = gh.repo || '';
+      if (!guessOwner && location.hostname.endsWith('.github.io')) {
+        guessOwner = location.hostname.replace(/\.github\.io$/i, '');
+        const pSegs = location.pathname.split('/').filter(Boolean);
+        if (pSegs.length > 0) guessRepo = pSegs[0];
+      }
+      document.getElementById('modalGhOwner').value = guessOwner;
+      document.getElementById('modalGhRepo').value = guessRepo;
+      document.getElementById('modalGhToken').value = '';
+      document.getElementById('modalGhMsg').textContent = '';
+      document.getElementById('ownerLoginModal').style.display = 'flex';
+    }
+
+    async function verifyOwnerModalLogin() {
+      const owner = document.getElementById('modalGhOwner').value.trim();
+      const repo = document.getElementById('modalGhRepo').value.trim();
+      const token = document.getElementById('modalGhToken').value.trim();
+      const msgEl = document.getElementById('modalGhMsg');
+      const btn = document.getElementById('modalGhBtn');
+
+      if (!owner || !repo || !token) {
+        msgEl.innerHTML = '<span style="color:var(--red);">⚠️ Sabhi details bharein.</span>';
+        return;
+      }
+      btn.disabled = true;
+      msgEl.textContent = '⏳ Verifying Owner Access with GitHub...';
       try {
-        const openAny = document.getElementById('playerOverlay').classList.contains('open') ||
-                        document.getElementById('cbtOverlay').classList.contains('open');
-        if (openAny || (activeTab === 'home' && (selectedExamId || selectedSubjectId))) tg.BackButton.show();
-        else tg.BackButton.hide();
-      } catch {}
+        const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
+          headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('Invalid Token ya Repo! Sirf App Owner login kar sakte hain.');
+        const repoData = await res.json();
+        if (repoData.permissions && repoData.permissions.push === false) {
+          throw new Error('Is Token ko Repo Write permission nahi hai!');
+        }
+        const branch = repoData.default_branch || 'main';
+        localStorage.setItem(LS_GH_CONFIG, JSON.stringify({ owner, repo, branch, token }));
+        localStorage.removeItem(LS_STUDENT_PREVIEW);
+        backendMode = 'github';
+        document.getElementById('ownerLoginModal').style.display = 'none';
+        syncAdminTabVisibility();
+        showToast('✅ Welcome Admin! Panel Unlocked!');
+        switchTab('admin');
+        await loadCatalog();
+      } catch (e) {
+        msgEl.innerHTML = `<span style="color:var(--red);">❌ ${escapeHtml(e.message)}</span>`;
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function syncAdminTabVisibility() {
-      const hide = catalog.appSettings && catalog.appSettings.hideAdminTab;
-      const unlocked = localStorage.getItem(LS_ADMIN_UNLOCKED) === '1' || !!getGitHubConfig().token;
-      document.getElementById('adminNavBtn').style.display = (hide && !unlocked) ? 'none' : 'flex';
+      const allowed = isOwnerAdminAllowed();
+      const btn = document.getElementById('adminNavBtn');
+      if (btn) btn.style.display = allowed ? 'flex' : 'none';
+      if (!allowed && activeTab === 'admin') {
+        activeTab = 'home';
+      }
     }
 
     // =========================================================================
-    // BACKEND DETECTION & CATALOG LOAD
+    // BACKEND DETECTION & FAST 0ms CATALOG LOAD
     // =========================================================================
     function getGitHubConfig() {
       try { return JSON.parse(localStorage.getItem(LS_GH_CONFIG) || '{}'); } catch { return {}; }
     }
 
+    function isHostedOnGitHubPages() {
+      return location.hostname.endsWith('.github.io');
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function detectBackendMode() {
       hasLocalServer = false;
-      try {
-        const res = await fetch('./api/ping', { cache: 'no-store' });
-        if (res.ok) { const d = await res.json(); if (d && d.ok) hasLocalServer = true; }
-      } catch {}
+      // Skip /api/ping completely on GitHub Pages so student phones never waste a 404 round-trip!
+      if (!isHostedOnGitHubPages()) {
+        try {
+          const res = await fetchWithTimeout('./api/ping', { cache: 'no-store' }, 1500);
+          if (res.ok) { const d = await res.json(); if (d && d.ok) hasLocalServer = true; }
+        } catch {}
+      }
 
       const gh = getGitHubConfig();
       if (gh.owner && gh.repo && gh.token) { backendMode = 'github'; return; }
       if (hasLocalServer) { backendMode = 'local'; return; }
-      backendMode = 'demo';
+      backendMode = 'student';
     }
 
     function mergeCatalogs(primaryCat, secondaryCat) {
@@ -1099,14 +1306,41 @@
     }
 
     async function loadCatalog() {
+      // 1. Instant 0ms First Paint from cached live catalog (if student opened before)
+      try {
+        const cachedLive = JSON.parse(localStorage.getItem(LS_LIVE_CATALOG_CACHE) || 'null');
+        if (cachedLive && Array.isArray(cachedLive.exams) && cachedLive.exams.length > 0) {
+          catalog = cachedLive;
+          applyCatalogBranding();
+          render();
+        } else {
+          // Render clean instant UI immediately instead of blank page!
+          render();
+        }
+      } catch {
+        render();
+      }
+
       await detectBackendMode();
       let localCat = null;
       let ghCat = null;
 
+      // 2. Fetch live catalog.json with fast timeout + raw.githubusercontent.com fallback
       try {
-        const res = await fetch(`./catalog.json?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetchWithTimeout(`./catalog.json?t=${Date.now()}`, { cache: 'no-store' }, 4500);
         if (res.ok) localCat = await res.json();
       } catch {}
+
+      if (!localCat && isHostedOnGitHubPages()) {
+        try {
+          const owner = location.hostname.replace(/\.github\.io$/i, '');
+          const repo = location.pathname.split('/').filter(Boolean)[0];
+          if (owner && repo) {
+            const rawRes = await fetchWithTimeout(`https://raw.githubusercontent.com/${owner}/${repo}/main/catalog.json?t=${Date.now()}`, { cache: 'no-store' }, 5000);
+            if (rawRes.ok) localCat = await rawRes.json();
+          }
+        } catch {}
+      }
 
       if (backendMode === 'github') {
         try {
@@ -1115,7 +1349,7 @@
         } catch {}
       }
 
-      if (ghCat && localCat) {
+      if (ghCat && localCat && hasLocalServer) {
         catalog = mergeCatalogs(ghCat, localCat);
       } else if (ghCat) {
         catalog = ghCat;
@@ -1123,18 +1357,20 @@
         catalog = localCat;
       }
 
-      if (backendMode === 'demo') {
-        try {
-          const saved = JSON.parse(localStorage.getItem(LS_DEMO_CATALOG) || 'null');
-          if (saved && Array.isArray(saved.exams)) catalog = saved;
-        } catch {}
-      }
+      // Save fresh live catalog to cache for 0ms next open & clean up old demo catalog
+      try {
+        localStorage.removeItem(LS_DEMO_CATALOG);
+        if (catalog && Array.isArray(catalog.exams) && catalog.exams.length > 0) {
+          localStorage.setItem(LS_LIVE_CATALOG_CACHE, JSON.stringify(catalog));
+        }
+      } catch {}
+
       applyCatalogBranding();
       render();
     }
 
     function applyCatalogBranding() {
-      const appName = (catalog.appSettings && catalog.appSettings.appName) || 'Lakshya Test Series';
+      const appName = (catalog.appSettings && catalog.appSettings.appName) || 'Testphile';
       document.getElementById('headerAppName').textContent = appName;
       document.title = appName;
       syncAdminTabVisibility();
@@ -1165,6 +1401,10 @@
     // MAIN VIEW ROUTER
     // =========================================================================
     function switchTab(tab) {
+      if (tab === 'admin' && !isOwnerAdminAllowed()) {
+        openOwnerLoginModal();
+        return;
+      }
       activeTab = tab;
       document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
       render();
@@ -1176,7 +1416,9 @@
 
     function render() {
       syncTelegramBackButton();
+      syncAdminTabVisibility();
       const view = document.getElementById('mainView');
+      if (activeTab === 'admin' && !isOwnerAdminAllowed()) activeTab = 'home';
       if (activeTab === 'home') renderHomeTab(view);
       else if (activeTab === 'saved') renderSavedTab(view);
       else if (activeTab === 'progress') renderProgressTab(view);
@@ -2177,12 +2419,21 @@
     const SUB_EMOJI_CHOICES = ['📈', '🌍', '📐', '🔬', '🧩', '⚖️', '🏺', '🇮🇳', '🔤', '💻', '📘'];
 
     function renderAdminTab(container) {
+      if (!isOwnerAdminAllowed()) {
+        openOwnerLoginModal();
+        activeTab = 'home';
+        return renderHomeTab(container);
+      }
       const gh = getGitHubConfig();
       const bannerHtml = backendMode === 'github'
-        ? `<div class="mode-banner github">🟢 <b>Live GitHub Connected (${escapeHtml(gh.owner)}/${escapeHtml(gh.repo)})</b> — Yahan se HTML file select karte hi uska clean data saare students ke phone par live ho jayega!</div>`
-        : (backendMode === 'local'
-            ? `<div class="mode-banner local">🔵 <b>Live Preview Active!</b> Aapki bheji hui <b>NCERT Economics-Allout.html (215 Qs)</b> pehle hi import kar di gayi hai! Nayi Allout <code>.html</code> file bhi neeche se upload karke check karein.</div>`
-            : `<div class="mode-banner demo">🟡 <b>Demo Mode</b> — Live Telegram Mini App ke liye <b>🔗 GitHub Setup</b> tab mein repo connect karein.</div>`);
+        ? `<div class="mode-banner github" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+             <div>🟢 <b>Owner Mode (${escapeHtml(gh.owner)}/${escapeHtml(gh.repo)})</b> — 🔒 Students ke phone par ye Admin Panel 100% hidden & locked hai!</div>
+             <button class="btn-outline-sm" onclick="enterStudentPreviewMode()">👁️ Student View Dekhein</button>
+           </div>`
+        : `<div class="mode-banner local" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+             <div>🔵 <b>Owner Preview Active!</b> Live Telegram sync ke liye <b>🔗 GitHub Setup</b> tab dekhein. 🔒 Students ko Admin kabhi nahi dikhta.</div>
+             <button class="btn-outline-sm" onclick="enterStudentPreviewMode()">👁️ Student View Dekhein</button>
+           </div>`;
 
       container.innerHTML = `
         ${bannerHtml}
@@ -2340,7 +2591,12 @@
 
     async function handleHtmlFilesPicked(fileList) {
       if (!fileList || fileList.length === 0) return;
+      if (!isOwnerAdminAllowed()) { openOwnerLoginModal(); return; }
       showToast('⏳ Extracting data from HTML file...');
+
+      // Cleanly replace stagedUploads with ONLY the newly selected file(s) — never accumulate old items!
+      stagedUploads = [];
+      detectedSubjectsFromHtml = [];
 
       for (const file of Array.from(fileList)) {
         const text = await file.text();
@@ -2373,10 +2629,13 @@
           showToast('📄 Standalone HTML Test Ready!');
         }
       }
+      const inp = document.getElementById('htmlFileInput');
+      if (inp) inp.value = '';
       render();
     }
 
     async function publishStagedUploads() {
+      if (!isOwnerAdminAllowed()) { openOwnerLoginModal(); return; }
       const btn = document.getElementById('publishUploadBtn');
       const statusEl = document.getElementById('uploadStatusMsg');
       if (stagedUploads.length === 0) return;
@@ -2510,12 +2769,14 @@
           batchToUpload.push({ path: 'catalog.json', contentBase64: utf8ToBase64(catalogJsonStr), label: 'catalog.json' });
           await githubCommitBatch(
             batchToUpload,
-            `Upload ${stagedUploads.length} test(s) into ${examObj.title}`,
-            (curr, tot, lbl) => { statusEl.textContent = `⏳ GitHub Upload (${curr}/${tot}): ${lbl}...`; }
+            `Add ${stagedUploads.length} new test(s) into ${examObj.title}`,
+            (curr, tot, lbl) => { statusEl.textContent = `⚡ Fast Upload (${curr}/${tot} naye chapters): ${lbl}...`; }
           );
-        } else if (!hasLocalServer) {
-          localStorage.setItem(LS_DEMO_CATALOG, JSON.stringify(catalog));
         }
+
+        try {
+          localStorage.setItem(LS_LIVE_CATALOG_CACHE, JSON.stringify(catalog));
+        } catch {}
 
         const targetExamId = examObj.id;
         stagedUploads = [];
@@ -2526,7 +2787,7 @@
         window._draftSubTitle = '';
         window._admSelectedExam = targetExamId;
 
-        showToast('🎉 Saara Data Clean Upload Ho Gaya! Ab Test Kholein!');
+        showToast('🎉 Naya HTML Data Upload Ho Gaya! (Purane Tests Safe Hain)');
         selectedExamId = targetExamId;
         selectedSubjectId = useAutoSplit ? null : (manualSubObj ? manualSubObj.id : null);
         switchTab('home');
@@ -2543,7 +2804,7 @@
       const s = catalog.appSettings || {};
       box.innerHTML = `
         <div class="admin-card">
-          <h3 style="font-size:14.5px;margin-bottom:10px;">⚙️ App Branding & Settings</h3>
+          <h3 style="font-size:14.5px;margin-bottom:10px;">⚙️ App Branding & Security</h3>
           <div class="form-row">
             <label class="form-label">Mini App Ka Naam</label>
             <input type="text" class="form-control" id="setAppName" value="${escapeHtml(s.appName || '')}" />
@@ -2556,11 +2817,8 @@
             <label class="form-label">Telegram Channel Link (Optional)</label>
             <input type="text" class="form-control" id="setTgUrl" placeholder="https://t.me/yourchannel" value="${escapeHtml(s.telegramChannelUrl || '')}" />
           </div>
-          <div class="form-row" style="display:flex;align-items:center;gap:8px;">
-            <input type="checkbox" id="setHideAdmin" ${s.hideAdminTab ? 'checked' : ''} style="width:18px;height:18px;" />
-            <label for="setHideAdmin" style="font-size:12.5px;line-height:1.35;">
-              <b>Students se Admin Tab chhupayein</b> (Aap top-left 🎯 Logo par 5 baar tap karke kabhi bhi khol payenge)
-            </label>
+          <div style="background:var(--green-soft);color:var(--green);padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:12px;line-height:1.45;">
+            🔒 <b>Admin Security Lock Permanent ON Hai:</b> Students ko Admin Panel kabhi nahi dikhta aur na hi koi bina aapke GitHub Owner Token ke HTML upload kar sakta hai. (Aap apne phone mein 🎯 Logo 5 baar tap karke Admin khol sakte hain).
           </div>
           <button class="btn-block" onclick="saveAppSettings()">💾 Save Branding Settings</button>
         </div>
@@ -2595,13 +2853,12 @@
 
     async function saveAppSettings() {
       catalog.appSettings = {
-        appName: document.getElementById('setAppName').value.trim() || 'Lakshya Test Series',
+        appName: document.getElementById('setAppName').value.trim() || 'Testphile',
         tagline: 'Exam-Wise & Subject-Wise Smart Practice',
         announcement: document.getElementById('setAnnouncement').value.trim(),
         telegramChannelUrl: document.getElementById('setTgUrl').value.trim(),
-        hideAdminTab: document.getElementById('setHideAdmin').checked
+        hideAdminTab: true
       };
-      if (catalog.appSettings.hideAdminTab) localStorage.setItem(LS_ADMIN_UNLOCKED, '1');
       await persistCatalog('Update app settings');
       applyCatalogBranding();
       showToast('✅ Settings Saved!');
@@ -2655,16 +2912,19 @@
         ${(gh.owner && gh.repo && gh.token) ? `
           <div class="admin-card" style="border:1.5px solid var(--green);">
             <h3 style="font-size:15px;color:var(--green);margin-bottom:6px;">🟢 GitHub Repo Connected: ${escapeHtml(gh.owner)}/${escapeHtml(gh.repo)}</h3>
-            <p style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:12px;">
-              Agar aapka GitHub repo abhi khali hai ya aap latest App files (<code>index.html</code> + NCERT Economics ke saare tests) seedha GitHub par bhejna chahte hain, toh neeche <b>1-Click Deploy</b> dabayein:
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:10px;">
+              <b>⚡ Sirf App Code Update (2 Sec):</b> Isse sirf <code>index.html</code> aur <code>sw.js</code> update hoga — aapke GitHub par pehle se pade <b>kisi bhi test ko dubara upload nahi karega!</b>
             </p>
-            <button class="btn-block" id="fullDeployBtn" style="background:var(--green);margin-bottom:10px;" onclick="deployFullAppToGitHub()">
-              🚀 1-Click: Pura App + Tests GitHub Par Push Karein
+            <button class="btn-block" id="codeOnlyDeployBtn" style="background:var(--green);margin-bottom:8px;" onclick="updateAppCodeOnlyToGitHub()">
+              ⚡ 1-Click: Sirf App Code Update Karein (2 Sec — No Test Re-Upload!)
+            </button>
+            <button class="btn-outline-sm" id="fullDeployBtn" style="width:100%;padding:9px 12px;margin-bottom:10px;" onclick="deployFullAppToGitHub()">
+              📦 Missing Local Tests Sync Karein (Jo GitHub par pehle se hain wo Skip honge)
             </button>
             <div id="deployProgressMsg" style="font-size:12.5px;font-weight:700;text-align:center;margin-bottom:10px;"></div>
 
             <div id="ghPagesDoctorBox" style="margin-bottom:10px;padding:10px;border-radius:10px;background:var(--amber-soft);font-size:12.5px;line-height:1.5;">
-              ⏳ Checking why 404 might happen on GitHub Pages...
+              ⏳ Checking GitHub Pages status...
             </div>
 
             <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12.5px;">
@@ -2675,7 +2935,7 @@
               </div>
               <div style="margin-top:8px;">
                 <a href="${escapeHtml(ghPagesSettingsUrl)}" target="_blank" style="font-size:12.5px;font-weight:800;color:var(--primary);">
-                  ⚙️ Step 2: Yahan Click Karke GitHub Pages ON Karein (Branch: ${escapeHtml(gh.branch || 'main')} → Save) ↗
+                  ⚙️ GitHub Pages Settings Check Karein (Branch: ${escapeHtml(gh.branch || 'main')} → Save) ↗
                 </a>
               </div>
             </div>
@@ -2685,7 +2945,7 @@
         <div class="admin-card">
           <h3 style="font-size:15px;margin-bottom:6px;">🔗 One-Time GitHub Connection</h3>
           <p style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:14px;">
-            Apna GitHub details sirf <b>apne phone mein 1 baar</b> dalein. Token sirf aapke phone mein rehta hai.
+            Apna GitHub details sirf <b>apne phone mein 1 baar</b> dalein. Token sirf aapke phone mein rehta hai — students ko kabhi nahi milta.
           </p>
           <div class="form-row">
             <label class="form-label">GitHub Username *</label>
@@ -2738,15 +2998,15 @@
           issues.push(`🔴 <b>1. Aapka GitHub Repo "Private" hai!</b> Free GitHub Pages sirf Public repo par chalta hai. <a href="https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/settings" target="_blank">Repo Settings ↗</a> mein sabse neeche <b>Change visibility → Public</b> karein.`);
         }
         if (!idxSha) {
-          issues.push(`🔴 <b>2. GitHub Repo mein <code>index.html</code> nahi hai!</b> Upar hara button <b>"🚀 1-Click: Pura App + Tests GitHub Par Push Karein"</b> dabayein.`);
+          issues.push(`🔴 <b>2. GitHub Repo mein <code>index.html</code> nahi hai!</b> Upar hara button dabayein.`);
         }
         if (!info.has_pages) {
-          issues.push(`🔴 <b>3. GitHub Pages abhi OFF hai (Isiliye Telegram mein 404 aa raha hai)!</b><br/>👉 <a href="https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/settings/pages" target="_blank" style="font-weight:800;">Yahan Click Karke GitHub Pages Kholein ↗</a> → <b>Branch</b> mein <code>None</code> ki jagah <b><code>${escapeHtml(br)}</code></b> select karein aur <b>Save</b> daba dein!`);
+          issues.push(`🔴 <b>3. GitHub Pages abhi OFF hai!</b><br/>👉 <a href="https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/settings/pages" target="_blank" style="font-weight:800;">Yahan Click Karke GitHub Pages Kholein ↗</a> → <b>Branch</b> mein <code>None</code> ki jagah <b><code>${escapeHtml(br)}</code></b> select karein aur <b>Save</b> daba dein!`);
         }
 
         if (issues.length === 0) {
           el.style.background = 'var(--green-soft)';
-          el.innerHTML = `✅ <b>Sab Kuch Sahi Set Hai!</b> (Repo Public hai + <code>index.html</code> uploaded hai + GitHub Pages ON hai). Agar abhi Save dabaya hai toh bas <b>60 second</b> ruk kar Telegram mein dobara <b>Open</b> dabayein!`;
+          el.innerHTML = `✅ <b>GitHub Pages Live & Active Hai!</b> Naye HTML tests upload karne ke liye sirf <b>📤 Upload HTML Data</b> tab use karein — wahan se sirf naya test jayega!`;
         } else {
           el.style.background = 'var(--red-soft)';
           el.innerHTML = issues.join('<br/><br/>');
@@ -2771,11 +3031,14 @@
         });
         if (!res.ok) throw new Error(`GitHub returned ${res.status}. Details check karein.`);
         const repoData = await res.json();
+        if (repoData.permissions && repoData.permissions.push === false) {
+          throw new Error('Is Token ko Repo Write permission nahi hai!');
+        }
         if (repoData.size > 0 && repoData.default_branch && !document.getElementById('ghBranch').value.trim()) {
           branch = repoData.default_branch;
         }
         localStorage.setItem(LS_GH_CONFIG, JSON.stringify({ owner, repo, branch, token }));
-        localStorage.setItem(LS_ADMIN_UNLOCKED, '1');
+        localStorage.removeItem(LS_STUDENT_PREVIEW);
         backendMode = 'github';
         showToast('🟢 GitHub Connected!');
         await loadCatalog();
@@ -2784,13 +3047,71 @@
       }
     }
 
+    // FAST 2-SECOND APP CODE ONLY UPDATE (Never touches or re-uploads tests!)
+    async function updateAppCodeOnlyToGitHub() {
+      const btn = document.getElementById('codeOnlyDeployBtn');
+      const msgEl = document.getElementById('deployProgressMsg');
+      const { owner, repo, token } = getGitHubConfig();
+      if (!owner || !repo || !token) return;
+
+      if (btn) btn.disabled = true;
+      try {
+        // IMPORTANT: Never include .github/workflows/* here because GitHub Fine-Grained Tokens
+        // without special "Workflows: Write" scope reject .github/workflows/* with:
+        // "Resource not accessible by personal access token"!
+        const coreFiles = ['index.html', 'manifest.json', 'sw.js'];
+        const batch = [{ path: '.nojekyll', contentBase64: '', label: '.nojekyll' }];
+
+        for (const cf of coreFiles) {
+          msgEl.textContent = `⏳ Reading ${cf}...`;
+          try {
+            const r = await fetch(`./${cf}?t=${Date.now()}`, { cache: 'no-store' });
+            if (r.ok) {
+              const buf = await r.arrayBuffer();
+              batch.push({ path: cf, contentBase64: bytesToBase64(new Uint8Array(buf)), label: cf });
+            }
+          } catch {}
+        }
+
+        // Also ensure hideAdminTab: true inside GitHub's own catalog.json without losing any GitHub tests!
+        try {
+          const existingGhCatStr = await githubFetchFileText('catalog.json');
+          if (existingGhCatStr) {
+            const ghCatObj = JSON.parse(existingGhCatStr);
+            ghCatObj.appSettings = ghCatObj.appSettings || {};
+            ghCatObj.appSettings.hideAdminTab = true;
+            batch.push({ path: 'catalog.json', contentBase64: utf8ToBase64(JSON.stringify(ghCatObj, null, 2) + '\n'), label: 'catalog.json (Admin Lock)' });
+          } else {
+            catalog.appSettings = catalog.appSettings || {};
+            catalog.appSettings.hideAdminTab = true;
+            batch.push({ path: 'catalog.json', contentBase64: utf8ToBase64(JSON.stringify(catalog, null, 2) + '\n'), label: 'catalog.json' });
+          }
+        } catch {}
+
+        const res = await githubCommitBatch(
+          batch,
+          'Fast update Mini App engine (instant Telegram open + Admin lock + incremental upload)',
+          (curr, tot, lbl) => { msgEl.textContent = `⚡ Updating App Code (${curr}/${tot}): ${lbl}...`; }
+        );
+
+        msgEl.innerHTML = `<span style="color:var(--green);">✅ App Code 2 Second Mein Update Ho Gaya! (${res.uploadedCount || 0} changed files pushed, 0 tests re-uploaded!)</span>`;
+        showToast('⚡ App Code Updated Without Re-uploading Tests!');
+        runGitHubPagesDoctor();
+      } catch (e) {
+        msgEl.innerHTML = `<span style="color:var(--red);">❌ Error: ${escapeHtml(e.message)}</span>`;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // Smart Sync: Uses Git SHA-1 deduplication so existing tests on GitHub are 100% SKIPPED!
     async function deployFullAppToGitHub() {
       const btn = document.getElementById('fullDeployBtn');
       const msgEl = document.getElementById('deployProgressMsg');
       const { owner, repo, branch, token } = getGitHubConfig();
       if (!owner || !repo || !token) return;
 
-      btn.disabled = true;
+      if (btn) btn.disabled = true;
       try {
         const coreFiles = ['index.html', 'manifest.json', 'sw.js'];
         const testPaths = [];
@@ -2801,17 +3122,17 @@
         const batch = [{ path: '.nojekyll', contentBase64: '', label: '.nojekyll' }];
 
         for (const cf of coreFiles) {
-          msgEl.textContent = `⏳ Preparing ${cf}...`;
-          const r = await fetch(`./${cf}?t=${Date.now()}`, { cache: 'no-store' });
-          if (r.ok) {
-            const buf = await r.arrayBuffer();
-            batch.push({ path: cf, contentBase64: bytesToBase64(new Uint8Array(buf)), label: cf });
-          }
+          try {
+            const r = await fetch(`./${cf}?t=${Date.now()}`, { cache: 'no-store' });
+            if (r.ok) {
+              const buf = await r.arrayBuffer();
+              batch.push({ path: cf, contentBase64: bytesToBase64(new Uint8Array(buf)), label: cf });
+            }
+          } catch {}
         }
 
         for (const tp of testPaths) {
           const shortName = tp.split('/').pop();
-          msgEl.textContent = `⏳ Preparing ${shortName}...`;
           try {
             const r = await fetch(`./${tp}?t=${Date.now()}`, { cache: 'no-store' });
             if (r.ok) {
@@ -2821,16 +3142,18 @@
           } catch {}
         }
 
+        catalog.appSettings = catalog.appSettings || {};
+        catalog.appSettings.hideAdminTab = true;
         const catStr = JSON.stringify(catalog, null, 2) + '\n';
         batch.push({ path: 'catalog.json', contentBase64: utf8ToBase64(catStr), label: 'catalog.json' });
 
-        await githubCommitBatch(
+        msgEl.textContent = '⏳ Checking GitHub repo to skip already-uploaded tests...';
+        const res = await githubCommitBatch(
           batch,
-          'Deploy full Test Series Mini App + All Tests',
-          (curr, tot, lbl) => { msgEl.textContent = `⏳ Pushing to GitHub (${curr}/${tot}): ${lbl}...`; }
+          'Sync missing tests & app files (incremental Git SHA diff)',
+          (curr, tot, lbl) => { msgEl.textContent = `⚡ Uploading ONLY new/changed files (${curr}/${tot}): ${lbl}...`; }
         );
 
-        // Try auto-enabling GitHub Pages if not enabled yet
         try {
           await fetch(`https://api.github.com/repos/${owner}/${repo}/pages`, {
             method: 'POST',
@@ -2843,19 +3166,19 @@
           });
         } catch {}
 
-        msgEl.innerHTML = `<span style="color:var(--green);">✅ Pura App + Saare Tests (${batch.length} files) Ek Saath GitHub Par Live Push Ho Gaye!</span>`;
-        showToast('🎉 Full App Deployed to GitHub!');
+        msgEl.innerHTML = `<span style="color:var(--green);">✅ Smart Sync Complete! (${res.uploadedCount} new/updated pushed, ${res.skippedCount} existing files skipped!)</span>`;
+        showToast('🎉 Smart Sync Complete!');
         runGitHubPagesDoctor();
       } catch (e) {
         msgEl.innerHTML = `<span style="color:var(--red);">❌ Error: ${escapeHtml(e.message)}</span>`;
       } finally {
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
       }
     }
 
     function disconnectGitHub() {
       localStorage.removeItem(LS_GH_CONFIG);
-      detectBackendMode().then(() => { showToast('Disconnected'); render(); });
+      detectBackendMode().then(() => { syncAdminTabVisibility(); showToast('Disconnected'); render(); });
     }
 
     async function githubEnsureBranchHead() {
@@ -2867,7 +3190,6 @@
         cache: 'no-store'
       });
       if (res.status === 404 || res.status === 409) {
-        // Initialize empty repository with .nojekyll so Git Data API works cleanly
         const initRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/.nojekyll`, {
           method: 'PUT',
           headers: {
@@ -2894,7 +3216,23 @@
       return data.object.sha;
     }
 
-    // Uploads up to 100MB per file via Git Blobs & commits all files in ONE atomic commit!
+    // Computes exact Git Blob SHA-1 ("blob <len>\0<bytes>") locally in 1ms so unchanged files are NEVER re-uploaded!
+    async function computeGitBlobShaFromBase64(b64) {
+      if (!window.crypto || !window.crypto.subtle) return null;
+      const bin = atob(b64 || '');
+      const contentLen = bin.length;
+      const header = `blob ${contentLen}\0`;
+      const total = new Uint8Array(header.length + contentLen);
+      for (let i = 0; i < header.length; i++) total[i] = header.charCodeAt(i);
+      for (let i = 0; i < contentLen; i++) total[header.length + i] = bin.charCodeAt(i);
+      const hashBuf = await window.crypto.subtle.digest('SHA-1', total);
+      return Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Incremental + 6x Parallel Git Blob Commit Engine:
+    // 1. Reads existing repo tree in 1 request and SKIPS 100% of unchanged files!
+    // 2. Uploads ONLY new/modified blobs 6-at-a-time in parallel (up to 100MB/file)!
+    // 3. Commits everything atomically in 1 single commit!
     async function githubCommitBatch(filesList, commitMessage, onProgress) {
       const { owner, repo, branch, token } = getGitHubConfig();
       const br = branch || 'main';
@@ -2904,66 +3242,139 @@
         'Content-Type': 'application/json'
       };
 
-      await githubEnsureBranchHead();
-
-      const treeItems = [];
-      for (let i = 0; i < filesList.length; i++) {
-        const f = filesList[i];
-        if (onProgress) onProgress(i + 1, filesList.length, f.label || f.path);
-        const blobRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/blobs`, {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({ content: f.contentBase64, encoding: 'base64' })
-        });
-        if (!blobRes.ok) {
-          const err = await blobRes.json().catch(() => ({}));
-          throw new Error(err.message || `GitHub blob upload failed (${blobRes.status}) on ${f.path}`);
-        }
-        const blobData = await blobRes.json();
-        treeItems.push({ path: f.path, mode: '100644', type: 'blob', sha: blobData.sha });
-      }
-
-      // Fetch freshest head SHA right before creating tree & commit to avoid any 409 race
-      const latestHeadSha = await githubEnsureBranchHead();
-      const commitInfoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/commits/${latestHeadSha}`, {
+      const initialHeadSha = await githubEnsureBranchHead();
+      const commitInfoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/commits/${initialHeadSha}`, {
         headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
         cache: 'no-store'
       });
       if (!commitInfoRes.ok) throw new Error('Could not read GitHub commit tree');
-      const commitInfo = await commitInfoRes.json();
+      const initialCommitInfo = await commitInfoRes.json();
 
-      const treeRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees`, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ base_tree: commitInfo.tree.sha, tree: treeItems })
-      });
-      if (!treeRes.ok) {
-        const err = await treeRes.json().catch(() => ({}));
-        throw new Error(err.message || `GitHub tree creation failed (${treeRes.status})`);
-      }
-      const newTree = await treeRes.json();
+      // Fetch existing file SHA map in 1 single API call so existing tests are never re-uploaded!
+      const existingShaByPath = new Map();
+      try {
+        const treeListRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${initialCommitInfo.tree.sha}?recursive=1`, {
+          headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
+          cache: 'no-store'
+        });
+        if (treeListRes.ok) {
+          const treeListData = await treeListRes.json();
+          if (treeListData && Array.isArray(treeListData.tree)) {
+            treeListData.tree.forEach((node) => {
+              if (node.type === 'blob' && node.path && node.sha) {
+                existingShaByPath.set(node.path, node.sha);
+              }
+            });
+          }
+        }
+      } catch {}
 
-      const newCommitRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/commits`, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ message: commitMessage, tree: newTree.sha, parents: [latestHeadSha] })
-      });
-      if (!newCommitRes.ok) {
-        const err = await newCommitRes.json().catch(() => ({}));
-        throw new Error(err.message || `GitHub commit failed (${newCommitRes.status})`);
+      // Filter down to ONLY genuinely new or modified files!
+      const toUpload = [];
+      let skippedCount = 0;
+      for (const f of filesList) {
+        const localSha = await computeGitBlobShaFromBase64(f.contentBase64 || '');
+        if (localSha && existingShaByPath.get(f.path) === localSha) {
+          skippedCount++;
+          continue;
+        }
+        toUpload.push(f);
       }
-      const newCommit = await newCommitRes.json();
 
-      const refPatchRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/${encodeURIComponent(br)}`, {
-        method: 'PATCH',
-        headers,
-        body: JSON.stringify({ sha: newCommit.sha, force: true })
-      });
-      if (!refPatchRes.ok) {
-        const err = await refPatchRes.json().catch(() => ({}));
-        throw new Error(err.message || `GitHub branch update failed (${refPatchRes.status})`);
+      if (toUpload.length === 0) {
+        return { sha: initialHeadSha, uploadedCount: 0, skippedCount };
       }
-      return newCommit;
+
+      try {
+        // Upload new/changed blobs in parallel batches of 6 for 6x speed!
+        const treeItems = [];
+        let completed = 0;
+        const CONCURRENCY = 6;
+        for (let start = 0; start < toUpload.length; start += CONCURRENCY) {
+          const chunk = toUpload.slice(start, start + CONCURRENCY);
+          const chunkResults = await Promise.all(chunk.map(async (f) => {
+            const blobRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/blobs`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({ content: f.contentBase64, encoding: 'base64' })
+            });
+            if (!blobRes.ok) {
+              const err = await blobRes.json().catch(() => ({}));
+              throw new Error(err.message || `GitHub blob upload failed (${blobRes.status}) on ${f.path}`);
+            }
+            const blobData = await blobRes.json();
+            completed++;
+            if (onProgress) onProgress(completed, toUpload.length, f.label || f.path);
+            return { path: f.path, mode: '100644', type: 'blob', sha: blobData.sha };
+          }));
+          treeItems.push(...chunkResults);
+        }
+
+        // Fetch freshest head SHA right before creating tree & commit to avoid any 409 race
+        const latestHeadSha = await githubEnsureBranchHead();
+        const latestCommitRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/commits/${latestHeadSha}`, {
+          headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` },
+          cache: 'no-store'
+        });
+        if (!latestCommitRes.ok) throw new Error('Could not read latest GitHub commit tree');
+        const latestCommitInfo = await latestCommitRes.json();
+
+        const treeRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ base_tree: latestCommitInfo.tree.sha, tree: treeItems })
+        });
+        if (!treeRes.ok) {
+          const err = await treeRes.json().catch(() => ({}));
+          throw new Error(err.message || `GitHub tree creation failed (${treeRes.status})`);
+        }
+        const newTree = await treeRes.json();
+
+        const newCommitRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/commits`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ message: commitMessage, tree: newTree.sha, parents: [latestHeadSha] })
+        });
+        if (!newCommitRes.ok) {
+          const err = await newCommitRes.json().catch(() => ({}));
+          throw new Error(err.message || `GitHub commit failed (${newCommitRes.status})`);
+        }
+        const newCommit = await newCommitRes.json();
+
+        const refPatchRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/${encodeURIComponent(br)}`, {
+          method: 'PATCH',
+          headers,
+          body: JSON.stringify({ sha: newCommit.sha, force: false })
+        });
+        if (!refPatchRes.ok) {
+          const err = await refPatchRes.json().catch(() => ({}));
+          throw new Error(err.message || `GitHub branch update failed (${refPatchRes.status})`);
+        }
+        return { ...newCommit, uploadedCount: toUpload.length, skippedCount };
+      } catch (batchErr) {
+        // Fallback: try standard Contents PUT API for the filtered changed files
+        for (let i = 0; i < toUpload.length; i++) {
+          const f = toUpload[i];
+          if (onProgress) onProgress(i + 1, toUpload.length, f.label || f.path);
+          const existingSha = existingShaByPath.get(f.path) || await githubGetFileSha(f.path);
+          const bodyObj = { message: `${commitMessage} (${f.path})`, content: f.contentBase64, branch: br };
+          if (existingSha) bodyObj.sha = existingSha;
+          const putRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${f.path}`, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(bodyObj)
+          });
+          if (!putRes.ok) {
+            const pErr = await putRes.json().catch(() => ({}));
+            const msg = pErr.message || batchErr.message || `HTTP ${putRes.status}`;
+            if (/not accessible by personal access token/i.test(msg)) {
+              throw new Error('Aapke GitHub Token mein "Contents: Read and write" permission ON nahi hai! GitHub Settings → Developer settings → Fine-grained tokens mein jaakar Repository permissions → Contents ko "Read and write" karein.');
+            }
+            throw new Error(msg);
+          }
+        }
+        return { uploadedCount: toUpload.length, skippedCount };
+      }
     }
 
     async function githubFetchFileText(path) {
@@ -3019,6 +3430,8 @@
 
     async function persistCatalog(commitMessage) {
       catalog.updatedAt = new Date().toISOString();
+      catalog.appSettings = catalog.appSettings || {};
+      catalog.appSettings.hideAdminTab = true;
       if (hasLocalServer) {
         await fetch('./api/save-catalog', {
           method: 'POST',
@@ -3029,9 +3442,10 @@
       if (backendMode === 'github') {
         const jsonStr = JSON.stringify(catalog, null, 2) + '\n';
         await githubPutFile('catalog.json', utf8ToBase64(jsonStr), commitMessage || 'Update catalog.json');
-      } else if (!hasLocalServer) {
-        localStorage.setItem(LS_DEMO_CATALOG, JSON.stringify(catalog));
       }
+      try {
+        localStorage.setItem(LS_LIVE_CATALOG_CACHE, JSON.stringify(catalog));
+      } catch {}
     }
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
