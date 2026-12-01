@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:03:01.994Z",
+  "updatedAt": "2026-12-01T13:03:06.527Z",
   "exams": [
     {
       "id": "CTET",
@@ -573,21 +573,7 @@
           "id": "Subject_53364",
           "title": "🏆 पुरस्कार",
           "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_53364__yearly2_awards_chapter_1.json",
-              "type": "smart-json",
-              "title": "अध्याय-1",
-              "fileName": "yearly2_awards_chapter_1.json",
-              "path": "tests/CTET/Subject_53364/yearly2_awards_chapter_1.json",
-              "questions": "40 Qs",
-              "duration": "40 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
+          "tests": []
         }
       ]
     },
