@@ -1,8 +1,32 @@
-name = "testphile"
+# Testphile Leaderboard Worker — Cloudflare Workers (free tier)
+# Deploy:  wrangler deploy   (or via Cloudflare dashboard / GitHub Actions Builds)
+#
+# 1. KV namespace id is already filled below (LEADERBOARD binding).
+# 2. TELEGRAM_BOT_TOKEN — your Telegram Bot token (from @BotFather), needed for
+#    channel-membership gating. Replace <YOUR_BOT_TOKEN> with your real token,
+#    then redeploy. (For a more secure setup you can instead run:
+#    `wrangler secret put TELEGRAM_BOT_TOKEN` which stores it as a secret
+#    instead of in this file. Either way the worker reads env.TELEGRAM_BOT_TOKEN.)
+# 3. Bot must be an ADMIN of the @Testphile channel (via @BotFather -> /setchatadmin)
+#    so that getChatMember can verify membership.
+#
+# The worker URL will look like:
+#   https://testphile-leaderboard.<you>.workers.dev
+# Paste that into the app's Admin Panel -> "Leaderboard API Base".
+
+name = "testphile-leaderboard"
 main = "cloudflare-worker.js"
 compatibility_date = "2024-11-01"
 
+# --- Environment variables ---
+[vars]
+# Telegram bot token for channel-membership gating.
+# Replace <YOUR_BOT_TOKEN> with your real bot token (from @BotFather).
+# Format: 123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11
+TELEGRAM_BOT_TOKEN = "<YOUR_BOT_TOKEN>"
+
+# --- KV namespace for leaderboard storage ---
 [[kv_namespaces]]
 binding = "KV"
-id = "01d6508b4ede491f99d3f644d88e3181"
-preview_id = "01d6508b4ede491f99d3f644d88e3181"
+id = "01d6508b4ede491f99d3f644d88e3181"        # real LEADERBOARD KV namespace id
+preview_id = "01d6508b4ede491f99d3f644d88e3181" # same, for local/preview
