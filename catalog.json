@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:03:21.405Z",
+  "updatedAt": "2026-12-01T13:03:27.025Z",
   "exams": [
     {
       "id": "CTET",
@@ -473,21 +473,7 @@
           "id": "Subject_49589",
           "title": "वैज्ञानिक परिदृश्य 🔬",
           "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_49589__yearly2_science_chapter_3.json",
-              "type": "smart-json",
-              "title": "अध्याय-3",
-              "fileName": "yearly2_science_chapter_3.json",
-              "path": "tests/CTET/Subject_49589/yearly2_science_chapter_3.json",
-              "questions": "40 Qs",
-              "duration": "40 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
+          "tests": []
         }
       ]
     },
