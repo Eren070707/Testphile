@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:03:12.211Z",
+  "updatedAt": "2026-12-01T13:03:21.405Z",
   "exams": [
     {
       "id": "CTET",
@@ -488,72 +488,6 @@
               "addedAt": "2026-12-01"
             }
           ]
-        },
-        {
-          "id": "Subject_50290",
-          "title": "वैज्ञानिक परिदृश्य 🔬",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_50290__yearly2_science_chapter_4.json",
-              "type": "smart-json",
-              "title": "अध्याय-4",
-              "fileName": "yearly2_science_chapter_4.json",
-              "path": "tests/CTET/Subject_50290/yearly2_science_chapter_4.json",
-              "questions": "40 Qs",
-              "duration": "40 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_51216",
-          "title": "वैज्ञानिक परिदृश्य 🔬",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_51216__yearly2_science_chapter_5.json",
-              "type": "smart-json",
-              "title": "अध्याय-5",
-              "fileName": "yearly2_science_chapter_5.json",
-              "path": "tests/CTET/Subject_51216/yearly2_science_chapter_5.json",
-              "questions": "47 Qs",
-              "duration": "45 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_51828",
-          "title": "चर्चित व्यक्ति",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_51828__yearly2_persons_chapter_1.json",
-              "type": "smart-json",
-              "title": "अध्याय-1",
-              "fileName": "yearly2_persons_chapter_1.json",
-              "path": "tests/CTET/Subject_51828/yearly2_persons_chapter_1.json",
-              "questions": "30 Qs",
-              "duration": "30 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_53364",
-          "title": "🏆 पुरस्कार",
-          "icon": "📈",
-          "tests": []
         }
       ]
     },
