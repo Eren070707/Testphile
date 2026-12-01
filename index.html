@@ -99,7 +99,7 @@
     }
 
     button, input, select, textarea { font-family: inherit; }
-    .app-shell { max-width: 100%; width: 100%; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+    .app-shell { max-width: 720px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
 
     /* Header */
     .top-header {
@@ -928,14 +928,13 @@
   "appSettings": {
     "appName": "Testphile",
     "tagline": "Exam-Wise & Subject-Wise Smart Practice",
-    "announcement": "How are you",
+    "announcement": "",
     "telegramChannelUrl": "https://t.me/Testphile",
     "channelUsername": "Testphile",
     "requireChannelJoin": true,
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:57:42.195Z",
   "exams": [
     {
       "id": "CTET",
@@ -2333,7 +2332,8 @@
         }
       ]
     }
-  ]
+  ],
+  "updatedAt": "2026-12-01T14:02:17.708Z"
 };
 
     let activeTab = 'home';
@@ -2478,6 +2478,40 @@
         .replace(/[\s\-]+/g, '_')
         .replace(/_+/g, '_');
       return clean || (fallback + '_' + Date.now().toString().slice(-5));
+    }
+
+    // Map common Hindi subject names to clean English slugs (for proper folder IDs)
+    function subjectSlug(subjectTitle) {
+      const map = {
+        'वैज्ञानिक परिदृश्य': 'science',
+        'वैज्ञानिक परिदृश्य 🔬': 'science',
+        'चर्चित व्यक्ति': 'persons',
+        '🏆 पुरस्कार': 'awards',
+        'प्र弎奖项': 'awards',
+        'वर्ष, दिवस एवं सप्ताह': 'days',
+        'वर्ष दिवस एवं सप्ताह': 'days',
+        '🏆 खेल परिदृश्य 🎯': 'sports',
+        'खेल परिदृश्य': 'sports',
+        'उत्तर प्रदेश परिदृश्य': 'up',
+        'राष्ट्रीय परिदृश्य': 'national',
+        'अंतरराष्ट्रीय परिदृश्य': 'international',
+        'आर्थिक परिदृश्य': 'economic',
+        'विज्ञान': 'science',
+        'इतिहास': 'history',
+        'كيمياء': 'chemistry',
+        'জীববিজ্ঞান': 'biology',
+        'भौतिक विज्ञान': 'physics',
+        'गणित': 'math',
+        'geography': 'geography',
+        'polity': 'polity',
+        'economics': 'economics',
+      };
+      const trimmed = String(subjectTitle || '').trim();
+      if (map[trimmed]) return map[trimmed];
+      // Try without emoji
+      const noEmoji = trimmed.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+      if (map[noEmoji]) return map[noEmoji];
+      return makeSafeSlug(subjectTitle, 'subject');
     }
 
     function humanizeLabel(str) {
@@ -4809,7 +4843,7 @@
 
           if (useAutoSplit) {
             const sTitle = item.subjectHint || 'General';
-            const sId = makeSafeSlug(sTitle, 'Subject');
+            const sId = subjectSlug(sTitle);
             targetSub = (examObj.subjects || []).find((s) => s.id === sId);
             if (!targetSub) {
               const lowS = sTitle.toLowerCase();

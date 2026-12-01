@@ -2,14 +2,13 @@
   "appSettings": {
     "appName": "Testphile",
     "tagline": "Exam-Wise & Subject-Wise Smart Practice",
-    "announcement": "How are you",
+    "announcement": "",
     "telegramChannelUrl": "https://t.me/Testphile",
     "channelUsername": "Testphile",
     "requireChannelJoin": true,
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T13:57:42.195Z",
   "exams": [
     {
       "id": "CTET",
@@ -1407,5 +1406,6 @@
         }
       ]
     }
-  ]
+  ],
+  "updatedAt": "2026-12-01T14:02:17.708Z"
 }
