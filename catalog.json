@@ -9,7 +9,7 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T12:48:05.821Z",
+  "updatedAt": "2026-12-01T12:48:40.897Z",
   "exams": [
     {
       "id": "CTET",
@@ -160,46 +160,6 @@
               "language": "Hindi / Eng",
               "isNew": true,
               "addedAt": "2026-11-30"
-            }
-          ]
-        },
-        {
-          "id": "Subject_33214",
-          "title": "उत्तर प्रदेश परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_33214__yearly_up_2026_chapter_1.json",
-              "type": "smart-json",
-              "title": "अध्याय-1",
-              "fileName": "yearly_up_2026_chapter_1.json",
-              "path": "tests/CTET/Subject_33214/yearly_up_2026_chapter_1.json",
-              "questions": "30 Qs",
-              "duration": "30 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
-            }
-          ]
-        },
-        {
-          "id": "Subject_34736",
-          "title": "उत्तर प्रदेश परिदृश्य",
-          "icon": "📈",
-          "tests": [
-            {
-              "id": "CTET__Subject_34736__yearly_up_2026_chapter_2.json",
-              "type": "smart-json",
-              "title": "अध्याय-2",
-              "fileName": "yearly_up_2026_chapter_2.json",
-              "path": "tests/CTET/Subject_34736/yearly_up_2026_chapter_2.json",
-              "questions": "30 Qs",
-              "duration": "30 Min",
-              "marks": "",
-              "language": "Hindi / Eng",
-              "isNew": true,
-              "addedAt": "2026-12-01"
             }
           ]
         },
