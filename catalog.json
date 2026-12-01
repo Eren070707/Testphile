@@ -11,6 +11,329 @@
   },
   "exams": [
     {
+      "id": "Eduteria_CA_2200_Yearly",
+      "title": "Eduteria C.A 2200 Yearly",
+      "category": "Current affairs",
+      "icon": "📚",
+      "color": "#2563eb",
+      "description": "Eduteria C.A 2200 Yearly Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "subject_33370",
+          "title": "राष्ट्रीय नियुक्ति",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33370__national_appointments_part_1.json",
+              "type": "smart-json",
+              "title": "राष्ट्रीय नियुक्ति Part 1",
+              "fileName": "national_appointments_part_1.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33370/national_appointments_part_1.json",
+              "questions": "29 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33374",
+          "title": "राष्ट्रीय नियुक्ति",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33374__national_appointments_part_2.json",
+              "type": "smart-json",
+              "title": "राष्ट्रीय नियुक्ति Part 2",
+              "fileName": "national_appointments_part_2.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33374/national_appointments_part_2.json",
+              "questions": "28 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33379",
+          "title": "अंतरराष्ट्रीय नियुक्तियाँ",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33379__international_appointments_part_1.json",
+              "type": "smart-json",
+              "title": "अंतरराष्ट्रीय नियुक्तियाँ Part 1",
+              "fileName": "international_appointments_part_1.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33379/international_appointments_part_1.json",
+              "questions": "38 Qs",
+              "duration": "40 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33383",
+          "title": "प्रमुख योजनाएं",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33383__major_schemes_part_1.json",
+              "type": "smart-json",
+              "title": "प्रमुख योजनाएं Part 1",
+              "fileName": "major_schemes_part_1.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33383/major_schemes_part_1.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33388",
+          "title": "प्रमुख योजनाएं",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33388__major_schemes_part_2.json",
+              "type": "smart-json",
+              "title": "प्रमुख योजनाएं Part 2",
+              "fileName": "major_schemes_part_2.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33388/major_schemes_part_2.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33393",
+          "title": "प्रमुख पोर्टल, मोबाइल ऐप, पहल और अभियान",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33393__portals_apps_initiatives_part_1.json",
+              "type": "smart-json",
+              "title": "प्रमुख पोर्टल, मोबाइल ऐप, पहल और अभियान Part 1",
+              "fileName": "portals_apps_initiatives_part_1.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33393/portals_apps_initiatives_part_1.json",
+              "questions": "50 Qs",
+              "duration": "50 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33401",
+          "title": "प्रमुख पोर्टल, मोबाइल ऐप, पहल और अभियान",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33401__portals_apps_initiatives_part_2.json",
+              "type": "smart-json",
+              "title": "प्रमुख पोर्टल, मोबाइल ऐप, पहल और अभियान Part 2",
+              "fileName": "portals_apps_initiatives_part_2.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33401/portals_apps_initiatives_part_2.json",
+              "questions": "50 Qs",
+              "duration": "50 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33407",
+          "title": "राष्ट्रीय महोत्सव/उत्सव/मेला/त्योहार",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33407__national_festivals_part_1.json",
+              "type": "smart-json",
+              "title": "राष्ट्रीय महोत्सव/उत्सव/मेला/त्योहार Part 1",
+              "fileName": "national_festivals_part_1.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33407/national_festivals_part_1.json",
+              "questions": "23 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33410",
+          "title": "प्रमुख समझौते",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33410__major_agreements_part_1.json",
+              "type": "smart-json",
+              "title": "प्रमुख समझौते Part 1",
+              "fileName": "major_agreements_part_1.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33410/major_agreements_part_1.json",
+              "questions": "25 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33413",
+          "title": "प्रमुख समझौते",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33413__major_agreements_part_2.json",
+              "type": "smart-json",
+              "title": "प्रमुख समझौते Part 2",
+              "fileName": "major_agreements_part_2.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33413/major_agreements_part_2.json",
+              "questions": "26 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33416",
+          "title": "महत्वपूर्ण दिवस एवं उनके थीम",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33416__important_days_part_1.json",
+              "type": "smart-json",
+              "title": "महत्वपूर्ण दिवस एवं उनके थीम",
+              "fileName": "important_days_part_1.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33416/important_days_part_1.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33419",
+          "title": "प्रसिद्ध पुस्तकें एवं लेखक",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33419__famous_books_part_1.json",
+              "type": "smart-json",
+              "title": "प्रसिद्ध पुस्तकें एवं लेखक",
+              "fileName": "famous_books_part_1.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33419/famous_books_part_1.json",
+              "questions": "28 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33422",
+          "title": "खेल घटनाक्रम",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33422__sports_events_part_1.json",
+              "type": "smart-json",
+              "title": "खेल घटनाक्रम Part 1",
+              "fileName": "sports_events_part_1.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33422/sports_events_part_1.json",
+              "questions": "50 Qs",
+              "duration": "50 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "subject_33427",
+          "title": "खेल घटनाक्रम",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__subject_33427__sports_events_part_2.json",
+              "type": "smart-json",
+              "title": "खेल घटनाक्रम Part 2",
+              "fileName": "sports_events_part_2.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/subject_33427/sports_events_part_2.json",
+              "questions": "51 Qs",
+              "duration": "50 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "2026",
+          "title": "राष्ट्रमंडल खेल और एशियाई खेल 2026",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Eduteria_CA_2200_Yearly__2026__commonwealth_asian_games_part_1.json",
+              "type": "smart-json",
+              "title": "राष्ट्रमंडल खेल और एशियाई खेल 2026 Part 1",
+              "fileName": "commonwealth_asian_games_part_1.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/2026/commonwealth_asian_games_part_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Eduteria_CA_2200_Yearly__2026__commonwealth_asian_games_part_2.json",
+              "type": "smart-json",
+              "title": "राष्ट्रमंडल खेल और एशियाई खेल 2026 Part 2",
+              "fileName": "commonwealth_asian_games_part_2.json",
+              "path": "tests/Eduteria_CA_2200_Yearly/2026/commonwealth_asian_games_part_2.json",
+              "questions": "31 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "SuperTET_Testseries",
       "title": "SuperTET Testseries",
       "category": "Teaching exams",
@@ -1555,5 +1878,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-01T20:55:03.581Z"
+  "updatedAt": "2026-12-01T21:02:13.435Z"
 }
