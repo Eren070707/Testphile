@@ -2,11 +2,11 @@
   "appSettings": {
     "appName": "Testphile",
     "tagline": "Exam-Wise & Subject-Wise Smart Practice",
-    "announcement": "🔥 NCERT Economics All-Out (215 Bilingual Questions + Practice Mode) Live ho gaya hai!",
+    "announcement": "How are you",
     "telegramChannelUrl": "https://t.me/Testphile",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T07:47:08.032Z",
+  "updatedAt": "2026-12-01T07:57:25.379Z",
   "exams": [
     {
       "id": "CTET",
