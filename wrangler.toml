@@ -1,8 +1,8 @@
-name = "testphile-leaderboard"
+name = "testphile"
 main = "cloudflare-worker.js"
 compatibility_date = "2024-11-01"
 
 [[kv_namespaces]]
 binding = "KV"
-id = "YOUR_KV_NAMESPACE_ID"
-preview_id = "YOUR_KV_NAMESPACE_ID"
+id = "01d6508b4ede491f99d3f644d88e3181"
+preview_id = "01d6508b4ede491f99d3f644d88e3181"
