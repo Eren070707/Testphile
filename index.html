@@ -3095,9 +3095,6 @@
     function renderCbtLeaderboardPanel() {
       const lb = CBT && CBT.lbData;
       if (!lb || lb.length === 0) return '';
-      const myRankIdx = lb.findIndex((e) => e.userId === currentUserScope);
-      const myRank = myRankIdx >= 0 ? myRankIdx + 1 : null;
-      const myEntry = myRankIdx >= 0 ? lb[myRankIdx] : null;
       const medals = ['🥇', '🥈', '🥉'];
       const top3 = lb.slice(0, 3);
       const podium = top3.map((e, i) => `
@@ -3122,9 +3119,8 @@
         <div class="admin-card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <strong style="font-size:14px;">🏆 Chapter Leaderboard</strong>
-            <span style="font-size:11.5px;color:var(--muted);">${lb.length} aspirants</span>
+            <span style="font-size:11.5px;color:var(--muted);">${lb.length} log ne attempt kiya</span>
           </div>
-          ${myRank ? `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);margin-bottom:10px;">⭐ Aapka Rank Is Chapter Mein: <b>#${myRank}</b> • ${myEntry.score} marks</div>` : `<div class="notice-banner" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);margin-bottom:10px;">Aapka score leaderboard mein save ho raha hai...</div>`}
           ${top3.length ? `<div class="lb-top3">${podium}</div>` : ''}
           ${restRows ? `<div class="lb-list" style="margin-top:10px;">${restRows}</div>` : ''}
         </div>
