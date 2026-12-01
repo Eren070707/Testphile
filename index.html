@@ -720,11 +720,12 @@
   <!-- Channel Membership Gate -->
   <div class="gate-overlay" id="channelGateOverlay">
     <div class="gate-card">
-      <div class="gate-emoji">🔐</div>
-      <h2>Channel Join Kariye!</h2>
-      <p>Testphile ke mock tests attempt karne ke liye pehle humara official Telegram channel <b>@Testphile</b> join kariye. Sirf members hi test de sakte hain.</p>
-      <a id="gateChannelLink" href="https://t.me/Testphile" target="_blank" class="btn-block" style="text-decoration:none;display:inline-block;margin-bottom:10px;" onclick="if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink)Telegram.WebApp.openLink(this.href);return false;">🚀 Join @Testphile Channel</a>
-      <button class="btn-outline-sm" style="width:100%;padding:11px;" onclick="recheckChannelMembership()">✅ Mainey Join Kar Liya — Check Again</button>
+      <div class="gate-emoji">🔒</div>
+      <h2>Access Denied</h2>
+      <p>Testphile mini app kholne ke liye pehle humare official Telegram channel join karna zaroori hai.<br><br>Join karein: <a id="gateChannelLink" href="https://t.me/Testphile" target="_blank" style="color:var(--primary);font-weight:800;">https://t.me/Testphile</a></p>
+      <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">Channel join karne ke baad wapas aaye — app auto verify karke khul jayegi.</p>
+      <a id="gateJoinBtn" href="https://t.me/Testphile" target="_blank" class="btn-block" style="text-decoration:none;display:inline-block;margin-bottom:10px;" onclick="if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink)Telegram.WebApp.openLink(this.href);return false;">🚀 Join Our Channel</a>
+      <button class="btn-outline-sm" style="width:100%;padding:11px;" onclick="recheckChannelMembership()">✅ Join Kar Liya — Verify Karein</button>
     </div>
   </div>
 
@@ -2851,6 +2852,16 @@
         window.__postTgNativeEvent('web_app_expand', {});
       }
 
+      // Auto re-verify channel membership when app regains focus/visibility
+      // (user joins channel in another tab/app, comes back -> auto verify)
+      const _autoRecheck = () => {
+        if (document.visibilityState === 'visible' && channelGateBlocked) {
+          setTimeout(() => { checkChannelMembership(); }, 500);
+        }
+      };
+      document.addEventListener('visibilitychange', _autoRecheck);
+      window.addEventListener('focus', _autoRecheck);
+
       // Optional non-blocking post-load Telegram SDK hook (never blocks window.onload!)
       window.addEventListener('load', () => {
         setTimeout(() => {
@@ -2947,6 +2958,8 @@
             }
           });
         }
+        // Gating check: now that Telegram user data is available, verify channel membership
+        checkChannelMembership();
       } catch {}
     }
 
@@ -3137,6 +3150,16 @@
     }
 
     async function loadCatalog() {
+      // 0. EARLY GATE: if channel gating is required, show gate overlay immediately
+      //    before any home content renders — non-members see "Access Denied" first.
+      try {
+        const sEarly = catalog.appSettings || {};
+        if (sEarly.requireChannelJoin && isInsideTelegram && !(currentTgUser && currentTgUser.id)) {
+          channelGateBlocked = true;
+          showChannelGate();
+        }
+      } catch {}
+
       // 1. Instant 0ms First Paint from cached live catalog (if student opened before)
       try {
         const cachedLive = sanitizeCatalog(JSON.parse(localStorage.getItem(LS_LIVE_CATALOG_CACHE) || 'null'));
@@ -3955,16 +3978,34 @@
     async function checkChannelMembership() {
       try {
         const s = catalog.appSettings || {};
+        // Gating disabled in settings -> allow
         if (!s.requireChannelJoin) { channelGateBlocked = false; hideChannelGate(); return; }
-        if (!currentTgUser || !currentTgUser.id) { channelGateBlocked = false; hideChannelGate(); return; }
+
+        // Non-Telegram / web user: not gated (can't verify Telegram membership)
+        if (!currentTgUser || !currentTgUser.id) {
+          // In Telegram webview without user data, treat as needing verification
+          if (isInsideTelegram) { channelGateBlocked = true; showChannelGate(); return; }
+          channelGateBlocked = false; hideChannelGate(); return;
+        }
+
         const ch = (s.channelUsername || 'Testphile').replace(/^@/, '');
         const res = await fetch(getApiBase() + `/api/channel-member?user_id=${encodeURIComponent(currentTgUser.id)}&channel=${encodeURIComponent(ch)}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('no-server');
+        if (!res.ok) {
+          // Server unreachable — fail-secure: block access rather than allow
+          channelGateBlocked = true; showChannelGate(ch); return;
+        }
         const data = await res.json();
-        if (data.configured === false) { channelGateBlocked = false; hideChannelGate(); return; }
+
+        // Bot token not configured on worker — fail-secure: block (don't bypass)
+        if (data.configured === false) { channelGateBlocked = true; showChannelGate(ch); return; }
+
         if (data.isMember) { channelGateBlocked = false; hideChannelGate(); }
         else { channelGateBlocked = true; showChannelGate(ch); }
-      } catch (e) { channelGateBlocked = false; hideChannelGate(); }
+      } catch (e) {
+        // Network error / server down — fail-secure: block access
+        channelGateBlocked = true;
+        showChannelGate();
+      }
     }
 
     function showChannelGate(channel) {
