@@ -9,8 +9,98 @@
     "leaderboardApiBase": "https://testphile.selfreinventedofficial.workers.dev",
     "hideAdminTab": true
   },
-  "updatedAt": "2026-12-01T12:45:57.566Z",
+  "updatedAt": "2026-12-01T12:46:15.319Z",
   "exams": [
+    {
+      "id": "Current_affairs",
+      "title": "Current affairs",
+      "category": "Competitive Exam",
+      "icon": "📚",
+      "color": "#2563eb",
+      "description": "Current affairs Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "Subject_72049",
+          "title": "उत्तर प्रदेश परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Current_affairs__Subject_72049__yearly_up_2026_chapter_1.json",
+              "type": "smart-json",
+              "title": "अध्याय-1",
+              "fileName": "yearly_up_2026_chapter_1.json",
+              "path": "tests/Current_affairs/Subject_72049/yearly_up_2026_chapter_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_72921",
+          "title": "उत्तर प्रदेश परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Current_affairs__Subject_72921__yearly_up_2026_chapter_2.json",
+              "type": "smart-json",
+              "title": "अध्याय-2",
+              "fileName": "yearly_up_2026_chapter_2.json",
+              "path": "tests/Current_affairs/Subject_72921/yearly_up_2026_chapter_2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_73744",
+          "title": "उत्तर प्रदेश परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Current_affairs__Subject_73744__yearly_up_2026_chapter_3.json",
+              "type": "smart-json",
+              "title": "अध्याय-3",
+              "fileName": "yearly_up_2026_chapter_3.json",
+              "path": "tests/Current_affairs/Subject_73744/yearly_up_2026_chapter_3.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "Subject_74609",
+          "title": "उत्तर प्रदेश परिदृश्य",
+          "icon": "📈",
+          "tests": [
+            {
+              "id": "Current_affairs__Subject_74609__yearly_up_2026_chapter_4.json",
+              "type": "smart-json",
+              "title": "अध्याय-4",
+              "fileName": "yearly_up_2026_chapter_4.json",
+              "path": "tests/Current_affairs/Subject_74609/yearly_up_2026_chapter_4.json",
+              "questions": "36 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-01"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "CTET",
       "title": "CTET",
