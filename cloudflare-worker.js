@@ -187,6 +187,7 @@ async function initDb(db) {
 
 async function trackBotOpen(db, telegramId, firstName, username) {
   if (!db || !telegramId) return;
+  try { await initDb(db); } catch (e) { return; }
   const now = new Date().toISOString();
   // Upsert user
   await db.prepare(`INSERT INTO users (telegram_id, first_name, username, first_seen, last_active)
@@ -201,6 +202,7 @@ async function trackBotOpen(db, telegramId, firstName, username) {
 
 async function trackAttempt(db, telegramId, testId, testTitle, score, maxScore, accuracy, correct, wrong) {
   if (!db || !telegramId) return;
+  try { await initDb(db); } catch (e) { return; }
   const now = new Date().toISOString();
   await db.prepare(`INSERT INTO attempts (telegram_id, test_id, test_title, score, max_score, accuracy, correct, wrong, attempted_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(telegramId, testId, testTitle, score, maxScore, accuracy, correct, wrong, now);
@@ -215,6 +217,11 @@ async function updateChannelMember(db, telegramId, isMember) {
 
 async function getAllData(db) {
   if (!db) return { ok: false, error: 'D1 not bound' };
+  try {
+    await initDb(db);
+  } catch (e) {
+    return { ok: false, error: 'initDb failed: ' + String(e) };
+  }
   const users = await db.prepare(`SELECT * FROM users ORDER BY last_active DESC`).all();
   const opens = await db.prepare(`SELECT * FROM bot_opens ORDER BY opened_at DESC LIMIT 500`).all();
   const attempts = await db.prepare(`SELECT * FROM attempts ORDER BY attempted_at DESC LIMIT 500`).all();
