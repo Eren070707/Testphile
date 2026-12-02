@@ -34,5 +34,5 @@ preview_id = "01d6508b4ede491f99d3f644d88e3181" # same, for local/preview
 # Tables (users, bot_opens, attempts) are auto-created by the worker on first use.
 [[d1_bindings]]
 binding = "DB"
-database_name = "TESTPHILE_DB"
-database_id = "<YOUR_D1_ID>"
+database_name = "testphile-db"
+database_id = "08ce1ef3-5077-49cb-b69b-8c39de50bcb6"
