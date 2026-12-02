@@ -2917,6 +2917,7 @@
         const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
         if (u && u.id) {
           currentTgUser = u;
+          d1TrackOpen();
           const exactScope = `tg_${u.id}`;
           if (currentUserScope !== exactScope) {
             currentUserScope = exactScope;
@@ -4006,9 +4007,11 @@
 
         if (data.isMember) {
           channelGateBlocked = false; hideChannelGate();
+          d1TrackMember(true);
           showToast('✅ Channel membership verified! App unlock ho gayi.');
         } else {
           channelGateBlocked = true; showChannelGate(ch);
+          d1TrackMember(false);
           // Show the actual Telegram reason so user/admin knows why verification failed
           if (data.reason || data.error) {
             const r = String(data.reason || data.error);
@@ -4069,6 +4072,48 @@
       closeConfirmModal();
       if (typeof cb === 'function') cb();
     }
+    // ===== D1 DATABASE TRACKING (additive — fire-and-forget, never blocks) =====
+    // Captures who opened the bot, who took tests, all results — no login needed.
+    async function d1Track(endpoint, payload) {
+      try {
+        const api = getApiBase();
+        if (!api) return;
+        fetch(api + endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }).catch(() => {});
+      } catch {}
+    }
+    function d1TrackOpen() {
+      if (!currentTgUser || !currentTgUser.id) return;
+      d1Track('/api/d1/track-open', {
+        telegram_id: currentTgUser.id,
+        first_name: currentTgUser.first_name || '',
+        username: currentTgUser.username || '',
+      });
+    }
+    function d1TrackAttempt(testId, testTitle, score, maxScore, accuracy, correct, wrong) {
+      if (!currentTgUser || !currentTgUser.id) return;
+      d1Track('/api/d1/track-attempt', {
+        telegram_id: currentTgUser.id,
+        test_id: testId,
+        test_title: testTitle,
+        score: score,
+        max_score: maxScore,
+        accuracy: accuracy,
+        correct: correct,
+        wrong: wrong,
+      });
+    }
+    function d1TrackMember(isMember) {
+      if (!currentTgUser || !currentTgUser.id) return;
+      d1Track('/api/d1/track-member', {
+        telegram_id: currentTgUser.id,
+        is_member: isMember,
+      });
+    }
+
     function recheckChannelMembership() {
       showToast('🔄 Membership check ho raha hai...');
       checkChannelMembership();
@@ -4575,6 +4620,7 @@
 
       recordCompletedScore(CBT.testMeta.id, score, maxScore, acc);
       submitTestLeaderboardScore(CBT.testMeta.id, CBT.testMeta.title, score, acc);
+      d1TrackAttempt(CBT.testMeta.id, CBT.testMeta.title, score, maxScore, acc, correct, wrong);
       CBT.stage = 'result';
       renderCbtOverlay();
       const ov = document.getElementById('cbtOverlay');

@@ -148,6 +148,84 @@ async function handleChannelMember(env, url) {
   }
 }
 
+
+// =========================================================================
+// D1 DATABASE (additive — does NOT affect existing KV leaderboard)
+// Captures: who opened the bot, who took which test, all results.
+// No login/registration needed — Telegram user ID is auto-captured.
+// =========================================================================
+
+async function initDb(db) {
+  if (!db) return;
+  await db.prepare(`CREATE TABLE IF NOT EXISTS users (
+    telegram_id TEXT PRIMARY KEY,
+    first_name TEXT,
+    username TEXT,
+    channel_member INTEGER DEFAULT 0,
+    first_seen TEXT,
+    last_active TEXT
+  )`).run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS bot_opens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    telegram_id TEXT,
+    first_name TEXT,
+    opened_at TEXT
+  )`).run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    telegram_id TEXT,
+    test_id TEXT,
+    test_title TEXT,
+    score REAL,
+    max_score REAL,
+    accuracy REAL,
+    correct INTEGER,
+    wrong INTEGER,
+    attempted_at TEXT
+  )`).run();
+}
+
+async function trackBotOpen(db, telegramId, firstName, username) {
+  if (!db || !telegramId) return;
+  const now = new Date().toISOString();
+  // Upsert user
+  await db.prepare(`INSERT INTO users (telegram_id, first_name, username, first_seen, last_active)
+    VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(telegram_id) DO UPDATE SET
+      first_name = excluded.first_name,
+      username = excluded.username,
+      last_active = excluded.last_active`).run(telegramId, firstName || '', username || '', now, now);
+  // Record bot open
+  await db.prepare(`INSERT INTO bot_opens (telegram_id, first_name, opened_at) VALUES (?, ?, ?)`).run(telegramId, firstName || '', now);
+}
+
+async function trackAttempt(db, telegramId, testId, testTitle, score, maxScore, accuracy, correct, wrong) {
+  if (!db || !telegramId) return;
+  const now = new Date().toISOString();
+  await db.prepare(`INSERT INTO attempts (telegram_id, test_id, test_title, score, max_score, accuracy, correct, wrong, attempted_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(telegramId, testId, testTitle, score, maxScore, accuracy, correct, wrong, now);
+  // Update user last_active
+  await db.prepare(`UPDATE users SET last_active = ? WHERE telegram_id = ?`).run(now, telegramId);
+}
+
+async function updateChannelMember(db, telegramId, isMember) {
+  if (!db || !telegramId) return;
+  await db.prepare(`UPDATE users SET channel_member = ? WHERE telegram_id = ?`).run(isMember ? 1 : 0, telegramId);
+}
+
+async function getAllData(db) {
+  if (!db) return { ok: false, error: 'D1 not bound' };
+  const users = await db.prepare(`SELECT * FROM users ORDER BY last_active DESC`).all();
+  const opens = await db.prepare(`SELECT * FROM bot_opens ORDER BY opened_at DESC LIMIT 500`).all();
+  const attempts = await db.prepare(`SELECT * FROM attempts ORDER BY attempted_at DESC LIMIT 500`).all();
+  const stats = {
+    totalUsers: users.length,
+    totalOpens: opens.length,
+    totalAttempts: attempts.length,
+  };
+  return { ok: true, stats, users, opens, attempts };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -186,6 +264,57 @@ export default {
     if (url.pathname === '/api/channel-member' && request.method === 'GET') {
       return handleChannelMember(env, url);
     }
+    // ===== D1 DATABASE ROUTES (additive — existing routes untouched) =====
+    // POST /api/d1/track-open  { telegram_id, first_name, username }
+    if (url.pathname === '/api/d1/track-open' && request.method === 'POST') {
+      try {
+        const body = await request.json();
+        const db = env.DB || null;
+        if (db) await initDb(db);
+        await trackBotOpen(db, String(body.telegram_id || ''), body.first_name || '', body.username || '');
+        return json(200, { ok: true });
+      } catch (e) {
+        return json(200, { ok: false, error: String(e) });
+      }
+    }
+    // POST /api/d1/track-attempt  { telegram_id, test_id, test_title, score, max_score, accuracy, correct, wrong }
+    if (url.pathname === '/api/d1/track-attempt' && request.method === 'POST') {
+      try {
+        const body = await request.json();
+        const db = env.DB || null;
+        if (db) await initDb(db);
+        await trackAttempt(db, String(body.telegram_id || ''), String(body.test_id || ''), String(body.test_title || ''),
+          Number(body.score) || 0, Number(body.max_score) || 0, Number(body.accuracy) || 0,
+          Number(body.correct) || 0, Number(body.wrong) || 0);
+        return json(200, { ok: true });
+      } catch (e) {
+        return json(200, { ok: false, error: String(e) });
+      }
+    }
+    // POST /api/d1/track-member  { telegram_id, is_member }
+    if (url.pathname === '/api/d1/track-member' && request.method === 'POST') {
+      try {
+        const body = await request.json();
+        const db = env.DB || null;
+        if (db) await initDb(db);
+        await updateChannelMember(db, String(body.telegram_id || ''), !!body.is_member);
+        return json(200, { ok: true });
+      } catch (e) {
+        return json(200, { ok: false, error: String(e) });
+      }
+    }
+    // GET /api/d1/data  -> all captured data (users, opens, attempts, stats)
+    if (url.pathname === '/api/d1/data' && request.method === 'GET') {
+      const db = env.DB || null;
+      if (!db) return json(200, { ok: false, error: 'D1 not bound' });
+      try {
+        await initDb(db);
+        return await getAllData(db);
+      } catch (e) {
+        return json(200, { ok: false, error: String(e) });
+      }
+    }
+
     if (url.pathname === '/api/ping') {
       return json(200, { ok: true, mode: 'cloudflare_worker' });
     }
