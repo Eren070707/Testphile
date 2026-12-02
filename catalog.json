@@ -11,6 +11,88 @@
   },
   "exams": [
     {
+      "id": "UP_TGT_SCIENCE",
+      "title": "UP-TGT SCIENCE",
+      "category": "TEACHING EXAMS",
+      "icon": "📚",
+      "color": "#2563eb",
+      "description": "UP-TGT SCIENCE Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "UPTGT_Science",
+          "title": "UPTGT Science",
+          "icon": "📘",
+          "tests": [
+            {
+              "id": "UP_TGT_SCIENCE__UPTGT_Science__up_tgt_science_mock_1.json",
+              "type": "smart-json",
+              "title": "UP-TGT Science full mock -01",
+              "fileName": "up_tgt_science_mock_1.json",
+              "path": "tests/UP_TGT_SCIENCE/UPTGT_Science/up_tgt_science_mock_1.json",
+              "questions": "120 Qs",
+              "duration": "120 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-02"
+            },
+            {
+              "id": "UP_TGT_SCIENCE__UPTGT_Science__up_tgt_science_mock_2.json",
+              "type": "smart-json",
+              "title": "UP-TGT Science full mock -02",
+              "fileName": "up_tgt_science_mock_2.json",
+              "path": "tests/UP_TGT_SCIENCE/UPTGT_Science/up_tgt_science_mock_2.json",
+              "questions": "120 Qs",
+              "duration": "120 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-02"
+            },
+            {
+              "id": "UP_TGT_SCIENCE__UPTGT_Science__up_tgt_science_mock_3.json",
+              "type": "smart-json",
+              "title": "UPTGT Science mock -03",
+              "fileName": "up_tgt_science_mock_3.json",
+              "path": "tests/UP_TGT_SCIENCE/UPTGT_Science/up_tgt_science_mock_3.json",
+              "questions": "120 Qs",
+              "duration": "120 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-02"
+            },
+            {
+              "id": "UP_TGT_SCIENCE__UPTGT_Science__uptgt_science04_full.json",
+              "type": "smart-json",
+              "title": "Full Length Test 04",
+              "fileName": "uptgt_science04_full.json",
+              "path": "tests/UP_TGT_SCIENCE/UPTGT_Science/uptgt_science04_full.json",
+              "questions": "120 Qs",
+              "duration": "120 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-02"
+            },
+            {
+              "id": "UP_TGT_SCIENCE__UPTGT_Science__tgt_science_mock_05.json",
+              "type": "smart-json",
+              "title": "TGT Science full mock test -05",
+              "fileName": "tgt_science_mock_05.json",
+              "path": "tests/UP_TGT_SCIENCE/UPTGT_Science/tgt_science_mock_05.json",
+              "questions": "120 Qs",
+              "duration": "120 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "Edutera_Ca_yearly_2200",
       "title": "Edutera Ca yearly 2200",
       "category": "Current affairs",
@@ -1780,5 +1862,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-02T07:49:21.370Z"
+  "updatedAt": "2026-12-02T08:16:23.270Z"
 }
