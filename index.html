@@ -555,49 +555,6 @@
     }
 
     /* Hero Bento */
-    /* ===== Print / PDF for Test Results (Testphile Hub) ===== */
-    #printArea { display: none; }
-    @media print {
-      @page { size: A4; margin: 10mm 11mm 20mm; background: #f7f4fc; @bottom-center { content: "@Testphile Hub · t.me/Testphile"; font: 8pt Arial; color: #483266; } }
-      html, body { background: #fff !important; color: #111 !important; height: auto !important; overflow: visible !important; }
-      body * { visibility: hidden !important; }
-      #printArea, #printArea * { visibility: visible !important; }
-      #printArea { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; padding: 0 !important; color: #000 !important; font-size: 9pt !important; line-height: 1.32 !important; background: #f7f4fc !important; }
-      #printArea .pdf-watermark { display: block !important; position: fixed; top: 44%; left: 50%; transform: translate(-50%, -50%) rotate(-32deg); font: bold 65pt/1 Arial, sans-serif; color: #711c3f !important; opacity: .05 !important; z-index: 10; pointer-events: none; white-space: nowrap; }
-      #printArea .pdf-meta { background: linear-gradient(115deg, #34247e, #43296f) !important; color: #fff !important; border: 3px solid #c39a50; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; break-inside: avoid; }
-      #printArea .pdf-meta * { color: #fff !important; }
-      #printArea .pdf-channel { font-size: 8pt; margin-bottom: 4px; }
-      #printArea .pdf-channel a { color: #fff !important; }
-      #printArea .pdf-title-row { display: flex; align-items: center; gap: 9px; margin: 3px 0 4px; break-inside: avoid; }
-      #printArea .pdf-title-row h1 { flex: 1; margin: 0 !important; font-size: 13pt !important; line-height: 1.2; }
-      #printArea .pdf-title-row .pdf-brand-logo { width: 18mm !important; height: 18mm !important; max-width: 18mm !important; object-fit: cover; flex: 0 0 18mm; border-radius: 5px; border: 1px solid #c39a50; background: #fff; display: block; }
-      #printArea .pdf-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 5px 0 8px; }
-      #printArea .pdf-stat { border: 0; border-bottom: 2px solid #c39a50; border-radius: 4px; background: #34247e !important; color: #fff !important; padding: 4px 5px; font-size: 6.8pt; break-inside: avoid; line-height: 1.2; }
-      #printArea .pdf-stat * { color: #fff !important; }
-      #printArea .pdf-stat b { font-size: 10pt; }
-      #printArea .pdf-shayari { background: linear-gradient(115deg, #541c4e, #291e62) !important; border: 1.5px solid #d4b267; border-radius: 8px; padding: 6px 8px; margin: 6px 0; text-align: center; break-inside: avoid; }
-      #printArea .pdf-shayari>div { font-family: "Noto Sans Devanagari", Arial, sans-serif; font-size: 11pt !important; font-weight: 800 !important; line-height: 1.5 !important; color: #fff4d1 !important; letter-spacing: .1px; }
-      #printArea .pdf-shayari .pdf-shayari-first { color: #ffde8a !important; font-size: 12pt !important; }
-      #printArea .pdf-shayari .pdf-shayari-values { font-size: 9pt !important; color: #f5ce7d !important; margin-top: 4px; border-top: 1px solid #a57d48; padding-top: 3px; letter-spacing: .5px; }
-      #printArea h2 { color: #711c3f !important; font-size: 11pt !important; margin: 6px 0 3px; }
-      #printArea p { font-size: 7pt !important; margin: 2px 0 6px; line-height: 1.3; }
-      #printArea .pdf-question { background: #fff !important; border: 1px solid #ddd4eb; border-radius: 5px; padding: 0 7px 6px; margin: 7px 0 0; break-inside: avoid; page-break-inside: avoid; }
-      #printArea .pdf-question h2 { background: #711c3f !important; color: #fff !important; border-bottom: 1px solid #c39a50; margin: 0 -7px 4px; padding: 4px 7px; border-radius: 4px 4px 0 0; font-size: 9pt !important; break-after: avoid; }
-      #printArea .pdf-options { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 5px; margin: 4px 0; }
-      #printArea .pdf-option { background: #f4f0fb !important; border: 1px solid #d9d3e7; border-radius: 4px; padding: 3px 5px; font-size: 8.5pt; line-height: 1.25; }
-      #printArea .pdf-correct { background: #def5e6 !important; border: 1px solid #278348 !important; }
-      #printArea .pdf-correct * { color: #145c31 !important; }
-      #printArea .pdf-wrong { background: #ffe3e8 !important; border: 1px solid #ca3b53 !important; }
-      #printArea .pdf-wrong * { color: #9c2338 !important; }
-      #printArea .pdf-answer { background: #edf2fa !important; border: 0; border-left: 2px solid #34247e; border-radius: 4px; padding: 3px 5px; font-size: 7.5pt; line-height: 1.25; margin: 3px 0; }
-      #printArea .pdf-explanation { background: linear-gradient(105deg, #eee8ff, #f8e9f1) !important; border: 1px solid #e1d5ed; border-radius: 4px; padding: 4px 6px; font-size: 8.5pt; line-height: 1.3; margin-top: 3px; }
-      #printArea .pdf-explanation>b { display: inline; color: #711c3f !important; font-size: 7.5pt; }
-      #printArea .pdf-original { white-space: pre-wrap; overflow-wrap: anywhere; margin: 2px 0; }
-      #printArea .pdf-telegram-footer { position: static !important; background: #34247e !important; color: #fff !important; border-top: 1px solid #c39a50; border-radius: 3px; padding: 4px 6px; margin: 10px 0 0; break-inside: avoid; font-size: 8pt; text-align: center; }
-      #printArea .pdf-telegram-footer a { color: #fff !important; text-decoration: underline; }
-      .print-hide { display: none !important; }
-    }
-
     .tp-hero {    .tp-hero {
       position: relative; overflow: hidden; border-radius: 24px; padding: 20px 18px 18px;
       background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 52%, #0ea5e9 100%);
@@ -4481,7 +4438,6 @@
 
             <div style="display:flex;gap:8px;margin-bottom:14px;">
               <button class="btn-block" onclick="CBT.stage='setup';renderCbtOverlay();">🔄 Re-attempt / Practice Mode</button>
-              <button class="btn-outline-sm" style="flex:1;padding:11px 12px;" onclick="generateResultPdf()">📄 PDF Nikali</button>
             </div>
 
             <div class="chips-row">
@@ -4620,101 +4576,6 @@
       const ov = document.getElementById('cbtOverlay');
       if (ov && typeof ov.scrollTo === 'function') ov.scrollTo(0, 0);
       loadCbtLeaderboard();
-    }
-
-    // ===== PDF / Print Result Generator (Testphile Hub) =====
-    function generateResultPdf() {
-      if (!CBT || CBT.stage !== 'result') return;
-      const qs = CBT.payload.questions || [];
-      let correct = 0, wrong = 0, skipped = 0, cancelled = 0;
-      const statuses = {};
-      qs.forEach((q, idx) => {
-        const a = CBT.ans[idx];
-        if (q.a === null || q.a === undefined) { cancelled++; statuses[idx] = 'x'; }
-        else if (a === undefined) { skipped++; statuses[idx] = 'u'; }
-        else if (a === q.a) { correct++; statuses[idx] = 'c'; }
-        else { wrong++; statuses[idx] = 'w'; }
-      });
-      const score = Math.round(((correct * CBT.posMarks) - (wrong * CBT.negMarks)) * 100) / 100;
-      const maxScore = qs.filter((q) => q.a !== null && q.a !== undefined).length * CBT.posMarks;
-      const attempted = correct + wrong;
-      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-      const pct = maxScore > 0 ? Math.round((score / maxScore) * 1000) / 10 : 0;
-
-      const dpSrc = (typeof TP_DP_SRC !== 'undefined') ? TP_DP_SRC : '';
-      const dpImg = dpSrc ? `<img class="pdf-brand-logo" src="${dpSrc}" alt="Testphile Hub" />` : '<span class="pdf-brand-logo" style="display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18pt;color:#fff;">T</span>';
-
-      // Shayari from admin settings or default
-      const sh = (CBT.testMeta && CBT.testMeta.pdfShayari) ? CBT.testMeta.pdfShayari : null;
-      const shayariHtml = sh ? `<div class="pdf-shayari"><div>${sh}</div></div>` : '';
-
-      const stats = [
-        ['Total questions / कुल प्रश्न', qs.length],
-        ['Correct / सही', correct],
-        ['Wrong / गलत', wrong],
-        ['Skipped / छोड़े गए', skipped],
-        ['Attempted / प्रयास किए', attempted],
-        ['Score / प्राप्तांक', score + ' / ' + maxScore],
-        ['Accuracy / शुद्धता', accuracy + '%'],
-        ['Percentage / प्रतिशत', pct + '%'],
-        ['Negative marks / ऋणात्मक अंक', (wrong * CBT.negMarks).toFixed(2)],
-        ['Marking / अंकन', '+' + CBT.posMarks + ' / −' + CBT.negMarks]
-      ];
-
-      let html = `<div class="pdf-watermark" aria-hidden="true">@Testphile Hub</div>`;
-      html += `<header class="pdf-meta">`;
-      html += `<div class="pdf-channel"><a href="https://t.me/Testphile">Join Telegram Channel: @Testphile</a></div>`;
-      html += `<div class="pdf-title-row">${dpImg}<h1>${escapeHtml(CBT.testMeta.title)}</h1></div>`;
-      html += shayariHtml;
-      html += `<div>Mode / मोड: Test / परीक्षा</div>`;
-      html += `<div>Exported / प्रिंट तैयार: ${new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</div>`;
-      html += `</header>`;
-      html += `<div class="pdf-stats">${stats.map(([k, v]) => `<div class="pdf-stat"><b>${escapeHtml(String(v))}</b><br>${escapeHtml(k)}</div>`).join('')}</div>`;
-      html += `<h2>All Questions & Solutions / सभी प्रश्न और व्याख्याएँ</h2>`;
-      html += `<p>Option labels below follow the option order shown in your attempt.</p>`;
-
-      qs.forEach((q, idx) => {
-        const a = CBT.ans[idx];
-        const status = (q.a === null || q.a === undefined) ? 'Cancelled / निरस्त' : (a === undefined ? 'Unattempted / छोड़ा गया' : (a === q.a ? 'Correct / सही' : 'Wrong / गलत'));
-        const label = (k) => 'ABCDE'[idx % 5]; // simplified label
-        const correctAns = (q.a === null || q.a === undefined) ? 'Not scored / अंकित नहीं' : label(q.a);
-        html += `<article class="pdf-question">`;
-        html += `<h2>Question / प्रश्न ${idx + 1} · ${status}</h2>`;
-        html += `<div class="pdf-original">${escapeHtml(q.q || q.qh || '')}</div>`;
-        html += `<div class="pdf-options">`;
-        if (q.options) {
-          Object.entries(q.options).forEach(([key, val]) => {
-            const isCorrect = (q.a !== null && q.a !== undefined && key === String(q.a));
-            const isWrong = (a !== undefined && a !== q.a && key === String(a));
-            const cls = isCorrect ? 'pdf-correct' : (isWrong ? 'pdf-wrong' : '');
-            html += `<div class="pdf-option ${cls}"><b>${label(key)}.</b> ${escapeHtml(val)}${isCorrect ? '<b> — Correct answer / सही उत्तर</b>' : ''}${isWrong ? '<b>✓ Your choice / आपका चयन</b>' : ''}</div>`;
-          });
-        }
-        html += `</div>`;
-        html += `<div class="pdf-answer"><b>Your answer / आपका उत्तर: ${(a === undefined ? 'Not answered / उत्तर नहीं दिया' : label(a))}</b> &nbsp; · &nbsp; <b>Correct answer / सही उत्तर: ${correctAns}</b></div>`;
-        if (q.explanation || q.eh) {
-          html += `<div class="pdf-explanation"><b>Explanation / व्याख्या</b> ${escapeHtml(q.explanation || q.eh || '')}</div>`;
-        }
-        html += `</article>`;
-      });
-
-      html += `<footer class="pdf-telegram-footer"><a href="https://t.me/Testphile">Join Telegram Channel: @Testphile · https://t.me/Testphile</a></footer>`;
-
-      const printArea = document.getElementById('printArea');
-      if (printArea) {
-        printArea.innerHTML = html;
-        printArea.style.display = 'block';
-        const prevTitle = document.title;
-        document.title = CBT.testMeta.title + ' - Result PDF';
-        setTimeout(() => {
-          window.print();
-          setTimeout(() => {
-            printArea.style.display = 'none';
-            printArea.innerHTML = '';
-            document.title = prevTitle;
-          }, 300);
-        }, 200);
-      }
     }
 
     async function loadCbtLeaderboard() {
@@ -4931,17 +4792,6 @@
           </div>
         ` : ''}
 
-        ${stagedUploads.length > 0 ? `
-          <div class="admin-card" style="margin-top:12px;">
-            <div class="step-badge" style="margin-bottom:8px;"><span class="step-num">4</span> PDF Shayari / वुक्त (Result PDF me dikhega)</div>
-            <div class="form-row" style="margin-bottom:6px;">
-              <label class="form-label">PDF me aane wali shayari / वुक्त likhen (optional)</label>
-              <textarea class="form-control" id="pdfShayariInput" style="resize:vertical;min-height:50px;" placeholder="Jaise: ✨ पहलों पर यथा пиतुः shakti..." oninput="window._draftPdfShayari=this.value">${escapeHtml(window._draftPdfShayari || '')}</textarea>
-            </div>
-            <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Yeh shayari result PDF ke header me dikhega. Agar khali rahe to default Testphile Hub watermark/footer dikhega.</div>
-          </div>
-        ` : ''}
-
         <button class="btn-block" id="publishUploadBtn" ${stagedUploads.length === 0 ? 'disabled' : ''} onclick="publishStagedUploads()">
           🚀 Upload & Publish ${stagedUploads.length > 0 ? `(${stagedUploads.length} Tests)` : ''} Live
         </button>
@@ -5073,8 +4923,6 @@
             item.payloadObj.title = item.title;
             item.payloadObj.subjectTitle = targetSub.title;
             item.payloadObj.examTitle = examObj.title;
-            const ps = (document.getElementById('pdfShayariInput') || {}).value || '';
-            item.payloadObj.pdfShayari = ps.trim();
             const jsonStr = JSON.stringify(item.payloadObj);
             fileB64 = utf8ToBase64(jsonStr);
             // Always cache in memory immediately so Start Test opens in 0ms!
@@ -5106,7 +4954,6 @@
             duration: item.durationMinutes ? `${item.durationMinutes} Min` : '',
             marks: '',
             language: 'Hindi / Eng',
-            pdfShayari: (document.getElementById('pdfShayariInput') || {}).value || '',
             isNew: true,
             addedAt: today
           };
@@ -5148,7 +4995,6 @@
         creatingNewSubject = false;
         window._draftExamTitle = '';
         window._draftSubTitle = '';
-        window._draftPdfShayari = '';
         window._admSelectedExam = targetExamId;
 
         showToast('🎉 Naya HTML Data Upload Ho Gaya! (Purane Tests Safe Hain)');
@@ -5855,7 +5701,5 @@
     updateStreak(false);
     loadCatalog();
   </script>
-<!-- Print / PDF Area for Test Results -->
-<div id="printArea"></div>
 </body>
 </html>
