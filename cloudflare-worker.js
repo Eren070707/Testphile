@@ -1,5 +1,6 @@
 /**
  * Testphile Leaderboard + Channel-Membership Worker
+ * D1 fix v2 — INSERT OR IGNORE
  * ------------------------------------------------------------------
  * FREE server on Cloudflare Workers. Serves the APIs the Testphile
  * mini app needs (GitHub Pages has no backend, so these go here):
