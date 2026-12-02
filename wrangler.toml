@@ -30,7 +30,7 @@ preview_id = "01d6508b4ede491f99d3f644d88e3181" # same, for local/preview
 # CREATE THE D1 FIRST (Cloudflare dashboard):
 #   Dashboard -> Workers & Pages -> your worker -> Settings -> Variables
 #   -> D1 Databases -> "Create" -> name: TESTPHILE_DB
-#   -> copy the database ID and paste it below in place of <YOUR_D1_ID>
+#   -> copy the database ID and paste it below (already filled in this file)
 # Tables (users, bot_opens, attempts) are auto-created by the worker on first use.
 [[d1_bindings]]
 binding = "DB"
