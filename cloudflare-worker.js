@@ -189,13 +189,9 @@ async function trackBotOpen(db, telegramId, firstName, username) {
   if (!db || !telegramId) return;
   try { await initDb(db); } catch (e) { return; }
   const now = new Date().toISOString();
-  // Upsert user
-  await db.prepare(`INSERT INTO users (telegram_id, first_name, username, first_seen, last_active)
-    VALUES (?, ?, ?, ?, ?)
-    ON CONFLICT(telegram_id) DO UPDATE SET
-      first_name = excluded.first_name,
-      username = excluded.username,
-      last_active = excluded.last_active`).run(telegramId, firstName || '', username || '', now, now);
+  // Insert user if not exists, else update
+  await db.prepare(`INSERT OR IGNORE INTO users (telegram_id, first_name, username, first_seen, last_active) VALUES (?, ?, ?, ?, ?)`).run(telegramId, firstName || '', username || '', now, now);
+  await db.prepare(`UPDATE users SET first_name = ?, username = ?, last_active = ? WHERE telegram_id = ?`).run(firstName || '', username || '', now, telegramId);
   // Record bot open
   await db.prepare(`INSERT INTO bot_opens (telegram_id, first_name, opened_at) VALUES (?, ?, ?)`).run(telegramId, firstName || '', now);
 }
