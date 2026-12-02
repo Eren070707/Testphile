@@ -555,7 +555,7 @@
     }
 
     /* Hero Bento */
-    .tp-hero {    .tp-hero {
+    .tp-hero {
       position: relative; overflow: hidden; border-radius: 24px; padding: 20px 18px 18px;
       background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 52%, #0ea5e9 100%);
       color: #fff; box-shadow: 0 18px 44px rgba(79, 70, 229, 0.34); margin-bottom: 16px;
@@ -3970,6 +3970,8 @@
     }
 
     function renderLeaderboardTab(container) {
+      // Leaderboard is public read-only — never cover it with the channel gate
+      hideChannelGate();
       container.innerHTML = '<div class="empty-box"><div class="em-icon">⏳</div><h3>Leaderboard Load Ho Raha Hai...</h3></div>';
       loadLeaderboard();
     }
@@ -4032,6 +4034,8 @@
     function showChannelGate(channel) {
       const ov = document.getElementById('channelGateOverlay');
       if (!ov) return;
+      // Leaderboard tab is public read-only — don't cover it with the gate
+      if (activeTab === 'leaderboard') return;
       const ch = channel || (catalog.appSettings && catalog.appSettings.channelUsername) || 'Testphile';
       const link = 'https://t.me/' + String(ch).replace(/^@/, '');
       const urlEl = ov.querySelector('#gateChannelLink');
