@@ -11,6 +11,257 @@
   },
   "exams": [
     {
+      "id": "Bpsc_Edutera_Pyqs",
+      "title": "Bpsc Edutera Pyqs",
+      "category": "State PCS /BPSC",
+      "icon": "📚",
+      "color": "#2563eb",
+      "description": "Bpsc Edutera Pyqs Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "History",
+          "title": "History",
+          "icon": "📘",
+          "tests": [
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_ancient_01.json",
+              "type": "smart-json",
+              "title": "प्राचीन इतिहास-01",
+              "fileName": "bpsc_history_ancient_01.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_ancient_01.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_ancient_02.json",
+              "type": "smart-json",
+              "title": "प्राचीन इतिहास-02",
+              "fileName": "bpsc_history_ancient_02.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_ancient_02.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_ancient_03.json",
+              "type": "smart-json",
+              "title": "प्राचीन इतिहास-03",
+              "fileName": "bpsc_history_ancient_03.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_ancient_03.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_ancient_04.json",
+              "type": "smart-json",
+              "title": "प्राचीन इतिहास-04",
+              "fileName": "bpsc_history_ancient_04.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_ancient_04.json",
+              "questions": "32 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_medieval_01.json",
+              "type": "smart-json",
+              "title": "मध्यकालीन इतिहास 01",
+              "fileName": "bpsc_history_medieval_01.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_medieval_01.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_medieval_02.json",
+              "type": "smart-json",
+              "title": "मध्यकालीन इतिहास 02",
+              "fileName": "bpsc_history_medieval_02.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_medieval_02.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_medieval_03.json",
+              "type": "smart-json",
+              "title": "मध्यकालीन इतिहास 03",
+              "fileName": "bpsc_history_medieval_03.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_medieval_03.json",
+              "questions": "23 Qs",
+              "duration": "25 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_01.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -01",
+              "fileName": "bpsc_history_modern_01.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_01.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_02.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -02",
+              "fileName": "bpsc_history_modern_02.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_02.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_03.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -03",
+              "fileName": "bpsc_history_modern_03.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_03.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_04.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -04",
+              "fileName": "bpsc_history_modern_04.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_04.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_05.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -05",
+              "fileName": "bpsc_history_modern_05.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_05.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_06.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -06",
+              "fileName": "bpsc_history_modern_06.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_06.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_07.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -07",
+              "fileName": "bpsc_history_modern_07.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_07.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_08.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -08",
+              "fileName": "bpsc_history_modern_08.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_08.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_09.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -09",
+              "fileName": "bpsc_history_modern_09.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_09.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_10.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -10",
+              "fileName": "bpsc_history_modern_10.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_10.json",
+              "questions": "50 Qs",
+              "duration": "50 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Bpsc_Edutera_Pyqs__History__bpsc_history_modern_11.json",
+              "type": "smart-json",
+              "title": "आधुनिक इतिहास -11",
+              "fileName": "bpsc_history_modern_11.json",
+              "path": "tests/Bpsc_Edutera_Pyqs/History/bpsc_history_modern_11.json",
+              "questions": "58 Qs",
+              "duration": "60 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "UP_TGT_SCIENCE",
       "title": "UP-TGT SCIENCE",
       "category": "TEACHING EXAMS",
@@ -1862,5 +2113,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-02T08:16:23.270Z"
+  "updatedAt": "2026-12-04T14:17:23.785Z"
 }
