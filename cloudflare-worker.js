@@ -38,6 +38,118 @@ function json(status, payload) {
   });
 }
 
+// --- Serve test files from private GitHub repo ---
+// GET /api/gh-file?path=tests/XX/YY/file.json
+// Fetches file content from private repo via GitHub API with token
+async function handleGitHubFile(env, url) {
+  const relPath = url.searchParams.get('path') || '';
+  if (!relPath || relPath.length > 300) {
+    return json(400, { ok: false, error: 'Invalid path' });
+  }
+  const token = env.GITHUB_TOKEN;
+  const owner = env.GITHUB_OWNER || 'Eren070707';
+  const repo = env.GITHUB_REPO || 'Testphile';
+  const branch = env.GITHUB_BRANCH || 'main';
+  if (!token) {
+    return json(500, { ok: false, error: 'GITHUB_TOKEN not set on worker' });
+  }
+  try {
+    const url = `https://api.github.com/repos/${owner}/${repo}/contents/${relPath}?ref=${branch}`;
+    const r = await fetch(url, {
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'User-Agent': 'testphile-worker',
+        'Accept': 'application/vnd.github.v3+json',
+      },
+    });
+    if (r.status === 404) {
+      return json(404, { ok: false, error: 'File not found in repo' });
+    }
+    if (!r.ok) {
+      return json(500, { ok: false, error: 'GitHub API error: HTTP ' + r.status });
+    }
+    const data = await r.json();
+    if (data.encoding === 'base64' && data.content) {
+      const content = atob(data.content);
+      const isJson = relPath.endsWith('.json');
+      const ct = isJson ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8';
+      return new Response(content, {
+        status: 200,
+        headers: {
+          'Content-Type': ct,
+          'Access-Control-Allow-Origin': '*',
+          'Cache-Control': 'public, max-age=300',
+        },
+      });
+    }
+    return json(500, { ok: false, error: 'Unexpected GitHub API response' });
+  } catch (e) {
+    return json(500, { ok: false, error: String(e) });
+  }
+}
+
+// --- Serve app static files from GitHub repo ---
+// GET / -> index.html, /catalog.json -> catalog.json, etc.
+async function handleAppFile(env, url) {
+  const pathname = url.pathname;
+  // Map route to repo file
+  const fileMap = {
+    '/': 'index.html',
+    '/index.html': 'index.html',
+    '/catalog.json': 'catalog.json',
+    '/manifest.json': 'manifest.json',
+    '/sw.js': 'sw.js',
+    '/favicon.ico': 'favicon.ico',
+  };
+  const relPath = fileMap[pathname];
+  if (!relPath) {
+    // Try serving as a test file
+    if (pathname.startsWith('/tests/')) {
+      return handleGitHubFile(env, url);
+    }
+    return json(404, { ok: false, error: 'File not found' });
+  }
+  // Fetch from GitHub repo (private or public)
+  const token = env.GITHUB_TOKEN;
+  const owner = env.GITHUB_OWNER || 'Eren070707';
+  const repo = env.GITHUB_REPO || 'Testphile';
+  const branch = env.GITHUB_BRANCH || 'main';
+  if (!token) {
+    return json(500, { ok: false, error: 'GITHUB_TOKEN not set' });
+  }
+  try {
+    const ghUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${relPath}?ref=${branch}`;
+    const r = await fetch(ghUrl, {
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'User-Agent': 'testphile-worker',
+        'Accept': 'application/vnd.github.v3+json',
+      },
+    });
+    if (!r.ok) {
+      return json(500, { ok: false, error: 'GitHub API error: HTTP ' + r.status });
+    }
+    const data = await r.json();
+    if (data.encoding === 'base64' && data.content) {
+      const content = atob(data.content);
+      const isJs = relPath.endsWith('.js');
+      const isJson = relPath.endsWith('.json');
+      const ct = isJs ? 'application/javascript; charset=utf-8' : isJson ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8';
+      return new Response(content, {
+        status: 200,
+        headers: {
+          'Content-Type': ct,
+          'Access-Control-Allow-Origin': '*',
+          'Cache-Control': 'public, max-age=300',
+        },
+      });
+    }
+    return json(500, { ok: false, error: 'Unexpected GitHub API response' });
+  } catch (e) {
+    return json(500, { ok: false, error: String(e) });
+  }
+}
+
 async function getTestBucket(kv, testId) {
   const raw = await kv.get(KV_TEST_PREFIX + testId, 'json');
   return raw && typeof raw === 'object' ? raw : {};
@@ -151,77 +263,73 @@ async function handleChannelMember(env, url) {
 
 
 // =========================================================================
-// D1 DATABASE (additive — does NOT affect existing KV leaderboard)
+// TURSO DATABASE (SQLite, free) — replaces D1
 // Captures: who opened the bot, who took which test, all results.
 // No login/registration needed — Telegram user ID is auto-captured.
+// Turso REST API: POST https://{db-url}/v1/sql with Bearer token
 // =========================================================================
 
-async function initDb(db) {
-  if (!db) return;
-  await db.prepare(`CREATE TABLE IF NOT EXISTS users (
-    telegram_id TEXT PRIMARY KEY,
-    first_name TEXT,
-    username TEXT,
-    channel_member INTEGER DEFAULT 0,
-    first_seen TEXT,
-    last_active TEXT
-  )`).run();
-  await db.prepare(`CREATE TABLE IF NOT EXISTS bot_opens (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    telegram_id TEXT,
-    first_name TEXT,
-    opened_at TEXT
-  )`).run();
-  await db.prepare(`CREATE TABLE IF NOT EXISTS attempts (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    telegram_id TEXT,
-    test_id TEXT,
-    test_title TEXT,
-    score REAL,
-    max_score REAL,
-    accuracy REAL,
-    correct INTEGER,
-    wrong INTEGER,
-    attempted_at TEXT
-  )`).run();
-}
+const TURSO_SQL_BASE = (env.TURSO_URL || '').replace(/\/+$/, '') + '/v1/sql';
+const TURSO_API_KEY = env.TURSO_API_KEY || '';
 
-async function trackBotOpen(db, telegramId, firstName, username) {
-  if (!db || !telegramId) return;
-  try { await initDb(db); } catch (e) { return; }
-  const now = new Date().toISOString();
-  // Insert user if not exists, else update
-  await db.prepare(`INSERT OR IGNORE INTO users (telegram_id, first_name, username, first_seen, last_active) VALUES (?, ?, ?, ?, ?)`).run(telegramId, firstName || '', username || '', now, now);
-  await db.prepare(`UPDATE users SET first_name = ?, username = ?, last_active = ? WHERE telegram_id = ?`).run(firstName || '', username || '', now, telegramId);
-  // Record bot open
-  await db.prepare(`INSERT INTO bot_opens (telegram_id, first_name, opened_at) VALUES (?, ?, ?)`).run(telegramId, firstName || '', now);
-}
-
-async function trackAttempt(db, telegramId, testId, testTitle, score, maxScore, accuracy, correct, wrong) {
-  if (!db || !telegramId) return;
-  try { await initDb(db); } catch (e) { return; }
-  const now = new Date().toISOString();
-  await db.prepare(`INSERT INTO attempts (telegram_id, test_id, test_title, score, max_score, accuracy, correct, wrong, attempted_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(telegramId, testId, testTitle, score, maxScore, accuracy, correct, wrong, now);
-  // Update user last_active
-  await db.prepare(`UPDATE users SET last_active = ? WHERE telegram_id = ?`).run(now, telegramId);
-}
-
-async function updateChannelMember(db, telegramId, isMember) {
-  if (!db || !telegramId) return;
-  await db.prepare(`UPDATE users SET channel_member = ? WHERE telegram_id = ?`).run(isMember ? 1 : 0, telegramId);
-}
-
-async function getAllData(db) {
-  if (!db) return { ok: false, error: 'D1 not bound' };
-  try {
-    await initDb(db);
-  } catch (e) {
-    return { ok: false, error: 'initDb failed: ' + String(e) };
+async function tursoQuery(sql, params) {
+  if (!TURSO_API_KEY) return { ok: false, error: 'TURSO_API_KEY not set' };
+  const body = { sql: sql };
+  if (params && params.length) body.args = params;
+  const r = await fetch(TURSO_SQL_BASE, {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + TURSO_API_KEY,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) {
+    const errText = await r.text();
+    return { ok: false, error: 'HTTP ' + r.status + ': ' + errText };
   }
-  const users = await db.prepare(`SELECT * FROM users ORDER BY last_active DESC`).all();
-  const opens = await db.prepare(`SELECT * FROM bot_opens ORDER BY opened_at DESC LIMIT 500`).all();
-  const attempts = await db.prepare(`SELECT * FROM attempts ORDER BY attempted_at DESC LIMIT 500`).all();
+  const data = await r.json();
+  return { ok: true, data: data };
+}
+
+async function initDb() {
+  await tursoQuery('CREATE TABLE IF NOT EXISTS users (telegram_id TEXT PRIMARY KEY, first_name TEXT, username TEXT, channel_member INTEGER DEFAULT 0, first_seen TEXT, last_active TEXT)');
+  await tursoQuery('CREATE TABLE IF NOT EXISTS bot_opens (id INTEGER PRIMARY KEY AUTOINCREMENT, telegram_id TEXT, first_name TEXT, opened_at TEXT)');
+  await tursoQuery('CREATE TABLE IF NOT EXISTS attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, telegram_id TEXT, test_id TEXT, test_title TEXT, score REAL, max_score REAL, accuracy REAL, correct INTEGER, wrong INTEGER, attempted_at TEXT)');
+}
+
+async function trackBotOpen(telegramId, firstName, username) {
+  if (!telegramId) return;
+  const now = new Date().toISOString();
+  await tursoQuery('INSERT OR IGNORE INTO users (telegram_id, first_name, username, first_seen, last_active) VALUES (?, ?, ?, ?, ?)', [telegramId, firstName || '', username || '', now, now]);
+  await tursoQuery('UPDATE users SET first_name = ?, username = ?, last_active = ? WHERE telegram_id = ?', [firstName || '', username || '', now, telegramId]);
+  await tursoQuery('INSERT INTO bot_opens (telegram_id, first_name, opened_at) VALUES (?, ?, ?)', [telegramId, firstName || '', now]);
+}
+
+async function trackAttempt(telegramId, testId, testTitle, score, maxScore, accuracy, correct, wrong) {
+  if (!telegramId) return;
+  const now = new Date().toISOString();
+  await tursoQuery('INSERT INTO attempts (telegram_id, test_id, test_title, score, max_score, accuracy, correct, wrong, attempted_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', [telegramId, testId, testTitle, score, maxScore, accuracy, correct, wrong, now]);
+  await tursoQuery('UPDATE users SET last_active = ? WHERE telegram_id = ?', [now, telegramId]);
+}
+
+async function updateChannelMember(telegramId, isMember) {
+  if (!telegramId) return;
+  await tursoQuery('UPDATE users SET channel_member = ? WHERE telegram_id = ?', [isMember ? 1 : 0, telegramId]);
+}
+
+async function getAllData() {
+  if (!TURSO_API_KEY) return { ok: false, error: 'TURSO_API_KEY not set' };
+  await initDb();
+  const usersR = await tursoQuery('SELECT * FROM users ORDER BY last_active DESC');
+  const opensR = await tursoQuery('SELECT * FROM bot_opens ORDER BY opened_at DESC LIMIT 500');
+  const attemptsR = await tursoQuery('SELECT * FROM attempts ORDER BY attempted_at DESC LIMIT 500');
+  if (!usersR.ok) return { ok: false, error: 'users query failed: ' + usersR.error };
+  if (!opensR.ok) return { ok: false, error: 'opens query failed: ' + opensR.error };
+  if (!attemptsR.ok) return { ok: false, error: 'attempts query failed: ' + attemptsR.error };
+  const users = (usersR.data && usersR.data.results) || [];
+  const opens = (opensR.data && opensR.data.results) || [];
+  const attempts = (attemptsR.data && attemptsR.data.results) || [];
   const stats = {
     totalUsers: users.length,
     totalOpens: opens.length,
@@ -273,9 +381,8 @@ export default {
     if (url.pathname === '/api/d1/track-open' && request.method === 'POST') {
       try {
         const body = await request.json();
-        const db = env.DB || null;
-        if (db) await initDb(db);
-        await trackBotOpen(db, String(body.telegram_id || ''), body.first_name || '', body.username || '');
+        await initDb();
+        await trackBotOpen(String(body.telegram_id || ''), body.first_name || '', body.username || '');
         return json(200, { ok: true });
       } catch (e) {
         return json(200, { ok: false, error: String(e) });
@@ -285,9 +392,8 @@ export default {
     if (url.pathname === '/api/d1/track-attempt' && request.method === 'POST') {
       try {
         const body = await request.json();
-        const db = env.DB || null;
-        if (db) await initDb(db);
-        await trackAttempt(db, String(body.telegram_id || ''), String(body.test_id || ''), String(body.test_title || ''),
+        await initDb();
+        await trackAttempt(String(body.telegram_id || ''), String(body.test_id || ''), String(body.test_title || ''),
           Number(body.score) || 0, Number(body.max_score) || 0, Number(body.accuracy) || 0,
           Number(body.correct) || 0, Number(body.wrong) || 0);
         return json(200, { ok: true });
@@ -299,9 +405,8 @@ export default {
     if (url.pathname === '/api/d1/track-member' && request.method === 'POST') {
       try {
         const body = await request.json();
-        const db = env.DB || null;
-        if (db) await initDb(db);
-        await updateChannelMember(db, String(body.telegram_id || ''), !!body.is_member);
+        await initDb();
+        await updateChannelMember(String(body.telegram_id || ''), !!body.is_member);
         return json(200, { ok: true });
       } catch (e) {
         return json(200, { ok: false, error: String(e) });
@@ -309,11 +414,8 @@ export default {
     }
     // GET /api/d1/data  -> all captured data (users, opens, attempts, stats)
     if (url.pathname === '/api/d1/data' && request.method === 'GET') {
-      const db = env.DB || null;
-      if (!db) return json(200, { ok: false, error: 'D1 not bound' });
       try {
-        await initDb(db);
-        return await getAllData(db);
+        return await getAllData();
       } catch (e) {
         return json(200, { ok: false, error: String(e) });
       }
@@ -322,7 +424,27 @@ export default {
     if (url.pathname === '/api/ping') {
       return json(200, { ok: true, mode: 'cloudflare_worker' });
     }
-
+    // Serve app static files (index.html, catalog.json, sw.js, etc.)
+    // This makes the app available at the worker URL directly (no GitHub Pages needed)
+    if (!url.pathname.startsWith('/api/') && url.pathname !== '/') {
+      // Don't intercept /api/ routes
+    }
+    if (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/catalog.json' || url.pathname === '/manifest.json' || url.pathname === '/sw.js') {
+      return handleAppFile(env, url);
+    }
+    if (url.pathname === '/api/gh-file' && request.method === 'GET') {
+      return handleGitHubFile(env, url);
+    }
+    if (url.pathname === '/api/d1/health') {
+      if (!TURSO_API_KEY) return json(200, { ok: false, error: 'TURSO_API_KEY not set' });
+      try {
+        const r = await tursoQuery('SELECT 1');
+        if (r.ok) return json(200, { ok: true, turso: 'connected', marker: 'turso-v1' });
+        return json(200, { ok: false, error: r.error });
+      } catch (e) {
+        return json(200, { ok: false, error: String(e) });
+      }
+    }
     return json(404, { ok: false, error: 'Unknown route' });
   },
 };

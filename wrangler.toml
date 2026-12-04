@@ -26,13 +26,23 @@ binding = "KV"
 id = "01d6508b4ede491f99d3f644d88e3181"        # real LEADERBOARD KV namespace id
 preview_id = "01d6508b4ede491f99d3f644d88e3181" # same, for local/preview
 
-# --- D1 SQL Database (user tracking: bot opens, test attempts, results) ---
-# CREATE THE D1 FIRST (Cloudflare dashboard):
-#   Dashboard -> Workers & Pages -> your worker -> Settings -> Variables
-#   -> D1 Databases -> "Create" -> name: TESTPHILE_DB
-#   -> copy the database ID and paste it below (already filled in this file)
-# Tables (users, bot_opens, attempts) are auto-created by the worker on first use.
-[[d1_databases]]
-binding = "DB"
-database_name = "testphile-db"
-database_id = "08ce1ef3-5077-49cb-b69b-8c39de50bcb6"
+# --- Turso SQL Database (SQLite, free) ---
+# TURSO_URL and TURSO_API_KEY are SECRETS — set via Cloudflare dashboard:
+#   Workers & Pages -> (your worker) -> Settings -> Variables -> Add
+#   Variable name: TURSO_URL
+#   Value: https://<your-db-name>-<hash>.turso.io
+#   Variable name: TURSO_API_KEY
+#   Value: <your turso api key>
+# (D1 binding removed — using Turso REST API instead)
+
+# --- GitHub Private Repo File Proxy ---
+# When repo is PRIVATE, app can't access GitHub Pages / raw.githubusercontent.com.
+# Worker proxies file requests via GitHub API using these secrets:
+#   Variable name: GITHUB_TOKEN
+#   Value: <your GitHub PAT (classic or fine-grained) with repo access>
+#   Variable name: GITHUB_OWNER
+#   Value: <your GitHub username, e.g. Eren070707>
+#   Variable name: GITHUB_REPO
+#   Value: american_phile  (repo ka naam Testphile se american_phile change ho gaya hai)
+#   Variable name: GITHUB_BRANCH
+#   Value: main
