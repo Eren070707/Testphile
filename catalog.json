@@ -576,6 +576,188 @@
               "language": "Hindi / Eng",
               "isNew": true,
               "addedAt": "2026-12-01"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__latest_awards_part_1.json",
+              "type": "smart-json",
+              "title": "नवीनतम पुरस्कार Part 1",
+              "fileName": "latest_awards_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/latest_awards_part_1.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__latest_awards_part_2.json",
+              "type": "smart-json",
+              "title": "नवीनतम पुरस्कार Part 2",
+              "fileName": "latest_awards_part_2.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/latest_awards_part_2.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__latest_awards_part_3.json",
+              "type": "smart-json",
+              "title": "नवीनतम पुरस्कार Part 3",
+              "fileName": "latest_awards_part_3.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/latest_awards_part_3.json",
+              "questions": "30 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__artificial_intelligence_part_1.json",
+              "type": "smart-json",
+              "title": "आर्टिफिशियल इंटेलिजेंस",
+              "fileName": "artificial_intelligence_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/artificial_intelligence_part_1.json",
+              "questions": "43 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__science_technology_part_1.json",
+              "type": "smart-json",
+              "title": "विज्ञान एवं प्रौद्योगिकी Part 1",
+              "fileName": "science_technology_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/science_technology_part_1.json",
+              "questions": "46 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__science_technology_part_2.json",
+              "type": "smart-json",
+              "title": "विज्ञान एवं प्रौद्योगिकी Part 2",
+              "fileName": "science_technology_part_2.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/science_technology_part_2.json",
+              "questions": "46 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__science_technology_part_3.json",
+              "type": "smart-json",
+              "title": "विज्ञान एवं प्रौद्योगिकी Part 3",
+              "fileName": "science_technology_part_3.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/science_technology_part_3.json",
+              "questions": "45 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__space_technology_part_1.json",
+              "type": "smart-json",
+              "title": "अंतरिक्ष प्रौद्योगिकी Part 1",
+              "fileName": "space_technology_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/space_technology_part_1.json",
+              "questions": "45 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__defence_technology_part_1.json",
+              "type": "smart-json",
+              "title": "रक्षा प्रौद्योगिकी Part 1",
+              "fileName": "defence_technology_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/defence_technology_part_1.json",
+              "questions": "45 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__defence_technology_part_2.json",
+              "type": "smart-json",
+              "title": "रक्षा प्रौद्योगिकी Part 2",
+              "fileName": "defence_technology_part_2.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/defence_technology_part_2.json",
+              "questions": "45 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__defence_technology_part_3.json",
+              "type": "smart-json",
+              "title": "रक्षा प्रौद्योगिकी Part 3",
+              "fileName": "defence_technology_part_3.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/defence_technology_part_3.json",
+              "questions": "45 Qs",
+              "duration": "45 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__obituaries_personalities_part_1.json",
+              "type": "smart-json",
+              "title": "प्रमुख निधन एवं व्यक्ति विशेष Part 1",
+              "fileName": "obituaries_personalities_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/obituaries_personalities_part_1.json",
+              "questions": "31 Qs",
+              "duration": "30 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__indices_reports_part_1.json",
+              "type": "smart-json",
+              "title": "प्रमुख सूचकांक एवं रिपोर्ट Part 1",
+              "fileName": "indices_reports_part_1.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/indices_reports_part_1.json",
+              "questions": "35 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
+            },
+            {
+              "id": "Edutera_Ca_yearly_2200__Eduteria_yearly_current_affairs__indices_reports_part_2.json",
+              "type": "smart-json",
+              "title": "प्रमुख सूचकांक एवं रिपोर्ट Part 2",
+              "fileName": "indices_reports_part_2.json",
+              "path": "tests/Edutera_Ca_yearly_2200/Eduteria_yearly_current_affairs/indices_reports_part_2.json",
+              "questions": "34 Qs",
+              "duration": "35 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
             }
           ]
         }
@@ -2126,5 +2308,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T18:57:57.035Z"
+  "updatedAt": "2026-12-04T21:49:46.943Z"
 }
