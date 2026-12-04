@@ -338,6 +338,19 @@
               "language": "Hindi / Eng",
               "isNew": true,
               "addedAt": "2026-12-02"
+            },
+            {
+              "id": "UP_TGT_SCIENCE__UPTGT_Science__tgt_science_mock_06.json",
+              "type": "smart-json",
+              "title": "TGT Science full mock test -06",
+              "fileName": "tgt_science_mock_06.json",
+              "path": "tests/UP_TGT_SCIENCE/UPTGT_Science/tgt_science_mock_06.json",
+              "questions": "120 Qs",
+              "duration": "120 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-04"
             }
           ]
         }
@@ -2113,5 +2126,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T14:17:23.785Z"
+  "updatedAt": "2026-12-04T14:18:11.722Z"
 }
