@@ -2620,12 +2620,12 @@
     // =========================================================================
     // SHARE FEATURE — Individual Test Sharing
     // =========================================================================
-    const TP_BOT_USERNAME = 'Testphile_Bot';
+    const TP_MINI_APP_URL = 'https://eren070707.github.io/american_phile/';
     let tpShareTest = null;
     let tpPendingDeepLink = null;  // store test ID when gate blocks deep link launch
 
     function buildShareLink(testId) {
-      return `https://t.me/${TP_BOT_USERNAME}/Test?startapp=${encodeURIComponent(testId)}`;
+      return `${TP_MINI_APP_URL}?startapp=${encodeURIComponent(testId)}`;
     }
 
     function buildShareMessage(testName, testId) {
