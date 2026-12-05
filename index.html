@@ -2697,13 +2697,13 @@
     // Deep link: check ?startapp=<testId> or start_param, auto-open test
     function checkShareDeepLink() {
       try {
+        let testId = null;
+        // Check URL query params first (works in browser & some Telegram WebViews)
         const params = new URLSearchParams(location.search);
-        let testId = params.get('startapp') || params.get('start_param');
-        if (!testId) {
-          // Telegram initData start_param
-          if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.start_param) {
-            testId = window.Telegram.WebApp.initDataUnsafe.start_param;
-          }
+        testId = params.get('startapp') || params.get('start_param');
+        // If not in URL, check Telegram initData start_param (Telegram WebView strips query params)
+        if (!testId && window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe) {
+          testId = window.Telegram.WebApp.initDataUnsafe.start_param || null;
         }
         if (testId) {
           const found = getAllTestsFlat().find((r) => r.test.id === testId);
@@ -3159,6 +3159,8 @@
         }
         // Gating check: now that Telegram user data is available, verify channel membership
         checkChannelMembership();
+        // Re-check deep link now that Telegram SDK is loaded (initDataUnsafe.start_param available)
+        checkShareDeepLink();
       } catch {}
     }
 
