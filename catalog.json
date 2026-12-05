@@ -11,6 +11,36 @@
   },
   "exams": [
     {
+      "id": "RRB_NTPC_Selection_Express_Mock",
+      "title": "RRB NTPC Selection Express Mock",
+      "category": "RRB NTPC Railway Exams",
+      "icon": "📚",
+      "color": "#2563eb",
+      "description": "RRB NTPC Selection Express Mock Subject-wise & Chapter Tests",
+      "subjects": [
+        {
+          "id": "Full_Mock_Selection_Express",
+          "title": "Full Mock Selection Express",
+          "icon": "🇮🇳",
+          "tests": [
+            {
+              "id": "RRB_NTPC_Selection_Express_Mock__Full_Mock_Selection_Express__ntpc_select_01.json",
+              "type": "smart-json",
+              "title": "Ntpc mock test -01",
+              "fileName": "ntpc_select_01.json",
+              "path": "tests/RRB_NTPC_Selection_Express_Mock/Full_Mock_Selection_Express/ntpc_select_01.json",
+              "questions": "100 Qs",
+              "duration": "100 Min",
+              "marks": "",
+              "language": "Hindi / Eng",
+              "isNew": true,
+              "addedAt": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "Bpsc_Edutera_Pyqs",
       "title": "Bpsc Edutera Pyqs",
       "category": "State PCS /BPSC",
@@ -2529,5 +2559,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-04T21:54:15.941Z"
+  "updatedAt": "2026-12-05T11:00:57.923Z"
 }
