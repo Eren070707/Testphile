@@ -2621,7 +2621,7 @@
     // SHARE FEATURE — Individual Test Sharing
     // =========================================================================
     const TP_BOT_USERNAME = 'Testphile_Bot';
-    const TP_MINI_APP_BASE = `https://t.me/${TP_BOT_USERNAME}`;
+    const TP_MINI_APP_BASE = `https://t.me/${TP_BOT_USERNAME}/Test`;
     let tpShareTest = null;
     let tpPendingDeepLink = null;  // store test ID when gate blocks deep link launch
 
@@ -2707,16 +2707,26 @@
           testId = window.Telegram.WebApp.initDataUnsafe.start_param || null;
         }
         if (testId) {
-          const found = getAllTestsFlat().find((r) => r.test.id === testId);
+          // Try exact match first, then try with/without .json extension
+          const allTests = getAllTestsFlat();
+          const found = allTests.find((r) => {
+            if (r.test.id === testId) return true;
+            // Try adding .json
+            if (!testId.endsWith('.json') && r.test.id === testId + '.json') return true;
+            // Try removing .json
+            if (testId.endsWith('.json') && r.test.id === testId.replace(/\.json$/, '')) return true;
+            return false;
+          });
           if (found) {
+            const actualTestId = found.test.id;
             // Clear URL params so refresh doesn't reopen
             history.replaceState({}, '', location.pathname);
             // If channel gate is blocking, store test ID and launch after membership verified
             if (channelGateBlocked) {
-              tpPendingDeepLink = testId;
+              tpPendingDeepLink = actualTestId;
               return;
             }
-            setTimeout(() => launchTest(testId), 300);
+            setTimeout(() => launchTest(actualTestId), 300);
           } else {
             // Invalid test — show message
             showToast('⚠️ Test link invalid or unavailable');
