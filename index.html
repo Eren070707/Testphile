@@ -2622,6 +2622,7 @@
     // =========================================================================
     const TP_BOT_USERNAME = 'Testphile_Bot';
     let tpShareTest = null;
+    let tpPendingDeepLink = null;  // store test ID when gate blocks deep link launch
 
     function buildShareLink(testId) {
       return `https://t.me/${TP_BOT_USERNAME}/Test?startapp=${encodeURIComponent(testId)}`;
@@ -2709,6 +2710,11 @@
           if (found) {
             // Clear URL params so refresh doesn't reopen
             history.replaceState({}, '', location.pathname);
+            // If channel gate is blocking, store test ID and launch after membership verified
+            if (channelGateBlocked) {
+              tpPendingDeepLink = testId;
+              return;
+            }
             setTimeout(() => launchTest(testId), 300);
           } else {
             // Invalid test — show message
@@ -2717,6 +2723,15 @@
           }
         }
       } catch(e) { /* ignore */ }
+    }
+
+    // Launch pending deep link test if gate was blocking
+    function launchPendingDeepLink() {
+      if (tpPendingDeepLink && !channelGateBlocked) {
+        const testId = tpPendingDeepLink;
+        tpPendingDeepLink = null;
+        setTimeout(() => launchTest(testId), 300);
+      }
     }
 
     // =========================================================================
@@ -4191,13 +4206,13 @@
       try {
         const s = catalog.appSettings || {};
         // Gating disabled in settings -> allow
-        if (!s.requireChannelJoin) { channelGateBlocked = false; hideChannelGate(); return; }
+        if (!s.requireChannelJoin) { channelGateBlocked = false; hideChannelGate(); launchPendingDeepLink(); return; }
 
         // Non-Telegram / web user: not gated (can't verify Telegram membership)
         if (!currentTgUser || !currentTgUser.id) {
           // In Telegram webview without user data, treat as needing verification
           if (isInsideTelegram) { channelGateBlocked = true; showChannelGate(); return; }
-          channelGateBlocked = false; hideChannelGate(); return;
+          channelGateBlocked = false; hideChannelGate(); launchPendingDeepLink(); return;
         }
 
         const ch = (s.channelUsername || 'Testphile').replace(/^@/, '');
@@ -4219,6 +4234,7 @@
           channelGateBlocked = false; hideChannelGate();
           d1TrackMember(true);
           showToast('✅ Channel membership verified! App unlock ho gayi.');
+          launchPendingDeepLink();
         } else {
           channelGateBlocked = true; showChannelGate(ch);
           d1TrackMember(false);
