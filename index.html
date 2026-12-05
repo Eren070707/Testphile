@@ -2626,7 +2626,9 @@
     let tpPendingDeepLink = null;  // store test ID when gate blocks deep link launch
 
     function buildShareLink(testId) {
-      return `${TP_MINI_APP_BASE}?startapp=${encodeURIComponent(testId)}`;
+      // Strip .json extension for cleaner share links — checkShareDeepLink handles matching both ways
+      const cleanId = testId.replace(/\.json$/, '');
+      return `${TP_MINI_APP_BASE}?startapp=${encodeURIComponent(cleanId)}`;
     }
 
     function buildShareMessage(testName, testId) {
